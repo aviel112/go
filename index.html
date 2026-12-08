@@ -32,6 +32,18 @@ main{flex:1;display:flex;flex-direction:column}
 .big{all:unset;cursor:pointer;text-align:center;background:linear-gradient(180deg,#d4b06a,#b8924a);color:#111;font-weight:700;font-size:17px;padding:16px 18px;border-radius:999px;margin-top:6px}
 .fine{color:var(--mut);font-size:13px;text-align:center}
 .err{padding:40px 20px;text-align:center;color:var(--mut)}
+/* 8.12.26 שער פרטים: שם וטלפון לפני שהמדריך נפתח, הליד ללשונית לידים בלוח */
+.gate{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;max-width:460px;margin:0 auto;width:100%;padding:28px max(22px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+.gate[hidden],main[hidden]{display:none}
+.gate .kick{color:var(--gold);font-size:14px;font-weight:600}
+.gate h1{font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.gate p{color:var(--mut);font-size:16px;line-height:1.55}
+.gate form{display:grid;gap:14px}
+.gate label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.gate input{all:unset;background:var(--soft);color:var(--fg);font-size:17px;padding:15px 16px;border-radius:14px;border:1px solid transparent}
+.gate input:focus{border-color:var(--gold)}
+.gate input[aria-invalid=true]{border-color:#e58a7a}
+.gate .msg{color:#e58a7a;font-size:13px;min-height:1em}
 </style>
 </head>
 <body>
@@ -39,7 +51,18 @@ main{flex:1;display:flex;flex-direction:column}
   <div class="me"><b>אביאל עמירה</b><small>המאמן שמתאמן איתך</small></div>
   <button class="wa" id="wa1" aria-label="וואטסאפ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c.2 1.9 1.9 4.6 4.6 5.6l1.2-1.1 1.8.8c-.3 1.1-1.2 1.6-2.2 1.4-3-.6-5.6-3.3-6.2-6.2-.2-1 .4-1.9 1.4-2.2l.8 1.8z"/></svg>וואטסאפ</button>
 </header>
-<main>
+<section class="gate" id="gate" hidden>
+  <span class="kick" id="gk">המדריך שלך מוכן</span>
+  <h1>שם וטלפון, והמדריך נפתח מיד</h1>
+  <p>ככה אוכל גם לשלוח לך בוואטסאפ טיפ שמתאים למטרה שלך. בלי ספאם, ואפשר להגיד לי להפסיק מתי שרוצים.</p>
+  <form id="gf" novalidate>
+    <label>שם<input name="name" autocomplete="name" required></label>
+    <label>טלפון נייד<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required></label>
+    <span class="msg" id="gm" role="alert"></span>
+    <button class="big" type="submit">לפתוח את המדריך</button>
+  </form>
+</section>
+<main id="m">
   <div class="guide" id="g"><div class="load">המדריך נטען…</div></div>
   <span class="open" id="op" hidden>לא נפתח? <a id="opl" href="#" target="_blank" rel="noopener">לפתוח את המדריך בחלון נפרד</a></span>
   <section class="cta">
@@ -68,11 +91,34 @@ main{flex:1;display:flex;flex-direction:column}
     else{src='https://drive.google.com/file/d/'+id+'/preview';full='https://drive.google.com/file/d/'+id+'/view'}
   }
   var g=document.getElementById('g');
-  if(!src){g.innerHTML='<p class="err">הקישור לא שלם. אפשר לכתוב לי בוואטסאפ ואשלח את המדריך.</p>'}
-  else{
+  function showGuide(){
+    document.getElementById('gate').hidden=true;document.getElementById('m').hidden=false;
     var f=document.createElement('iframe');f.src=src;f.allow='fullscreen';f.title=q.n||'המדריך';f.onload=function(){var l=g.querySelector('.load');if(l)l.remove()};g.appendChild(f);
     document.getElementById('opl').href=full;document.getElementById('op').hidden=false;
   }
+  // מי שכבר השאיר פרטים במכשיר הזה לא ממלא שוב
+  var known='';try{known=localStorage.getItem('go_lead')||''}catch(e){}
+  if(!src){g.innerHTML='<p class="err">הקישור לא שלם. אפשר לכתוב לי בוואטסאפ ואשלח את המדריך.</p>'}
+  else if(known){showGuide()}
+  else{
+    document.getElementById('m').hidden=true;document.getElementById('gate').hidden=false;
+    if(q.n)document.getElementById('gk').textContent='"'+q.n+'" מוכן בשבילך';
+  }
+  var gf=document.getElementById('gf'),gm=document.getElementById('gm'),fN=gf.elements['name'],fP=gf.elements['phone'];
+  gf.onsubmit=function(ev){
+    ev.preventDefault();
+    var nm=fN.value.trim(),ph=fP.value.replace(/[^\d+]/g,'');
+    if(ph.indexOf('+972')===0)ph='0'+ph.slice(4);else if(ph.indexOf('972')===0)ph='0'+ph.slice(3);
+    fN.setAttribute('aria-invalid',nm.length<2);fP.setAttribute('aria-invalid',!/^05\d{8}$/.test(ph));
+    if(nm.length<2){gm.textContent='צריך שם';fN.focus();return}
+    if(!/^05\d{8}$/.test(ph)){gm.textContent='צריך מספר נייד, למשל 0501234567';fP.focus();return}
+    gm.textContent='';
+    var lead=JSON.stringify({api:'lead',funnel:'מדריך '+(q.n||q.k||'אינסטגרם'),name:nm,phone:ph,instagram:'',notes:'מדריך: '+(q.n||id)+(q.k?' · מילה: '+q.k:'')+(q.r?' · ריל: '+q.r:'')});
+    try{fetch(LOG,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},keepalive:true,body:lead})}catch(e){}
+    try{localStorage.setItem('go_lead',ph)}catch(e){}
+    send('lead');
+    showGuide();
+  };
   var vid=Math.random().toString(36).slice(2)+Date.now().toString(36),t0=Date.now(),act=0,last=Date.now(),vis=document.visibilityState==='visible';
   function tick(){var n=Date.now();if(vis)act+=n-last;last=n}
   function send(ev,extra){
