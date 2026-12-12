@@ -3,6 +3,9 @@
 // there, never here), and answers the page's own server calls (/stamp, /data, /control/said ...) from that server.
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbyEVRiwDzwsp07moNM2kHhZg9toAIy9FfhX0PNgjZ6RC6xOGQv3GZnCcNTPlfHxHZOC/exec', K = 'dash_tok', DK = 'dash_data', OV = 'dash_ov';
+  // 12.12 (Aviel: "בלי סיסמה"): the personal link carries a login made by the Mac; it is kept here and removed from the address
+  var lk = location.hash.match(/(?:^#|&)k=([a-f0-9]{40,80})/);
+  if (lk) { localStorage.setItem(K, lk[1]); history.replaceState(null, '', location.pathname); }
   var tok = localStorage.getItem(K), raw = null;
   try { raw = JSON.parse(localStorage.getItem(DK) || 'null'); } catch (e) {}
   localStorage.setItem('aviel_gate', 'web');   // the page's own gate is replaced by the server login below
@@ -29,6 +32,28 @@
     localStorage.setItem(OV, JSON.stringify(ovs().filter(function (x) { return x.at >= (j.pushed || 0); })));
   }
   function resp(x, code) { return new Response(JSON.stringify(x), { status: code || 200, headers: { 'Content-Type': 'application/json' } }); }
+  // a press on the phone: queued at Google, done by the Mac (about 20 seconds), then the result and the new data come back
+  function act(o, wait) {
+    o.a = 'act';
+    try { var el = document.getElementById('toast'); el.textContent = o.op === 'refresh' ? 'המחשב מושך מספרים חדשים, זה לוקח עד דקה...' : 'שולח למחשב...'; el.classList.remove('bad'); el.classList.add('on'); } catch (e) {}
+    return call(o).then(function (j) {
+      if (j.login) { lost(); throw 0; }
+      if (!j.ok) return { ok: false, error: j.error || 'לא נשמר. לנסות שוב.' };
+      var end = Date.now() + wait;
+      return new Promise(function (done) {
+        (function poll() {
+          setTimeout(function () {
+            call({ a: 'res', aid: j.aid }).then(function (q) {
+              if (q.done) return call({ a: 'data' }).then(function (d) { if (d.ok && d.payload) keep(d); done(q.r || { ok: true }); }, function () { done(q.r || { ok: true }); });
+              if (Date.now() > end) return done({ ok: true, late: true, msg: 'נשלח למחשב. הוא לא ענה עדיין, כנראה כבוי או ישן. זה יבוצע כשהוא יתעורר.' });
+              poll();
+            }, function () { if (Date.now() > end) done({ ok: false, error: 'אין חיבור. לנסות שוב.' }); else poll(); });
+          }, 2500);
+        })();
+      });
+    });
+  }
+  function ctl() { var r = JSON.parse(localStorage.getItem(DK) || '{}'); return (r.payload && r.payload.control) || {}; }
   function lost() { localStorage.removeItem(K); if (!gated) { gated = true; login('הכניסה פגה. צריך להיכנס שוב.'); } }
 
   var of = window.fetch.bind(window);
@@ -37,25 +62,29 @@
     var p = u.split('?')[0];
     if (gated && p !== '/index.html') return Promise.resolve(resp({}, 503));
     if (p === '/stamp' || p === '/ping') return call({ a: 'stamp' }).then(function (j) { if (j.login) lost(); return resp(j.ok ? { stamp: j.stamp } : {}, j.ok ? 200 : 503); });
-    if (p === '/data' || p === '/refresh') return call({ a: 'data' }).then(function (j) {
+    if (p === '/refresh') return act({ op: 'refresh' }, 150000).then(function () { return call({ a: 'data' }); }).then(function (j) {
       if (j.login) { lost(); throw 0; }
       if (!j.ok || !j.payload) throw 0;
-      keep(j); var d = withOv(j);
-      return resp(p === '/data' ? { stamp: j.stamp, data: d.data } : { stamp: j.stamp, result: { ok: true, sources: {} }, data: d.data });
+      keep(j); return resp({ stamp: j.stamp, result: { ok: true, sources: {} }, data: withOv(j).data });
     });
-    if (p === '/control') { var r0 = JSON.parse(localStorage.getItem(DK) || '{}'); return Promise.resolve(resp((r0.payload && r0.payload.control) || {})); }
-    if (p === '/control/said') {
-      var b = {}; try { b = JSON.parse(o && o.body || '{}'); } catch (e) {}
-      return call({ a: 'said', id: b.id, on: b.on !== false, kind: b.kind }).then(function (j) {
+    if (p === '/data') return call({ a: 'data' }).then(function (j) {
+      if (j.login) { lost(); throw 0; }
+      if (!j.ok || !j.payload) throw 0;
+      keep(j); return resp({ stamp: j.stamp, data: withOv(j).data });
+    });
+    if (p === '/control') return Promise.resolve(resp(ctl()));
+    var b = {}; try { b = JSON.parse(o && o.body || '{}'); } catch (e) {}
+    if (p === '/control/said') {   // shows green at once; the Mac confirms in the background
+      return call({ a: 'act', op: 'said', id: b.id, on: b.on !== false, kind: b.kind }).then(function (j) {
         if (j.login) { lost(); throw 0; }
         if (!j.ok) return resp({ ok: false, error: j.error || 'לא נשמר. לנסות שוב.' });
         var a = ovs(); a.push({ id: b.id, on: b.on !== false, kind: b.kind === 'trial' ? 'trial' : 'regular', at: j.at }); localStorage.setItem(OV, JSON.stringify(a.slice(-30)));
-        return resp({ ok: true, msg: b.on === false ? 'הסימון בוטל. המחשב יעדכן את זה בדקות הקרובות.' : 'נשמר. המחשב יסמן את זה בדקות הקרובות, והגיבוי יעלה רק אם הפוסט לא עלה.' });
+        return resp({ ok: true, msg: b.on === false ? 'הסימון בוטל. המחשב יעדכן תוך חצי דקה.' : 'נשמר. אם הפוסט לא יעלה בזמן, המערכת מעלה אותו עשר דקות אחרי.' });
       });
     }
-    if (p === '/control/move' || p === '/control/music') {
-      var r1 = JSON.parse(localStorage.getItem(DK) || '{}');
-      return Promise.resolve(resp({ ok: false, error: 'את זה משנים רק מהמחשב.', state: (r1.payload && r1.payload.control) || {} }));
+    if (p === '/control/move' || p === '/control/music') {   // waits for the Mac's answer (a clash question, an error, or done)
+      var q = p === '/control/move' ? { op: 'move', id: b.id, to: b.at, force: !!b.force } : { op: 'music', id: b.id, mode: b.mode };
+      return act(q, 75000).then(function (r) { r.state = ctl(); return resp(r); });
     }
     if (p === '/index.html') return of('index.html', o);
     return of(u, o);
