@@ -106,6 +106,10 @@ html.pdf #gate{display:none}
   var vid=Math.random().toString(36).slice(2)+Date.now().toString(36),t0=Date.now();
   function send(ev,x){var b=JSON.stringify({api:'visit',ev:ev,vid:vid,k:K,r:q.r||'',g:N,src:q.s||'ig',sec:Math.round((Date.now()-t0)/1000),ref:document.referrer.slice(0,80),ua:/iPhone|Android/.test(navigator.userAgent)?'phone':'other',x:x||''});
     try{navigator.sendBeacon(LOG,new Blob([b],{type:'text/plain'}))}catch(e){}}
+  var T='https://aviel-ig-dm.aviel-ig-dm.workers.dev/t',act=0,dep=0,lastS=-1;
+  function tr(ev,x){var o={ev:ev,vid:vid,u:q.u||'',a:q.a||'',g:N,sec:act,depth:dep};if(x)for(var k in x)o[k]=x[k];
+    try{navigator.sendBeacon(T,new Blob([JSON.stringify(o)],{type:'text/plain'}))}catch(e){}}
+  function dp(){var h=document.documentElement,d=Math.round((scrollY+innerHeight)/Math.max(h.scrollHeight,1)*100);if(d>dep)dep=Math.min(100,d)}
   var known='';try{known=localStorage.getItem('go_lead')||''}catch(e){}
   var gate=document.getElementById('gate');
   if(!known&&q.s!=='app'){gate.hidden=false;document.body.style.overflow='hidden'}
@@ -118,8 +122,13 @@ html.pdf #gate{display:none}
     var lead=JSON.stringify({api:'lead',funnel:'מדריך '+N,name:nm,phone:ph,instagram:'',notes:'מדריך: '+N+' · מילה: '+K+(q.r?' · ריל: '+q.r:'')});
     try{fetch(LOG,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},keepalive:true,body:lead})}catch(e){}
     try{localStorage.setItem('go_lead',ph)}catch(e){}
-    send('lead');gate.hidden=true;document.body.style.overflow='';window.scrollTo(0,0)};
-  send('open');
+    tr('lead',{phone:ph,name:nm});send('lead');gate.hidden=true;document.body.style.overflow='';window.scrollTo(0,0)};
+  send('open');tr('open');
+  addEventListener('scroll',function(){if(gate.hidden)dp()},{passive:true});
+  setInterval(function(){if(document.visibilityState==='visible'&&gate.hidden)act++},1000);
+  setInterval(function(){if(act!==lastS){lastS=act;dp();tr('beat')}},15000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&gate.hidden){dp();tr('beat')}});
+  addEventListener('pagehide',function(){if(gate.hidden){dp();tr('beat')}});
   addEventListener('pagehide',function(){send('time')});setTimeout(function(){send('time')},30000);
   document.getElementById('wa2').addEventListener('click',function(){send('wa','bottom')});
 })();
