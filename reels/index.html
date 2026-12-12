@@ -451,12 +451,12 @@ footer{color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-
 .hrMap .hh{color:var(--mut);font-size:12px;text-align:center;padding:4px 0}.hrMap .dd{color:var(--mut);display:flex;align-items:center}
 .hrMap .c{border-radius:8px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#202024;color:var(--dim)}
 .hrMap .c b{font-size:15px;color:#fff}.hrMap .c i{font-style:normal;font-size:11px;color:rgba(255,255,255,.7)}.hrMap .c.top{outline:2px solid var(--gold);outline-offset:-2px}
-.hrH3{font-size:15px;margin:22px 0 8px;color:var(--fg)}.hrHist{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.howto.hrNote{margin:10px 0 0}.hrH3{font-size:15px;margin:22px 0 8px;color:var(--fg)}.hrHist{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .hrHist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}.hrHist li span{color:var(--mut)}.hrHist li.now{color:var(--gold2);font-weight:600}
 .wkc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:220px;margin-top:12px}
 .wkc .w{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:var(--mut);min-width:0}
 .wkc .w em{font-style:normal;color:var(--fg);font-size:11px;white-space:nowrap}.wkc .w i{display:block;width:100%;max-width:38px;background:#1e7f4f;border-radius:6px 6px 2px 2px;min-height:2px}
-.wkc .w.now i{background:repeating-linear-gradient(135deg,#1e7f4f 0 6px,#2a9a63 6px 12px)}.wkc .w.none i{background:#3a3a40}.wkc .w small{font-size:10px;color:var(--dim)}
+.wkc .w.now i{background:repeating-linear-gradient(135deg,#1e7f4f 0 6px,#2a9a63 6px 12px)}.wkc .w.none i{background:#3a3a40}.wkc .w.few i{opacity:.4}.wkc .w small{font-size:10px;color:var(--dim)}
 @media(max-width:600px){.hrTop{grid-template-columns:1fr}.hrMap{grid-template-columns:46px repeat(4,minmax(0,1fr))}.hrMap .c{min-height:40px}.hrMap .c b{font-size:13px}.wkc{gap:3px;height:180px}.wkc .w em{font-size:9px}.wkc .w span{font-size:9px}}
 .wkHours{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}.wkHours div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.wkHours b{display:block;font-size:13px;opacity:.7;font-weight:500}.wkHours strong{display:block;font-size:22px;margin:4px 0}.wkHours span{font-size:13px;opacity:.75;line-height:1.45}
 .lessons{list-style:none;display:grid;gap:10px;margin:22px 0 0;padding:0}
@@ -738,13 +738,13 @@ header.top{padding:calc(26px + env(safe-area-inset-top)) 0 18px;display:flex;fle
       <p class="sub" id="hrSub"></p>
       <div class="hrTop" id="hrTop"></div>
       <div class="hrMap" id="hrMap" role="table" aria-label="צפיות טיפוסיות לפי יום ושעה"></div>
-      <p class="howto">כל משבצת: כמה צפיות מקבל בדרך כלל פוסט רגיל שעלה ביום ובשעות האלה, ב-12 השבועות האחרונים. ירוק כהה = טוב יותר. משבצת ריקה = פחות משלושה פוסטים, אז אין ממה ללמוד. טריילים לא נספרים.</p>
+      <p class="howto hrNote">כל משבצת: כמה צפיות מקבל בדרך כלל פוסט רגיל שעלה ביום ובשעות האלה, ב-12 השבועות האחרונים. ירוק כהה = טוב יותר. משבצת ריקה = פחות משלושה פוסטים, אז אין ממה ללמוד. טריילים לא נספרים.</p>
       <h3 class="hrH3">השעה הכי טובה, שבוע אחרי שבוע</h3>
       <ol class="hrHist" id="hrHist"></ol>
     </section>
     <section id="wkcSec" style="display:none">
       <h2>כל שבוע</h2>
-      <p class="sub">כל עמודה היא שבוע. הגובה הוא כמה צפיות קיבל פוסט רגיל טיפוסי באותו שבוע. מתחת: כמה פוסטים רגילים עלו. השבוע הנוכחי עוד מתעדכן.</p>
+      <p class="sub">כל עמודה היא שבוע. הגובה הוא כמה צפיות קיבל פוסט רגיל טיפוסי באותו שבוע. מתחת: כמה פוסטים רגילים עלו. עמודה חיוורת = פחות משלושה פוסטים, אל תסיק ממנה. חץ ↑ = שבוע שחרג מהגרף. השבוע הנוכחי עוד מתעדכן.</p>
       <div class="wkc" id="wkc"></div>
     </section>
     <section>
@@ -1494,8 +1494,8 @@ function hoursDraw(){const D=window.DATA||{},H=D.hours,$=q=>document.querySelect
     return `<div class="c${top.has(d+'-'+b)?' top':''}" role="cell" style="background:${bg}" title="${c.n} פוסטים" aria-label="${e(H.days[d])} ${e(H.blocks[b])}: ${c.med} צפיות, ${c.n} פוסטים"><b>${k(c.med)}</b><i>${c.n} פוסטים</i></div>`}).join('')});
   $('#hrMap').innerHTML=m;
   $('#hrHist').innerHTML=(H.history||[]).slice().reverse().map((h,i)=>`<li class="${i?'':'now'}"><span>${i?'עד '+e(h.week):'היום'}</span>${h.best?`${e(h.best)} · ${k(h.med)}`:'אין מספיק פוסטים'}</li>`).join('');
-  const W=H.weeks||[],mx=Math.max(1,...W.map(w=>w.med||0));
-  $('#wkc').innerHTML=W.map(w=>`<div class="w${w.now?' now':''}${w.med==null?' none':''}" title="שבוע ${e(w.start)}: ${w.n} פוסטים, סך הכל ${w.total} צפיות"><em>${w.med==null?'':k(w.med)}</em><i style="height:${w.med==null?2:Math.max(3,Math.round(w.med/mx*150))}px"></i><span>${e(w.start)}</span><small>${w.n}</small></div>`).join('');
+  const W=H.weeks||[],vs=W.filter(w=>w.n>=3&&w.med!=null).map(w=>w.med).sort((a,b)=>a-b),mx=Math.max(1,vs.length?vs[vs.length-1]*1.15:Math.max(...W.map(w=>w.med||0)));
+  $('#wkc').innerHTML=W.map(w=>`<div class="w${w.now?' now':''}${w.med==null?' none':''}${w.n&&w.n<3?' few':''}" title="שבוע ${e(w.start)}: ${w.n} פוסטים, סך הכל ${w.total} צפיות"><em>${w.med==null?'':k(w.med)+(w.med>mx?' ↑':'')}</em><i style="height:${w.med==null?2:Math.max(3,Math.round(Math.min(w.med,mx)/mx*150))}px"></i><span>${e(w.start)}</span><small>${w.n}</small></div>`).join('');
 }
 // 8.12: the weekly lesson (written every Thursday by the weekly review: what worked, why, at what hours)
 function weekly(){const D=window.DATA||{},$=q=>document.querySelector(q),W=D.weekly;if(!W||!W.points)return;const e=t=>String(t||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
