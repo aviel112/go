@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>מה להקליט · הקלטות מוכנות</title>
+<style>
+:root{--bg:#0b0a08;--card:#16140f;--ln:#2a261d;--fg:#f2ede4;--mut:#a69e90;--gold:#e2b04a;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Arial Hebrew",system-ui,sans-serif}
+body{padding:0 max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left))}main{max-width:640px;margin:0 auto}
+.top{position:sticky;top:0;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--ln);z-index:5}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mode button{font:inherit;font-weight:700;font-size:15px;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--mut)}
+.mode button[aria-pressed=true]{color:var(--fg);border-color:var(--fg)}
+.prog{font-size:14px;color:var(--mut);margin-top:8px;text-align:center}.prog b{color:var(--gold)}
+h1{font-size:30px;margin:18px 0 4px}.sub{color:var(--mut);font-size:15px;line-height:1.5}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;margin:14px 0}
+.box b{color:var(--gold);font-size:14px;display:block;margin-bottom:6px}
+.box ul{margin:0;padding:0 18px 0 0;font-size:17px;line-height:1.6}
+.grp{font-size:14px;font-weight:800;color:var(--gold);margin:22px 2px 4px}
+.c{position:relative;border-radius:16px;padding:16px 16px 14px 16px;margin:10px 0;background:var(--card);border:1px solid var(--ln)}
+.c .no{position:absolute;top:12px;left:14px;font-size:40px;font-weight:900;color:var(--gold);line-height:1;opacity:.9}
+.c h2{font-size:19px;margin:0 0 4px;padding-left:56px}.c .w{font-size:14px;color:var(--mut);padding-left:56px}
+.c .s{font-size:23px;font-weight:700;line-height:1.55;margin:12px 0}
+.c label{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--mut)}
+.c input{width:22px;height:22px;accent-color:var(--gold)}
+.c.done{opacity:.45}.c.done label{color:var(--gold)}
+body.one .c{display:none}body.one .c.cur{display:block}body.one .c .s{font-size:31px}body.one .grp,body.one .intro{display:none}
+.nav{display:none;grid-template-columns:1fr 2fr;gap:10px;margin-top:14px}body.one .nav{display:grid}
+.nav button{font:inherit;font-weight:800;font-size:20px;padding:18px 8px;border-radius:16px;border:1px solid var(--ln);background:var(--card);color:var(--fg)}
+.nav .go{background:var(--fg);color:var(--bg)}
+</style></head><body><main>
+<div class="top"><div class="mode"><button id="mAll" aria-pressed="true">כל הרשימה</button><button id="mOne" aria-pressed="false">אחת בכל פעם</button></div><div class="prog" id="prog"></div></div>
+<div class="intro"><h1>מה להקליט</h1>
+<div class="sub">11 הקלטות קצרות, 10 עד 15 שניות כל אחת. מקליטים באפליקציה של האוטומציות: מסך מצב, כרטיס "הקלטות מוכנות". שם מופיע אותו טקסט בגדול בזמן ההקלטה.</div>
+<div class="box"><b>לפני שמתחילים</b><ul>
+<li>חדר שקט, בלי מוזיקה, טלוויזיה או מזגן ברקע</li>
+<li>הטלפון בגובה הפה, בערך 20 ס״מ ממך</li>
+<li>לדבר כמו הודעה קולית לחבר, לא להקריא. מותר לשנות מילים</li>
+<li>לחייך כשמדברים, זה נשמע בקול</li>
+<li>נתקעת? מקליטים שוב, רק האחרונה נשמרת</li>
+</ul></div>
+<div class="box"><b>בזה הסדר</b><ul><li>קודם 5 ההקלטות של המדריכים, כי הן יוצאות לבד</li><li>אחר כך 6 ההקלטות לתשובות</li></ul></div></div>
+<div id="v"></div>
+<div class="nav"><button id="prev">אחורה</button><button class="go" id="next">הבא</button></div>
+</main><script>
+var R=[{"t": "כפית · קינוח כל ערב", "w": "יוצאת לבד, 20 דקות אחרי שמישהו קרא את מדריך הקינוחים עד הסוף", "s": "היי, זה אביאל\nשמחתי לראות שמדריך הקינוחים נקרא עד הסוף\nטיפ אחד ממני: להכין שתיים-שלוש מנות כבר בתחילת השבוע. ככה בערב לא צריך לחשוב, פשוט פותחים את המקרר\nמחכה לשמוע איזה יצא הכי טוב"}, {"t": "בונים · שריר בלי כרס", "w": "יוצאת לבד, למי שקרא את מדריך המסה עד הסוף", "s": "היי, זה אביאל\nשמחתי לראות שהמדריך של שריר בלי כרס נקרא עד הסוף\nהטעות הכי נפוצה שאני רואה במסה: לרוץ קדימה עם הקלוריות. לאט ובשליטה, ומודדים מותן כל שבועיים\nאם רוצים שנעבור על המספרים ביחד, רק לכתוב לי"}, {"t": "כרית · הלילה שמחליט על המחר", "w": "יוצאת לבד, למי שקרא את מדריך השינה עד הסוף", "s": "היי, זה אביאל\nשמחתי לראות שהמדריך על שינה נקרא עד הסוף\nאם לבחור רק דבר אחד להתחיל ממנו: להכין את האוכל של מחר בשעה שלפני השינה. הראש נרגע, ובבוקר כבר אין החלטות\nמחכה לשמוע איך עבר השבוע הראשון"}, {"t": "זרועות · זרועות ב-4 שבועות", "w": "יוצאת לבד, למי שקרא את מדריך הזרועות עד הסוף", "s": "היי, זה אביאל\nשמחתי לראות שמדריך הזרועות נקרא עד הסוף\nהסוד פה הוא לא עוד סטים. טכניקה נקייה, ירידה איטית, ועולים במשקל רק כשכל החזרות נקיות\nואחרי ארבעה שבועות אני רוצה לשמוע את המספר במדידה"}, {"t": "ישבן · רגליים וישבן", "w": "יוצאת לבד, למי שקרא את מדריך הרגליים והישבן עד הסוף", "s": "היי, זה אביאל\nשמחתי לראות שהמדריך של רגליים וישבן נקרא עד הסוף\nמה שהכי משנה פה זה טווח תנועה מלא. עדיף משקל קל יותר ועמוק, מאשר כבד וחצי תנועה\nואם יש תרגיל שלא בטוח איך עושים, לצלם סט מהצד ולשלוח לי פה"}, {"t": "תודה על התשובה", "w": "לשליחה בלחיצה, כשמישהו ענה לך", "s": "איזה כיף לקבל תשובה\nבשביל זה אני שולח את המדריכים, שיהיה עם מה להתחיל\nואני פה לכל שאלה, לאורך כל הדרך"}, {"t": "הזמנה לשיחת התאמה", "w": "לשליחה בלחיצה. אחריה יוצא לבד הקישור לשיחה", "s": "אם רוצים שאבנה משהו שמתאים בדיוק, יש לי שיחת התאמה קצרה של רבע שעה בטלפון\nארבע שאלות קצרות בקישור שאני שולח עכשיו, ואני חוזר בעצמי"}, {"t": "תשלחו סרטון של התרגיל", "w": "לשליחה בלחיצה, כשמישהו שואל על תרגיל", "s": "כדי לענות באמת ולא לנחש, הכי טוב לצלם סט אחד מהצד ולשלוח לי פה\nאני מסתכל ואומר בדיוק מה לתקן"}, {"t": "שאלה מורכבת, צריך עוד פרטים", "w": "לשליחה בלחיצה, כששואלים משהו שאי אפשר לענות עליו בשורה", "s": "שאלה מצוינת\nכדי לתת תשובה מדויקת ולא כללית, חשוב לי לדעת שלושה דברים: מה המטרה, כמה אימונים בשבוע היום, ומה הכי מפריע כרגע"}, {"t": "קשה להתמיד", "w": "לשליחה בלחיצה, כשכותבים שאין זמן או שקשה להחזיק", "s": "מה שאני הכי אומר למתאמנים שלי: לא צריך להיות מושלמים, צריך להיות עקביים\nבוחרים דבר אחד קטן לשבוע הקרוב, עושים אותו, ורק אז מוסיפים עוד אחד"}, {"t": "אחד על אחד במכון", "w": "לשליחה בלחיצה, למי שנשמע שמתעניין באימון", "s": "ככה אני עובד: אחד על אחד במכון, ואני מתאמן יחד כל סט, לא עומד מהצד עם שעון\nאם זה מעניין, רק לכתוב לי ונדבר"}],K='hakltot-v1',D={},cur=0;try{D=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){var h='';R.forEach(function(r,i){if(i===0)h+='<div class="grp">לפני ההודעה למי שקרא את המדריך</div>';if(i===5)h+='<div class="grp">לתשובות</div>';
+ h+='<div class="c'+(D[i]?' done':'')+(i===cur?' cur':'')+'"><div class="no">'+(i+1)+'</div><h2>'+esc(r.t)+'</h2><div class="w">'+esc(r.w)+'</div><div class="s">'+esc(r.s).replace(/\n/g,'<br>')+'</div><label><input type="checkbox" data-i="'+i+'"'+(D[i]?' checked':'')+'>הוקלט</label></div>'});
+ document.getElementById('v').innerHTML=h;var n=R.filter(function(r,i){return D[i]}).length;
+ document.getElementById('prog').innerHTML='<b>'+n+'</b> מתוך '+R.length+' הוקלטו';
+ document.getElementById('prev').disabled=cur===0;document.getElementById('next').textContent=cur===R.length-1?'מההתחלה':'הבא'}
+document.getElementById('v').onchange=function(e){var i=e.target.getAttribute('data-i');if(i!==null){D[i]=e.target.checked;localStorage.setItem(K,JSON.stringify(D));if(e.target.checked&&document.body.classList.contains('one')&&cur<R.length-1)cur++;draw()}};
+function mode(o){document.body.classList.toggle('one',o);document.getElementById('mAll').setAttribute('aria-pressed',!o);document.getElementById('mOne').setAttribute('aria-pressed',o);if(o){cur=0;while(cur<R.length-1&&D[cur])cur++}draw();scrollTo(0,0)}
+document.getElementById('mAll').onclick=function(){mode(false)};document.getElementById('mOne').onclick=function(){mode(true)};
+document.getElementById('next').onclick=function(){cur=cur<R.length-1?cur+1:0;draw()};
+document.getElementById('prev').onclick=function(){if(cur>0){cur--;draw()}};
+draw();
+</script></body></html>
