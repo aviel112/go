@@ -62,6 +62,7 @@ td:first-child{color:var(--tx);font-weight:700}
 .end>*:not(.ph):not(.sh){position:relative}
 .end h2{border:0;color:var(--tx);font-size:30px;line-height:1.1;margin:0 0 10px;padding:0}
 .end p{color:#ddd6ca;margin-bottom:18px}
+.wa.call{background:linear-gradient(90deg,#c8963a,#f3d58c);color:#1b1407;margin-bottom:10px}
 .wa{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--green);color:#05301a;text-decoration:none;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;border:0;width:100%;font-family:inherit;cursor:pointer}
 .wa small{display:block;font-weight:500;font-size:13.5px}
 .wa i{font-style:normal;background:#05301a;color:#fff;border-radius:30px;padding:8px 16px;white-space:nowrap;font-size:15px}
@@ -96,7 +97,8 @@ html.pdf #gate{display:none}
 <section class="end"><div class="ph"></div><div class="sh"></div>
 <h2>רוצים שזה יקרה מהר יותר?</h2>
 <p>אני לא מאמן מהצד. באימון אחד על אחד אני מתאמן איתך, סט מול סט, ובונה איתך תפריט ותוכנית לפי המטרה שלך.</p>
-<a class="wa" id="wa2" href="https://wa.me/972537718200?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%90%D7%9C%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%22%D7%96%D7%A8%D7%95%D7%A2%D7%95%D7%AA%20%D7%91-4%20%D7%A9%D7%91%D7%95%D7%A2%D7%95%D7%AA%22%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%9C%D7%99%D7%95%D7%95%D7%99"><span>כתבו לי בוואטסאפ<small>שיחת התאמה קצרה, בלי התחייבות</small></span><i>לוואטסאפ</i></a>
+<a class="wa call" id="call2" href="https://aviel112.github.io/sicha/?s=guide"><span>שיחת התאמה של רבע שעה<small>4 שאלות קצרות, ואני חוזר אליך בטלפון</small></span><i>לקביעה</i></a>
+<a class="wa" id="wa2" href="https://wa.me/972537718200?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%90%D7%9C%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%22%D7%96%D7%A8%D7%95%D7%A2%D7%95%D7%AA%20%D7%91-4%20%D7%A9%D7%91%D7%95%D7%A2%D7%95%D7%AA%22%20%D7%95%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94"><span>שאלה? כתבו לי בוואטסאפ<small>אני עונה בעצמי</small></span><i>לוואטסאפ</i></a>
 </section>
 <footer>אביאל עמירה · @avielife1 · המידע כללי ואינו מחליף ייעוץ רפואי</footer>
 <script>
@@ -121,7 +123,7 @@ html.pdf #gate{display:none}
     if(!/^05\d{8}$/.test(ph)){gm.textContent='צריך מספר נייד, למשל 0501234567';fP.focus();return}
     var lead=JSON.stringify({api:'lead',funnel:'מדריך '+N,name:nm,phone:ph,instagram:'',notes:'מדריך: '+N+' · מילה: '+K+(q.r?' · ריל: '+q.r:'')});
     try{fetch(LOG,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},keepalive:true,body:lead})}catch(e){}
-    try{localStorage.setItem('go_lead',ph)}catch(e){}
+    try{localStorage.setItem('go_lead',ph);localStorage.setItem('go_name',nm)}catch(e){}
     tr('lead',{phone:ph,name:nm});send('lead');gate.hidden=true;document.body.style.overflow='';window.scrollTo(0,0)};
   send('open');tr('open');
   addEventListener('scroll',function(){if(gate.hidden)dp()},{passive:true});
@@ -131,5 +133,8 @@ html.pdf #gate{display:none}
   addEventListener('pagehide',function(){if(gate.hidden){dp();tr('beat')}});
   addEventListener('pagehide',function(){send('time')});setTimeout(function(){send('time')},30000);
   document.getElementById('wa2').addEventListener('click',function(){send('wa','bottom')});
+  document.getElementById('call2').addEventListener('click',function(){var p='',n='';try{p=localStorage.getItem('go_lead')||'';n=localStorage.getItem('go_name')||''}catch(e){}
+    this.href='https://aviel112.github.io/sicha/?s=guide#u='+encodeURIComponent(q.u||'')+'&a='+encodeURIComponent(q.a||'')+'&g='+encodeURIComponent(N)+'&p='+encodeURIComponent(p)+'&n='+encodeURIComponent(n);
+    dp();tr('beat');send('call','bottom')});
 })();
 </script></body></html>
