@@ -1,0 +1,1686 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141416">
+<title>מה עלה · avielife1</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="רילסים"><meta name="robots" content="noindex,nofollow">
+<style>
+:root{
+  --bg:#141416;--panel:#1b1b1e;--line:#29292d;--line2:#37373c;
+  --fg:#ecebe6;--mut:#a9a59d;--dim:#77736c;
+  --gold:#d0b47c;--gold2:#e6d4a8;--goldbg:#221e15;
+  --up:#8fcf9f;--down:#e59a8a;
+  --chip:#232327;--s1:#86aee0;--s2:#dca07c;--s3:#86c4a4;--s4:#d9b874;--s5:#b0a4e2;--reg:#585d69;--sel:#4a4130;--selfg:#ecebe6;
+  --r:14px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","Arial Hebrew",sans-serif;
+  color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--fg);background:var(--bg);line-height:1.5;font-size:16px;padding:0 max(18px,env(safe-area-inset-right)) 64px max(18px,env(safe-area-inset-left));font-feature-settings:"tnum" 1}
+::selection{background:var(--sel);color:var(--selfg)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line2);border-radius:10px;border:3px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+main{max-width:1040px;margin:0 auto}
+header{padding:calc(28px + env(safe-area-inset-top)) 0 18px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px}
+h1{font-size:clamp(34px,7vw,52px);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.meta{color:var(--mut);font-size:14px;margin-top:6px}
+.meta b{color:var(--fg);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px;gap:2px}
+.seg button{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--mut);padding:7px 14px;border-radius:999px;transition:background .25s cubic-bezier(.2,.8,.2,1),color .25s}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.seg button:hover:not([aria-pressed=true]){color:var(--fg)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:6px 0 40px}
+.strip div{padding:18px 4px 18px 18px;border-inline-start:1px solid var(--line)}
+.strip div:first-child{border-inline-start:0;padding-inline-start:0}
+.strip dt{font-size:13px;color:var(--mut)}
+.strip dd{font-size:clamp(22px,4.6vw,32px);font-weight:650;letter-spacing:-.02em;margin-top:2px}
+.strip small{display:block;font-size:12.5px;color:var(--dim);margin-top:2px}
+@media (max-width:640px){.strip{grid-template-columns:1fr 1fr}.strip div:nth-child(3){border-inline-start:0;padding-inline-start:0}.strip div:nth-child(n+3){border-top:1px solid var(--line)}}
+section{margin:0 0 52px}
+h2{font-size:22px;font-weight:650;letter-spacing:-.01em;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+/* chart */
+.chart{position:relative;height:210px;border-bottom:1px solid var(--line2)}
+.chart svg{width:100%;height:100%;display:block;overflow:visible}
+.chart rect{transition:opacity .2s}
+.chart rect:hover{opacity:.75}
+.tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);font-size:13px;padding:7px 10px;border-radius:9px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .15s;max-width:260px;overflow:hidden;text-overflow:ellipsis;z-index:2}
+.tip b{display:block;font-size:15px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+/* series */
+.ser{display:grid;gap:0}
+.ser .row{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr auto;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ser .name{font-weight:600;display:flex;align-items:center;gap:12px;min-width:0}.ser .sth{flex:0 0 44px;aspect-ratio:9/16;border-radius:8px;background:var(--chip) center/cover no-repeat}.ser .name small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:8px;transform-origin:right;animation:grow 900ms cubic-bezier(.16,1,.3,1) both}
+.bar.base i{background:var(--dim)}
+@keyframes grow{from{transform:scaleX(0)}}
+.ser .val{text-align:left;min-width:92px;font-weight:650}
+.ser .val small{display:block;font-weight:500;font-size:13px}
+.up{color:var(--up)}.down{color:var(--down)}
+/* filters */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--mut);border:1px solid var(--line2);padding:6px 12px;border-radius:999px;transition:border-color .2s,color .2s}
+.chip[aria-pressed=true]{color:var(--gold2);border-color:var(--gold);background:var(--goldbg)}
+.chip:hover{color:var(--fg)}
+select{font:inherit;font-size:14px;color:var(--fg);background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:7px 10px}
+/* list */
+.list{list-style:none;padding:0}
+.post{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.post .th{width:62px;height:84px;border-radius:10px;background:var(--panel) center/cover no-repeat;border:1px solid var(--line)}
+.post h3{font-size:15.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post h3 a{text-decoration:none}.post h3 a:hover{text-decoration:underline}
+.tags{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:4px;font-size:13px;color:var(--mut)}
+.tag{color:var(--gold2)}
+.tag.trial{color:var(--fg);border:1px solid var(--line2);border-radius:6px;padding:0 6px}
+.stats{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13px;color:var(--mut)}
+.stats b{color:var(--fg);font-weight:600}
+.views{text-align:left;font-size:22px;font-weight:650;letter-spacing:-.02em}
+.views small{display:block;font-size:12px;color:var(--mut);font-weight:500;letter-spacing:0}
+.more{all:unset;cursor:pointer;display:block;margin:18px auto 0;font-size:14px;font-weight:600;color:var(--gold2);padding:10px 18px;border:1px solid var(--line2);border-radius:999px}
+.empty{color:var(--mut);padding:24px 0}
+/* per platform (Aviel 8.12: a section for each, with pictures) */
+.plats{display:flex;flex-direction:column;gap:30px;margin:8px 0 34px}
+.plat h3{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:10px}.plat h3 svg{flex:none}
+.plat h3 small{color:var(--mut);font-weight:400;font-size:13.5px}
+.rail{display:flex;gap:12px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
+.rail::-webkit-scrollbar{height:14px}.rail::-webkit-scrollbar-track{background:var(--chip);border-radius:99px}.rail::-webkit-scrollbar-thumb{background:#6e6e73;border-radius:99px;border:3px solid var(--chip)}.rail::-webkit-scrollbar-thumb:hover{background:#a1a1a6}
+.rnav{display:flex;justify-content:flex-end;gap:10px;margin:-4px 0 10px}
+.rnav button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;background:var(--chip);color:var(--fg);display:grid;place-items:center}
+.rnav button svg{width:22px;height:22px}
+.pn{color:var(--mut);font-weight:500;font-size:.62em;margin-inline-start:6px}
+.peaks{display:flex;gap:14px;overflow-x:auto;margin-top:16px;padding-bottom:6px}
+.pk{flex:0 0 auto;display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;min-width:0}
+.pk i{flex:none;width:44px;aspect-ratio:9/16;border-radius:8px;background:var(--chip) center/cover no-repeat;position:relative}
+.pk i b{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:12px;font-style:normal;display:grid;place-items:center}
+.pk span{font-size:13px;color:var(--mut);max-width:130px}.pk span strong{display:block;color:var(--fg);font-size:16px}
+.bn{position:absolute;transform:translate(-50%,-130%);width:20px;height:20px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:12px;font-weight:700;display:grid;place-items:center;pointer-events:none}
+.tip img{display:block;width:72px;aspect-ratio:9/16;object-fit:cover;border-radius:6px;margin-bottom:6px}
+.rnav button:hover{background:#2c2c2e}
+.pseg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.pseg button{all:unset;cursor:pointer;font-size:16px;font-weight:650;color:var(--mut);padding:11px 20px;border-radius:999px;background:var(--chip)}
+.pseg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.psub{color:var(--mut);font-size:14px;margin:0 0 22px;min-height:1em}
+#where td.hi b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-inline-start:7px;vertical-align:middle}
+.ep{flex:0 0 132px;width:132px;min-width:0;overflow:hidden;scroll-snap-align:start}
+.ep .im{position:relative;width:132px;aspect-ratio:9/16;border-radius:12px;background:var(--chip) center/cover no-repeat;overflow:hidden}
+.ep .im .when{position:absolute;inset:auto 0 0 0;padding:26px 8px 8px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:700;font-size:15px;line-height:1.15}
+.ep .im .when small{display:block;font-weight:500;font-size:12px;color:#d6d0c6}
+.ep .im .sd{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%}
+.ep .nm{font-size:13.5px;font-weight:600;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep .st{font-size:13px;margin-top:2px}
+.plat .ok{color:var(--up)}.plat .bad{color:var(--down);font-weight:700}.plat .au{color:var(--gold2)}.plat .me{color:var(--mut)}
+.ep.miss .im{outline:2px solid var(--down);outline-offset:-2px}
+.plh{font-size:17px;margin:0 0 10px}
+.sch .pfs .wait{color:var(--down)}
+/* 11.12: cross-platform cards, roomier and clickable; and the reel sheet */
+.xc{flex:0 0 264px;width:264px;border-radius:22px;cursor:pointer}
+.xc .bd{padding:14px 16px 14px;gap:0}
+.xc .nm{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}.xc .nm small{font-size:13px;margin-top:1px}
+.xc .pr{grid-template-columns:20px minmax(0,1fr) auto;gap:4px 9px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--fg)}
+.xc .pr .pn2{font-weight:600;white-space:nowrap;overflow:visible}.xc .pr small em{font-style:normal;font-weight:650;color:var(--gold2)}
+.xc .pr b{font-size:18px;font-variant-numeric:tabular-nums}
+.xc .pr .tr{margin-top:2px}
+.xc .pr small{grid-column:1/-1;font-size:12.5px;color:var(--mut);white-space:normal}
+.xc .pr.off{opacity:1}.xc .pr.off .pn2,.xc .pr.off svg{color:var(--dim)}.xc .pr.off small{grid-column:1/-1;color:var(--dim)}
+.xc .go{display:block;border-top:1px solid var(--line);padding-top:11px;margin-top:2px;font-size:13.5px;font-weight:600;color:var(--gold2)}
+.ec{cursor:pointer;transition:border-color .2s}.ec:hover{border-color:var(--line2)}
+#sheet{border:0;padding:0;background:transparent;color:var(--fg);max-width:none;max-height:none;width:100vw;height:100dvh;overflow-y:auto;margin:0}
+#sheet::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#sheet[open]{display:block;animation:shIn .28s cubic-bezier(.16,1,.3,1)}@keyframes shIn{from{opacity:0;transform:translateY(14px)}}
+.shw{position:relative;width:min(680px,calc(100vw - 24px));margin:max(24px,6vh) auto 40px;background:var(--panel);border:1px solid var(--line2);border-radius:28px;padding:24px;font-family:var(--font)}
+.shx{all:unset;cursor:pointer;position:absolute;top:16px;left:16px;width:34px;height:34px;border-radius:50%;background:var(--chip);display:grid;place-items:center;color:var(--mut)}.shx:hover{color:var(--fg)}
+.shw header{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:16px;align-items:center;padding:0 0 18px;padding-inline-end:38px}.shw header>div{flex:1;min-width:0}
+.sht{flex:none;width:92px;aspect-ratio:9/16;border-radius:14px;background:var(--chip) center/cover no-repeat}
+.shw header h3{font-size:22px;font-weight:700;letter-spacing:-.015em;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.shw header p{color:var(--mut);font-size:14px;margin:5px 0 12px}
+.shb{display:inline-block;font-size:14px;font-weight:650;text-decoration:none;color:var(--bg);background:var(--fg);padding:8px 16px;border-radius:999px}
+.shg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0}
+.shg div{padding:13px 14px;box-shadow:0 0 0 .5px var(--line)}.shg dt{font-size:12.5px;color:var(--mut)}.shg dd{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:2px 0 0;font-variant-numeric:tabular-nums}.shg small{display:block;font-size:12px;color:var(--dim)}
+.shw h4{font-size:15px;font-weight:650;color:var(--mut);margin:22px 0 10px}
+.shp .pr{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:11px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;font-size:15px;font-weight:600}
+.shp .pr svg{width:20px;height:20px;color:var(--mut)}.shp .pr small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}.shp .pr b{font-size:19px;font-variant-numeric:tabular-nums}
+.shp .pr .tr{grid-column:1/-1;height:5px;border-radius:5px;background:var(--line);overflow:hidden}.shp .pr .tr i{display:block;height:100%;border-radius:5px;background:var(--gold)}
+.shp .pr.off{color:var(--dim)}.shn{font-size:13.5px;color:var(--mut);margin-top:10px}
+.shc{white-space:pre-wrap;font-size:14.5px;line-height:1.6;color:var(--mut)}
+@media(max-width:520px){.shw{padding:18px;border-radius:24px}.sht{width:74px}.shw header h3{font-size:19px}.shg dd{font-size:21px}}
+/* 11.12: what goes up next, one card per episode with every platform and its exact time (Aviel: fewer columns, more info, Apple-like) */
+#plats{display:block;margin:8px 0 34px}
+.eh{font-size:15px;font-weight:650;color:var(--mut);margin:26px 2px 10px;letter-spacing:0}.eh small{font-weight:500;color:var(--dim);margin-inline-start:6px}.eh.bad{color:var(--down)}
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(318px,1fr));gap:14px}
+.ec{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px 16px 6px;min-width:0}
+.ec.now{border-color:var(--gold)}.ec.miss{border-color:var(--down)}
+.ec .hd{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.ec .im{flex:none;width:86px;aspect-ratio:9/16;border-radius:14px;background:var(--chip) center/cover no-repeat;display:grid;place-items:center;overflow:hidden}
+.ec .im span{font-size:11.5px;color:var(--dim);text-align:center;padding:6px;line-height:1.3}
+.ec .tx{min-width:0;display:flex;flex-direction:column;gap:5px}
+.ec .dy{font-size:13px;font-weight:650;color:var(--gold2)}
+.ec .tt{font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.2;text-wrap:balance}
+.ec .sr{font-size:13.5px;color:var(--mut);display:flex;align-items:center;gap:7px}.ec .sr i{flex:none;width:8px;height:8px;border-radius:50%}
+.ec ul{list-style:none;padding:0;margin:0}
+.ec li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:11px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.ec li svg{width:19px;height:19px;color:var(--mut)}
+.ec li .n{font-size:15px;font-weight:600;min-width:0}
+.ec li .n small{display:block;font-size:13px;font-weight:400;color:var(--mut);line-height:1.4;margin-top:1px}
+.ec li .n small i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dim);margin-inline-end:6px;vertical-align:1px}
+.ec li.ok .n small i{background:var(--up)}.ec li.au .n small i{background:var(--gold)}.ec li.bad .n small i{background:var(--down)}.ec li.bad .n small{color:var(--down);font-weight:600}
+.ec li .w{font-size:17px;font-weight:650;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ec li .w small{display:block;font-size:12px;font-weight:400;color:var(--dim)}
+.btl{background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:18px 20px;margin:6px 0 30px}
+.btl b{font-size:12.5px;font-weight:700;color:var(--gold2);letter-spacing:.02em}.btl p{margin:6px 0 0;font-size:17px;line-height:1.55;color:var(--fg)}.btl strong{font-weight:700}
+
+/* 11.12 app: home screen, score, search, bottom nav */
+.panel:not([hidden]){animation:pin .24s cubic-bezier(.2,.8,.2,1)}@keyframes pin{from{transform:translateY(10px)}}
+.hh2{font-size:15px;color:var(--mut);font-weight:650;margin:30px 0 12px}
+[data-p=home] .today{grid-template-columns:repeat(3,minmax(0,1fr))}[data-p=home] .today .k:nth-child(4){display:none}@media(max-width:900px){[data-p=home] .today{grid-template-columns:1fr 1fr}}@media(max-width:520px){[data-p=home] .today{grid-template-columns:1fr}}
+.hm1{background:linear-gradient(160deg,var(--goldbg),var(--panel) 62%);border:1px solid #3d3320;border-radius:26px;padding:26px 26px 22px;margin:10px 0 18px}
+.hm1 .dt{font-size:13.5px;font-weight:650;color:var(--gold2);letter-spacing:.01em}
+.hm1 h2{font-size:clamp(26px,4.4vw,36px);font-weight:720;letter-spacing:-.025em;line-height:1.15;margin:6px 0 4px}
+.hm1 .ld{color:var(--mut);font-size:15.5px;margin:0}
+.tdy{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:0}
+.tdy li{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}
+.tdy li time{font-size:19px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.25}
+.tdy li b{display:block;font-size:16px;font-weight:650;line-height:1.35}.tdy li small{display:block;color:var(--mut);font-size:13.5px;line-height:1.45;margin-top:2px}
+.tdy li.me b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-inline-end:8px;vertical-align:middle}
+.tdy li.auto time,.tdy li.auto b{color:var(--mut);font-weight:600}.tdy li.past{opacity:.45}.tdy li:hover b{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
+.tdy .tg2{display:inline-block;font-size:11.5px;font-weight:700;color:var(--bg);background:var(--gold);border-radius:999px;padding:2px 9px;margin-inline-start:8px;vertical-align:middle}
+.hrow{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin:0 0 18px}@media(max-width:820px){.hrow{grid-template-columns:1fr}}
+.hc{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;min-width:0;text-decoration:none;color:inherit;display:block}
+a.hc:hover{border-color:var(--line2)}
+.hc .q{font-size:13px;color:var(--mut);font-weight:650;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px}
+.lr{display:grid;grid-template-columns:78px 1fr;gap:16px;align-items:start}
+.lr .ph{width:78px;aspect-ratio:9/16;border-radius:12px;background:var(--chip) center/cover no-repeat}
+.lr h3{font-size:17px;font-weight:680;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.lr .vd{font-size:14.5px;line-height:1.5;color:var(--fg);margin:10px 0 0}.lr .vd em{font-style:normal;color:var(--mut)}
+.lr .nm{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--mut)}.lr .nm b{display:block;font-size:19px;font-weight:700;color:var(--fg);letter-spacing:-.02em}
+.sc{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:11px;font-size:17px;font-weight:760;background:var(--chip);color:var(--fg);font-variant-numeric:tabular-nums;vertical-align:middle}
+.sc.hi{background:#1d3324;color:var(--up)}.sc.mid{background:var(--goldbg);color:var(--gold2)}.sc.lo{background:#3a211d;color:var(--down)}
+.sc.sm{min-width:28px;height:26px;font-size:14px;border-radius:9px;padding:0 6px}
+.scl{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mut);line-height:1.4}.scl b{color:var(--fg);font-weight:650}
+.wk .big{font-size:38px;font-weight:740;letter-spacing:-.03em;line-height:1}.wk .big small{font-size:15px;font-weight:550;color:var(--mut);letter-spacing:0}
+.wk .pips{display:flex;gap:6px;margin:14px 0 12px}.wk .pips i{flex:1;height:8px;border-radius:8px;background:var(--chip)}.wk .pips i.on{background:var(--gold)}.wk .pips i.pl{background:#5a4d2f}
+.wk p{font-size:14px;color:var(--mut);line-height:1.5;margin:0}
+.nx{display:grid;gap:0}.nx a,.nx div.r{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.nx .r:first-child{border-top:0}.nx .ph{width:44px;aspect-ratio:9/16;border-radius:8px;background:var(--chip) center/cover no-repeat}
+.nx b{display:block;font-size:15.5px;font-weight:650;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nx small{color:var(--mut);font-size:13px}
+.nx .w{text-align:end;font-size:14px;font-weight:650;white-space:nowrap}.nx .w small{display:block;font-weight:500}
+.lnk{all:unset;cursor:pointer;font-size:13.5px;font-weight:650;color:var(--gold2)}
+@media (max-width:700px),(pointer:coarse){
+  .chip{padding:11px 14px;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center}
+  .tools .vt button{padding:12px 16px;font-size:14px}
+  select#sort,select#shsel{padding-block:12px;font-size:16px;-webkit-appearance:none;appearance:none}
+  .lnk{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px}
+  .fch button{min-height:44px}
+}
+.rf.sb span{display:none}.rf.sb{padding:10px 12px;background:var(--chip);color:var(--fg)}
+.shnav{display:flex;gap:8px;margin:14px 0 0}.shnav button{all:unset;cursor:pointer;flex:1;text-align:center;font-size:13.5px;font-weight:650;color:var(--mut);background:var(--chip);border-radius:12px;padding:9px 10px}.shnav button:hover{color:var(--fg)}.shnav button[disabled]{opacity:.35;cursor:default}
+.fd{border:0;padding:0;background:transparent;color:var(--fg);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0}
+.fd::backdrop,.bs::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.fdw{width:min(620px,calc(100vw - 24px));margin:max(16px,9vh) auto 0;background:var(--panel);border:1px solid var(--line2);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;max-height:min(640px,78dvh)}
+.fdi{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}.fdi svg{width:20px;height:20px;color:var(--mut);flex:none}
+.fdi input{all:unset;flex:1;font-size:18px;min-width:0}.fdi input::placeholder{color:var(--dim)}.fdi input::-webkit-search-cancel-button{display:none}
+.fdi kbd{font:600 11px var(--font);color:var(--dim);border:1px solid var(--line2);border-radius:6px;padding:2px 6px}
+.fdr{overflow-y:auto;padding:6px}.fdr .gl{font-size:12px;font-weight:650;color:var(--dim);padding:10px 12px 4px}
+.fdr button{all:unset;cursor:pointer;display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:8px 12px;border-radius:12px;width:100%;box-sizing:border-box}
+.fdr button[aria-selected=true],.fdr button:hover{background:var(--chip)}
+.fdr .ph{width:36px;aspect-ratio:9/16;border-radius:7px;background:var(--chip) center/cover no-repeat}
+.fdr b{display:block;font-size:15px;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fdr small{color:var(--mut);font-size:12.5px}
+.fdr .v{font-size:14px;font-weight:650;white-space:nowrap;color:var(--mut)}.fdr .none{padding:26px 14px;color:var(--mut);text-align:center}
+.bnav{display:none}
+.bs{border:0;padding:0;background:transparent;color:var(--fg);width:100vw;max-width:none;max-height:none;height:100dvh;margin:0}
+.bsw{position:absolute;inset:auto 0 0 0;background:var(--panel);border-top:1px solid var(--line2);border-radius:24px 24px 0 0;padding:10px 14px calc(18px + env(safe-area-inset-bottom));display:grid;gap:2px;animation:bsu .26s cubic-bezier(.2,.8,.2,1)}@keyframes bsu{from{transform:translateY(40px)}}
+.grab{display:block;width:40px;height:5px;border-radius:5px;background:var(--line2);margin:4px auto 10px}
+.bsw button{all:unset;cursor:pointer;padding:14px 12px;border-radius:14px;font-size:17px;font-weight:650}.bsw button:active{background:var(--chip)}.bsw button small{display:block;font-size:13px;font-weight:450;color:var(--mut);margin-top:2px}
+@media(max-width:700px){
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0 0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .bnav button{all:unset;cursor:pointer;display:grid;justify-items:center;gap:3px;padding:7px 2px 5px;font-size:11px;font-weight:650;color:var(--dim);border-radius:12px;-webkit-tap-highlight-color:transparent}
+  .bnav svg{width:24px;height:24px}.bnav button[aria-current=page]{color:var(--gold2)}
+  .bar-sticky{display:none}body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  header.top{padding-bottom:10px}header.top h1{font-size:32px}
+  .hm1{padding:20px 18px 16px;border-radius:22px}.tdy li{grid-template-columns:54px 1fr;gap:10px}
+  .shw{margin-top:max(12px,3vh)}.toast{bottom:calc(96px + env(safe-area-inset-bottom))!important}
+}
+.fch{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.fch button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;color:var(--mut);background:var(--chip);padding:9px 15px;border-radius:999px}
+.fch button i{width:8px;height:8px;border-radius:50%}.fch button small{font-weight:500;color:var(--dim);font-size:12.5px}
+.fch button[aria-pressed=true]{background:var(--fg);color:var(--bg)}.fch button[aria-pressed=true] small{color:var(--bg);opacity:.6}
+/* 11.12 board view on the upcoming tab (Aviel: "like monday") */
+.mtl{display:grid;gap:22px;margin-top:22px;max-width:780px}
+.mts{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
+.mtd{margin:0;min-width:0}
+.mtd h4{margin:0 2px 8px;font-size:17px;font-weight:700}
+.mtd h4 small{font-size:13px;font-weight:500;color:var(--mut);margin-inline-start:6px}
+.mtr{display:grid;grid-template-columns:54px 40px minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;min-height:64px;background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--gold);cursor:pointer}
+.mtr+.mtr{border-top:0}
+.mtr:first-of-type{border-radius:12px 12px 0 0}
+.mtr:last-of-type{border-radius:0 0 12px 12px}
+.mtr:only-of-type{border-radius:12px}
+.mtr.s-bad{border-inline-start-color:var(--down)}
+.mtr.s-bad b{color:var(--down)}
+.mtr time{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.mtr time.nw{font-size:14px;color:var(--down)}
+.mtr .im{width:40px;aspect-ratio:9/16;border-radius:7px;background:var(--chip) center/cover no-repeat}
+.mtr .tx{display:grid;gap:2px;min-width:0}
+.mtr .tx b{font-size:15.5px;font-weight:700}
+.mtr .tx small{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mtr .tx small i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:6px}
+.mtr .tx .nt{white-space:normal;line-height:1.4}
+.mtr.past time,.mtr.past .tx b{color:var(--dim)}
+.mtr:hover{background:color-mix(in srgb,var(--fg) 5%,var(--panel))}
+.mtr:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.mbvs{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.mbgt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mboard{display:grid;gap:28px;margin-top:22px;--bc:minmax(230px,2.3fr) minmax(132px,1fr) repeat(4,minmax(118px,1.2fr))}
+.mbg{min-width:0;margin:0}
+.mbgh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 2px 8px}
+.mbgt{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:9px;min-height:36px;border-radius:8px}
+.mbgt svg{flex:none;width:18px;height:18px;color:var(--gc);transition:transform .2s}
+.mbg.col .mbgt svg{transform:rotate(90deg)}
+.mbgt b{font-size:18px;font-weight:700;color:var(--gc);letter-spacing:-.01em}
+.mbgt small{font-size:13.5px;color:var(--mut);font-weight:500}
+.mbgw{font-size:13px;font-weight:600;color:var(--down);background:color-mix(in srgb,var(--down) 14%,transparent);padding:4px 11px;border-radius:999px}
+.mbt{border-inline-start:5px solid var(--gc);border-radius:10px;background:var(--line);display:grid;gap:1px;overflow-x:auto;border-block:1px solid var(--line);border-inline-end:1px solid var(--line)}
+.mbr{display:grid;grid-template-columns:var(--bc);gap:1px;background:var(--line)}
+.mbr>div{background:var(--panel);min-width:0}
+.mbr[data-sid]{cursor:pointer}
+.mbr[data-sid]:hover>.mbn,.mbr[data-sid]:hover>.mbw{background:#222226}
+.mbr:focus-visible{outline:2px solid var(--gold);outline-offset:-2px;border-radius:0}
+.mbr.mbh>div{font-size:13px;font-weight:600;color:var(--mut);padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--bg)}
+.mbr.mbh>div:first-child{justify-content:flex-start}
+.mbh svg{width:15px;height:15px}
+.mbn{display:flex;align-items:center;gap:12px;padding:7px 12px}
+.mbn .im{flex:none;width:34px;aspect-ratio:9/16;border-radius:7px;background:var(--chip) center/cover no-repeat}
+.mbn .tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.mbn b{font-size:15.5px;font-weight:650;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbn small{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbn small i{flex:none;width:7px;height:7px;border-radius:50%}
+.mbn .mmw{display:none}
+.mbw{display:flex;flex-direction:column;justify-content:center;padding:7px 10px;text-align:center}
+.mbw b{font-size:14.5px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mbw small{font-size:12.5px;color:var(--mut);white-space:nowrap}
+.mbr.now .mbw b,.mbr.now .mmw{color:var(--gold2)}
+.mbc{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7px 6px;gap:1px;color:#fff}
+.mbc em{display:none;font-style:normal}
+.mbc b{font-size:14px;font-weight:650;line-height:1.25}
+.mbc small{font-size:12.5px;opacity:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mbr>.mbc.s-ok,.mbb i.s-ok,.mbr>.mbc.s-me,.mbb i.s-me{background:#1e7f4f}.mbr>.mbc.s-au,.mbr>.mbc.s-sc,.mbb i.s-au,.mbb i.s-sc{background:#3a3a40}.mbr>.mbc.s-au,.mbr>.mbc.s-sc{color:#e6e2d9}.mbr>.mbc.s-hd,.mbb i.s-hd{background:var(--gold)}.mbr>.mbc.s-hd{color:#17140c}.mbr>.mbc.s-bad,.mbb i.s-bad{background:#b93a3a}.mbr>.mbc.s-no,.mbb i.s-no{background:#3a3a40}.mbr>.mbc.s-no{color:#d5d1c8}.mbr>.mbc.s-na{background:var(--panel);color:var(--dim)}.mbb i.s-na{background:var(--line2)}
+.mbr.mbf>div{background:var(--bg);padding:9px 12px;font-size:13px;color:var(--mut)}
+.mbb{display:flex;align-items:center}
+.mbb span{display:flex;flex:1;height:20px;border-radius:5px;overflow:hidden;gap:1px}
+@media(max-width:900px){
+  .mbh,.mbf,.mbr>.mbw{display:none!important}
+  .mbr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mbr>.mbn{grid-column:1/-1;padding:12px}
+  .mbn .im{width:44px}
+  .mbn b{white-space:normal;font-size:16.5px}
+  .mbn .mmw{display:block;font-size:13.5px;font-weight:600;color:var(--mut);margin-top:2px}
+  .mbc{align-items:flex-start;text-align:start;padding:9px 12px;min-height:64px}
+  .mbc em{display:block;font-size:12.5px;opacity:.85}
+  .mbc b{font-size:15px}
+  .mbgt{min-height:44px}
+}
+.shcm{margin-top:16px}.shcm label{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.shcm select{font:inherit;font-size:14.5px;color:var(--fg);background:var(--chip);border:1px solid var(--line2);border-radius:12px;padding:9px 12px;max-width:100%;flex:1;min-width:0}
+.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px;table-layout:fixed}
+.cmp th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmp th:first-child{width:40%}
+.shcm select{width:100%;box-sizing:border-box}@media(max-width:600px){.shcm label{flex-direction:column;align-items:stretch}}
+.cmp th{font-size:12.5px;font-weight:600;color:var(--mut);text-align:start;padding:8px 10px;vertical-align:bottom}.cmp th small{display:block;font-weight:400;color:var(--dim)}
+.cmp td{padding:10px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.cmp td:first-child{color:var(--mut);font-size:14px}
+.cmp td.win{font-weight:700;color:var(--gold2)}
+.ag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.nxu{margin-top:34px}
+.saidbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 20px;border-radius:999px;background:var(--gold);color:#17140c;font-size:14.5px;font-weight:700;white-space:nowrap}
+.saidbtn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}.saidbtn[disabled]{opacity:.5;cursor:default}
+.saidbtn.off{background:transparent;color:var(--mut);border:1px solid var(--line2);font-weight:600}
+.tdy li .saidbtn{margin-top:10px}
+.saidb{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px;padding:14px 16px;border:1px solid var(--line2);border-radius:14px}.saidb p{margin:0;flex:1;min-width:200px;font-size:14.5px;line-height:1.5}
+.mbleg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 2px 0;font-size:13px;color:var(--mut)}.mbleg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:7px;vertical-align:-1px}
+.agd{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 18px 8px}
+.agd h4{font-size:20px;font-weight:700;letter-spacing:-.015em;margin-bottom:6px}.agd h4 small{font-size:13.5px;font-weight:500;color:var(--mut);margin-inline-start:6px}
+.agr{display:grid;grid-template-columns:52px 20px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.agr time{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}.agr svg{width:18px;height:18px;color:var(--mut)}
+.agr b{font-weight:650}.agr small{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
+.agr small i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--dim);margin-inline-end:6px;vertical-align:1px}
+.agr.ok small i{background:var(--up)}.agr.au small i{background:var(--gold)}.agr.bad small i{background:var(--down)}
+.agr.past{opacity:.5}.agn{color:var(--dim);font-size:14px;padding:10px 0 12px;border-top:1px solid var(--line)}
+@media(max-width:720px){.ag{grid-template-columns:1fr}}
+.rw{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px}
+.rwh b{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2}.rwh span{display:block;color:var(--mut);font-size:14.5px;margin-top:4px}
+.rwb{display:flex;gap:6px;align-items:flex-end;height:118px;margin:20px 0 6px;padding-bottom:20px;position:relative;overflow-x:auto}
+.rwb div{flex:1 0 30px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;position:relative}
+.rwb div i{display:block;width:100%;max-width:44px;min-height:3px;border-radius:7px;background:var(--gold)}
+.rwb div b{font-size:13px;font-weight:650}
+.rwb div small{position:absolute;bottom:-19px;font-size:11px;color:var(--dim);white-space:nowrap}
+.rwb div.low i{background:var(--down)}.rwb div.low b{color:var(--down)}
+.rwe{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mut);margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.rwe em{font-style:normal;color:var(--dim);flex-basis:100%}.rwe i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px}.rwe b{color:var(--fg);font-weight:600}
+.rwf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.rwf dt{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mut)}.rwf dt svg{width:16px;height:16px}
+.rwf dd{font-size:16.5px;font-weight:650;margin:3px 0 2px}.rwf small{display:block;font-size:12.5px;color:var(--dim);line-height:1.45}
+@media(max-width:720px){.rwf{grid-template-columns:1fr;gap:12px}.rwh b{font-size:21px}}
+.rail{scrollbar-width:thin}.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-track{background:transparent}.rail::-webkit-scrollbar-thumb{background:var(--line2);border:0}
+/* 10.12: one episode on every platform */
+.xr{gap:16px;padding:6px 2px 16px}
+.xc{flex:0 0 212px;width:212px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .25s,box-shadow .35s}
+.xc:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 14px 30px -18px rgba(0,0,0,.9)}
+.xc .im{position:relative;aspect-ratio:4/5;background:var(--chip) center top/cover no-repeat}
+.xc .im::after{content:"";position:absolute;inset:40% 0 0 0;background:linear-gradient(transparent,rgba(16,16,18,.94))}
+.xc .sd{position:absolute;top:10px;right:10px;width:10px;height:10px;border-radius:50%;z-index:1}
+.xc .tot{position:absolute;inset:auto 14px 12px 14px;z-index:1;line-height:1.1}
+.xc .tot b{display:block;font-size:30px;font-weight:750;letter-spacing:-.03em}
+.xc .tot small{font-size:12.5px;color:#d6d0c6}
+.xc .bd{padding:12px 14px 14px;display:grid;gap:10px}
+.xc .nm{font-weight:650;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xc .nm small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.xc .pr{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;font-size:13px;color:var(--mut);text-decoration:none}
+.xc .pr svg{width:18px;height:18px;color:var(--mut)}
+.xc .pr>span:not(.tr){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xc .pr b{color:var(--fg);font-size:15px;font-weight:650}
+.xc .pr .tr{grid-column:1/-1;height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:-3px}
+.xc .pr .tr i{display:block;height:100%;border-radius:5px;background:var(--dim);transform-origin:right;animation:grow 900ms cubic-bezier(.16,1,.3,1) both}
+.xc .pr.top b{color:var(--gold2)}.xc .pr.top svg{color:var(--gold2)}.xc .pr.top .tr i{background:var(--gold)}
+.xc .pr.off{opacity:.6}
+.ep .im{transition:transform .35s cubic-bezier(.16,1,.3,1)}.ep:hover .im{transform:translateY(-3px)}
+.rail{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent)}
+/* schedule */
+.sch .row{display:grid;grid-template-columns:86px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sch .d{font-weight:650}.sch .d small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.sch .t small{display:block;color:var(--mut);font-size:13px}
+.pill{font-size:12.5px;font-weight:600;border-radius:999px;padding:4px 10px;border:1px solid var(--line2);color:var(--mut);white-space:nowrap}
+.pill.ok{color:var(--up);border-color:#2c4a34}
+.pill.auto{color:var(--gold2);border-color:#4a3c1f}
+.pill.wait{color:var(--down);border-color:#4f2e27}
+footer{color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+.wait{margin:0 0 28px}.wait h2{font-size:18px;margin-bottom:8px}.wait ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}.wait li{display:flex;gap:10px;align-items:baseline;font-size:15.5px;line-height:1.45}.wait li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);transform:translateY(-2px)}.wait li.miss::before,.wait li.held::before{background:var(--down)}.wait li.none{color:var(--mut);font-size:14.5px}.wait li.none::before{display:none}
+/* gate */
+#gate{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:9;padding:24px}
+#gate form{width:min(340px,100%);text-align:center}
+#gate h2{font-size:28px;margin-bottom:6px}
+#gate input{width:100%;font:inherit;font-size:17px;color:var(--fg);background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:14px;margin:18px 0 10px;text-align:center}
+#gate input:focus{border-color:var(--gold);outline:none}
+#gate button{all:unset;cursor:pointer;width:100%;box-sizing:border-box;background:var(--fg);color:var(--bg);font-weight:700;padding:14px;border-radius:12px}
+#gate .err{color:var(--down);font-size:14px;min-height:20px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#gate[hidden]{display:none!important}
+.rt{display:grid;gap:14px}
+.rt .g{display:grid;grid-template-columns:minmax(120px,1.1fr) 3fr;gap:10px 18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.rt .g:last-child{border-bottom:0}
+.rt .nm{font-weight:700;font-size:16px}
+.rt .nm small{display:block;color:var(--mute);font-weight:400;font-size:13px;margin-top:3px}
+.rt .bars{display:grid;gap:8px}
+.rt .b{display:grid;grid-template-columns:52px 1fr 92px;gap:10px;align-items:center;font-size:14px}
+.rt .b span{color:var(--mute)}
+.rt .b .tr{height:10px;border-radius:6px;background:var(--line)}
+.rt .b .tr i{display:block;height:100%;border-radius:6px;background:var(--dim)}
+.rt .b.trial .tr i{background:var(--gold)}
+.rt .b b{font-variant-numeric:tabular-nums;text-align:end}
+.rt .b b small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.rt .b .none{margin:0}
+.rt .none{color:var(--mute);font-size:13px}
+@media (max-width:640px){.rt .g{grid-template-columns:1fr}}
+:root{--mute:var(--mut)}
+/* insights */
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 34px}
+.ans .c{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.ans .c.hi{border-color:var(--gold);background:linear-gradient(var(--goldbg),var(--panel))}
+.ans .q{font-size:14px;color:var(--mut);font-weight:600}
+.ans .a{font-size:clamp(24px,4.4vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.ans .a em{font-style:normal;color:var(--gold2)}
+.ans .w{font-size:14.5px;color:var(--mut);line-height:1.45}
+.ans .w b{color:var(--fg);font-weight:600}
+.ans .w a{color:var(--fg)}
+.howto{color:var(--dim);font-size:13px;margin:-30px 0 34px}
+.vs{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:26px;padding:0 8px;border-radius:999px;font-weight:700;font-size:14px;color:#0b0b0c}
+.vs.hi{background:#0ca30c}.vs.mid{background:#c98500}.vs.lo{background:#4a4743;color:var(--fg)}
+.vtop{display:grid;gap:0}
+.vtop .vt{width:46px;aspect-ratio:9/16;border-radius:8px;background:var(--chip) center/cover no-repeat}
+.best-v{font-size:22px;font-weight:800;margin-top:6px}.best-v small{font-size:12.5px;color:var(--mut);font-weight:500;margin-right:4px}
+.vtop .r{display:grid;grid-template-columns:auto auto 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.vtop .r h3{font-size:15.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vtop .why{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut);margin-top:4px}
+.vtop .why b{color:var(--fg);font-weight:600}
+.vtop .v{text-align:left;font-size:20px;font-weight:650}.vtop .v small{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.wkHours{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}.wkHours div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.wkHours b{display:block;font-size:13px;opacity:.7;font-weight:500}.wkHours strong{display:block;font-size:22px;margin:4px 0}.wkHours span{font-size:13px;opacity:.75;line-height:1.45}
+.lessons{list-style:none;display:grid;gap:10px;margin:22px 0 0;padding:0}
+.lessons li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5}
+.lessons li b{color:var(--gold2)}
+.tl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:4px 0 10px}
+.tl svg{width:100%;height:90px;display:block}
+.tl .ln{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:8px}
+.tl .ln b{color:var(--fg)}
+tr.open td{background:var(--goldbg)}
+#tbl tbody tr{cursor:pointer}
+.sch{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.sch .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.sch .cv{aspect-ratio:9/16;max-height:250px;width:100%;background:var(--line) center/cover no-repeat;position:relative}
+.sch .cv .dt{position:absolute;top:8px;inset-inline-start:8px;background:rgba(20,20,22,.82);color:var(--fg);border-radius:9px;padding:4px 8px;font-weight:700;font-size:14px;line-height:1.2}
+.sch .cv .dt small{display:block;font-weight:500;font-size:11.5px;color:var(--mut)}
+.sch .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.sch .tt{font-weight:650;font-size:15px}
+.sch .sr{font-size:12.5px;color:var(--mut)}
+.sch .pfs{display:grid;gap:3px;font-size:12.5px;color:var(--mut)}
+.sch .pfs b{font-weight:600;color:var(--fg)}
+.sch .pfs .ok{color:var(--up)}.sch .pfs .no{color:var(--dim)}
+.sch .more{grid-column:1/-1}
+details.more2{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+details.more2>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border:1px solid var(--line2);border-radius:var(--r);font-size:17px;font-weight:650;margin:18px 0 34px}
+details.more2>summary::-webkit-details-marker{display:none}
+details.more2>summary small{color:var(--mut);font-weight:500;font-size:14px}
+details.more2>summary::after{content:"פתח ▾";font-size:14px;color:var(--gold2);white-space:nowrap}
+details.more2[open]>summary::after{content:"סגור ▴"}
+.chart .cap{position:absolute;top:-2px;font-size:11px;color:var(--gold2);transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+.ins{display:none;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:-14px 0 48px}
+.ins div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.ins small{display:block;font-size:12.5px;color:var(--gold2);font-weight:600;margin-bottom:4px}
+.ins p{font-size:15px;line-height:1.45}
+.ins b{font-weight:650}
+.dlt{font-size:12.5px;font-weight:600;margin-inline-start:6px}
+/* tables */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12.5px;font-weight:600;color:var(--mut);text-align:start;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.n,th.n{text-align:end}
+tr.best td{color:var(--gold2)}
+tr.best td:first-child::after{content:" ★";font-size:11px}
+td .mb{display:inline-block;height:8px;border-radius:6px;background:var(--s1);opacity:.55;vertical-align:middle;margin-inline-start:8px}
+tr.best td .mb{opacity:1}
+.rt .b.trial .tr i{background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.38) 0 3px,transparent 3px 7px)}
+.bar{height:12px}
+.legend{flex-wrap:wrap}
+.pl{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:7px;vertical-align:-1px}
+th.s{cursor:pointer}th.s:hover{color:var(--fg)}th.on{color:var(--gold2)}
+td.ti{white-space:normal;min-width:220px;max-width:340px}
+td.ti a{text-decoration:none;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+td.ti a:hover{text-decoration:underline}
+td .tg{font-size:11.5px;color:var(--gold2);margin-inline-start:6px}
+.vt{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:2px;gap:2px}
+.vt button{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--mut);padding:5px 12px;border-radius:999px}
+.vt button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+/* 10.12 market patterns */
+.xb{display:inline-block;font-weight:700;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--fg);white-space:nowrap}
+.xb.hi{background:#1d3324;color:var(--up)}.xb.lo{color:var(--down)}
+td.ti{white-space:nowrap!important;min-width:0}td.ti a{display:inline-block;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.tth{display:inline-block;vertical-align:middle;width:30px;height:53px;margin-inline-end:10px;border-radius:6px;background:var(--chip) center/cover no-repeat}
+.hm{display:grid;grid-template-columns:64px repeat(5,minmax(84px,1fr));gap:4px;min-width:520px}
+.hm .hh{font-size:12.5px;color:var(--mut);font-weight:600;text-align:center;padding-bottom:4px}.hm .hh small{display:block;font-weight:400;color:var(--dim);font-size:11px}
+.hm .hd{font-size:13.5px;font-weight:600;display:flex;align-items:center}
+.hm .hc{height:54px;border-radius:9px;background:color-mix(in srgb,var(--gold) calc(var(--a)*100%),var(--panel));border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.hm .hc b{font-size:15px;font-weight:700;color:var(--fg)}.hm .hc small{font-size:11px;color:var(--mut)}
+.hm .hc[style*="--a:0.7"],.hm .hc[style*="--a:0.8"],.hm .hc[style*="--a:0.9"],.hm .hc[style*="--a:1"]{color:#14130f}
+.hm .hc[style*="--a:0.7"] b,.hm .hc[style*="--a:0.8"] b,.hm .hc[style*="--a:0.9"] b,.hm .hc[style*="--a:1"] b,.hm .hc[style*="--a:0.7"] small,.hm .hc[style*="--a:0.8"] small,.hm .hc[style*="--a:0.9"] small,.hm .hc[style*="--a:1"] small{color:#14130f}
+.hm .hc.few{opacity:.45}
+.today .sp{display:block;width:100%;height:30px;margin-top:8px}
+.today .dl{font-size:12.5px;font-weight:700;margin-inline-start:6px}
+.srcw{font-size:12.5px;color:var(--gold2);border:1px solid #4a3c1f;border-radius:999px;padding:3px 10px;white-space:nowrap}
+body.refreshing :is(.today .v,.today .t,.strip dd,.ans .a){color:transparent!important;background:linear-gradient(90deg,var(--line) 25%,var(--line2) 50%,var(--line) 75%);background-size:200% 100%;animation:shim 1.1s linear infinite;border-radius:8px}
+body.refreshing :is(.today .v,.strip dd,.ans .a) *{visibility:hidden}
+@keyframes shim{to{background-position:-200% 0}}
+/* ===== 10.12 live: header, today strip, tabs, why, paid ===== */
+header.top{padding:calc(26px + env(safe-area-inset-top)) 0 18px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px}
+.live{display:flex;align-items:center;gap:12px}
+.stamp{font-size:13.5px;color:var(--mut);white-space:nowrap}
+.stamp.old{color:var(--gold2)}
+.rf{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:var(--fg);color:var(--bg);font-weight:650;font-size:14.5px;padding:10px 18px 10px 16px;border-radius:999px;transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.rf:hover{transform:translateY(-1px)}.rf:active{transform:scale(.97)}
+.rf svg{width:17px;height:17px}
+.rf[aria-busy=true]{opacity:.75;cursor:progress}.rf[aria-busy=true] svg{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rf[hidden]{display:none}
+.today{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.today .k{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0;display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden;text-decoration:none;color:inherit}
+.today a.k:hover{border-color:var(--line2)}
+.today .q{font-size:13px;color:var(--mut);font-weight:600}
+.today .v{font-size:clamp(26px,3.4vw,34px);font-weight:720;letter-spacing:-.025em;line-height:1.1;margin-top:4px}
+.today .s{font-size:13px;color:var(--mut);line-height:1.4}
+.today .s b{color:var(--fg);font-weight:600}
+.today .k.pic{display:grid;grid-template-columns:54px 1fr;gap:4px 14px;align-items:center}
+.today .k.pic .ph{grid-row:1/4;width:54px;aspect-ratio:9/16;border-radius:9px;background:var(--chip) center/cover no-repeat}
+.today .k.pic .t{font-size:15px;font-weight:650;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.today .k.pic .v{font-size:24px;margin:0}
+.today .k.gold{border-color:#4a3c1f;background:linear-gradient(var(--goldbg),var(--panel) 70%)}
+@media (max-width:900px){.today{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.today{grid-template-columns:1fr}}
+.wait{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 22px}
+.wait h2{font-size:15px;color:var(--mut);font-weight:650;margin-bottom:8px}
+.wait li.none{font-size:14px}
+.bar-sticky{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin:0 calc(-1*max(18px,env(safe-area-inset-left)));padding:calc(8px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-left)) 0;border-bottom:1px solid var(--line)}
+.bar-in{max-width:1040px;margin:0 auto}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{all:unset;cursor:pointer;position:relative;white-space:nowrap;font-size:15.5px;font-weight:650;color:var(--mut);padding:12px 14px 14px;border-radius:10px 10px 0 0;transition:color .2s}
+.tabs button:hover{color:var(--fg)}
+.tabs button[aria-selected=true]{color:var(--fg)}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;inset:auto 10px -1px 10px;height:3px;border-radius:3px;background:var(--gold)}
+.tabs button .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-inline-start:6px;vertical-align:middle}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 0}
+.ctl[hidden]{display:none}
+.ctl .pseg{margin:0}
+.ctl .pseg button{font-size:14px;padding:7px 14px}
+.panel{padding-top:26px;animation:fade .35s cubic-bezier(.2,.8,.2,1)}
+.panel[hidden]{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.toast{position:fixed;inset:auto 0 calc(22px + env(safe-area-inset-bottom,0px)) 0;margin:0 auto;width:max-content;max-width:calc(100% - 36px);background:var(--fg);color:var(--bg);font-weight:600;font-size:14.5px;padding:11px 18px;border-radius:12px;box-shadow:0 10px 30px -10px rgba(0,0,0,.8);z-index:20;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.toast.bad{background:var(--down)}
+/* why */
+.wl{list-style:none;padding:0;margin:0 0 40px;display:grid;gap:12px;counter-reset:w}
+.wl li{counter-increment:w;display:grid;grid-template-columns:40px 1fr;gap:4px 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.wl li::before{content:counter(w);grid-row:1/4;width:34px;height:34px;border-radius:50%;background:var(--goldbg);color:var(--gold2);border:1px solid #4a3c1f;display:grid;place-items:center;font-weight:750;font-size:16px}
+.wl h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.wl p{color:var(--mut);font-size:15px;line-height:1.5}
+.wl .do{color:var(--fg);font-size:14.5px}.wl .do b{color:var(--gold2);font-weight:650}
+.qt{display:grid;gap:14px;margin:0 0 40px}
+.qt .r{display:grid;grid-template-columns:minmax(150px,1fr) 2fr;gap:6px 18px;align-items:center}
+.qt .l{font-weight:600;font-size:15px}
+.qt .bs{display:grid;gap:5px}
+.qt .b{display:grid;grid-template-columns:64px 1fr 56px;gap:10px;align-items:center;font-size:13px;color:var(--mut)}
+.qt .b .tr{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.qt .b .tr i{display:block;height:100%;border-radius:6px;background:var(--dim);transform-origin:right;animation:grow 900ms cubic-bezier(.16,1,.3,1) both}
+.qt .b.t .tr i{background:var(--gold)}.qt .b.t b{color:var(--gold2)}
+.qt .b b{text-align:end;color:var(--fg);font-weight:650;font-size:14px}
+@media (max-width:640px){.qt .r{grid-template-columns:1fr}}
+.wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:0 0 40px}
+.wg .c{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}
+.wg h3{font-size:16px;font-weight:700}.wg h3 small{color:var(--dim);font-weight:400;font-size:12.5px;margin-inline-start:6px}
+.wg .row{display:grid;grid-template-columns:minmax(0,1.4fr) 1fr 64px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.wg .row:last-child{border-bottom:0}
+.wg .row .n{color:var(--mut);font-size:12.5px;display:block}
+.wg .row .tr{height:8px;border-radius:5px;background:var(--line);overflow:hidden}.wg .row .tr i{display:block;height:100%;background:var(--dim);border-radius:5px}
+.wg .row.best .tr i{background:var(--gold)}.wg .row.best b{color:var(--gold2)}
+.wg .row.few{opacity:.55}
+.wg .row b{text-align:end;font-weight:650}
+.bw{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:0 0 40px}
+@media (max-width:820px){.bw{grid-template-columns:1fr}}
+.bw h3{font-size:17px;margin-bottom:10px}
+.bw .it{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.bw .it:hover h4{text-decoration:underline;text-decoration-color:var(--gold)}
+.bw .ph{width:44px;aspect-ratio:9/16;border-radius:8px;background:var(--chip) center/cover no-repeat}
+.bw h4{font-size:14.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.bw .tg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12.5px;color:var(--mut);margin-top:2px}
+.bw .tg .hk{color:var(--gold2)}
+.bw .vv{font-weight:700;font-size:17px;text-align:end}.bw .vv small{display:block;color:var(--mut);font-weight:500;font-size:11.5px}
+.note{color:var(--dim);font-size:13px;margin:-26px 0 34px}
+/* paid */
+.ad0{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:42px 28px;text-align:center;margin:6px 0 26px}
+.ad0 .ic{width:56px;height:56px;margin:0 auto 16px;border-radius:16px;background:var(--goldbg);border:1px solid #4a3c1f;display:grid;place-items:center;color:var(--gold2)}
+.ad0 .ic svg{width:28px;height:28px}
+.ad0 h3{font-size:22px;font-weight:700;margin-bottom:8px}
+.ad0 p{color:var(--mut);font-size:15.5px;max-width:520px;margin:0 auto;line-height:1.55}
+.conn{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}
+.conn b{color:var(--fg);font-weight:600}
+.conn .ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--up);margin-inline-end:8px}
+.conn .warn{color:var(--gold2)}
+.adl .r{display:grid;grid-template-columns:48px minmax(0,1.6fr) repeat(4,minmax(70px,1fr)) minmax(90px,1fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.adl .r.h{font-size:12.5px;color:var(--mut);font-weight:600;padding:6px 0}
+.adl .r>span:not(:first-child):not(:nth-child(2)){text-align:end}
+.adl .ph{width:48px;aspect-ratio:9/16;border-radius:8px;background:var(--chip) center/cover no-repeat}
+.adl .nm b{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.adl .nm small{color:var(--mut)}
+.adl .org{color:var(--gold2)}
+
+/* 10.12 control tab */
+.cx-note{color:var(--mut);font-size:15px;line-height:1.5;margin:6px 0 0}
+.cx-h{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}.cx-h h2{margin:0}.cx-h span{color:var(--dim);font-size:13.5px}
+.cx-sec{margin:0 0 36px}
+.cx-list{display:grid;gap:10px}
+.cx-row{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2.4fr) auto;gap:14px;align-items:center}
+.cx-row.bad{border-color:var(--down)}
+.cx-when{font-size:13.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.cx-name{font-size:16px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.cx-name small{display:block;color:var(--mut);font-weight:400;font-size:13.5px}
+.cx-pl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cx-p{background:var(--chip);border-radius:10px;padding:7px 10px;min-width:0}
+.cx-p b{display:block;font-size:12px;color:var(--dim);font-weight:500}.cx-p span{font-size:13.5px;line-height:1.3;display:block;overflow-wrap:anywhere}
+.cx-ok span{color:var(--up)}.cx-bad span,.cx-late span,.cx-warn span{color:var(--down)}.cx-me span{color:var(--gold2)}.cx-run span{color:var(--s1)}.cx-off span{color:var(--dim)}
+.cx-act{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:150px}
+.cx-btn{font:inherit;font-size:14px;font-weight:600;background:var(--chip);color:var(--fg);border:1px solid var(--line2);border-radius:10px;padding:8px 12px;cursor:pointer}
+.cx-btn:hover{border-color:var(--gold)}.cx-btn.go{background:var(--gold);color:#17140c;border-color:var(--gold)}.cx-btn:disabled{opacity:.5;cursor:default}
+.cx-btn:focus-visible,.cx-in:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.cx-in{font:inherit;font-size:14px;background:var(--bg);color:var(--fg);border:1px solid var(--line2);border-radius:10px;padding:7px 10px;color-scheme:dark;min-width:0}
+.cx-fix{font-size:13px;color:var(--dim);line-height:1.35;max-width:170px}
+.cx-edit{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.cx-edit p{flex-basis:100%;margin:0;font-size:14px;color:var(--down)}
+.cx-stuck{background:var(--panel);border:1px solid var(--down);border-radius:var(--r);padding:14px 16px}.cx-stuck b{display:block;font-size:15.5px;margin-bottom:3px}.cx-stuck span{color:var(--mut);font-size:14.5px;line-height:1.45}
+.cx-fine{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;color:var(--up);font-size:15.5px}
+.cx-log{list-style:none;padding:0;margin:0;display:grid;gap:6px}.cx-log li{font-size:14px;color:var(--mut);line-height:1.45}.cx-log time{color:var(--dim);font-variant-numeric:tabular-nums;margin-inline-end:8px}
+.gw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.gc h3{margin:0;font-size:14px;color:var(--mut);font-weight:500}.gc .gv{font-size:28px;font-weight:700;margin:4px 0 0;font-variant-numeric:tabular-nums}
+.gc .gs{font-size:13px;color:var(--mut);margin:2px 0 10px;min-height:18px}.gc svg{display:block;width:100%;height:auto}
+.gc .gi{font-size:13.5px;line-height:1.5;color:var(--fg);border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.gc .gi b{color:var(--gold2)}
+.gc .ge{font-size:13.5px;color:var(--dim);padding:28px 0;text-align:center}
+.gl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--mut)}.gl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+@media(max-width:900px){.gw{grid-template-columns:1fr}}
+.cx-mu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cx-mg{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}.cx-mg b{font-size:14.5px;font-weight:600;display:block;line-height:1.35}
+.cx-big{font-size:30px;font-weight:700;margin:8px 0 2px;font-variant-numeric:tabular-nums}.cx-mg small{color:var(--mut);font-size:13px}
+.cx-mg ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}.cx-mg li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--mut)}.cx-mg li span:last-child{font-variant-numeric:tabular-nums;color:var(--fg)}
+@media(max-width:900px){.cx-mu{grid-template-columns:1fr}.cx-row{grid-template-columns:1fr}.cx-pl{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-act{min-width:0}}
+</style>
+</head>
+<body>
+<div id="gate" hidden>
+  <form id="gf" autocomplete="off">
+    <h2>מה עלה</h2>
+    <p class="meta">דשבורד פרטי. אותה סיסמה של הדשבורד הקודם.</p>
+    <input id="gp" type="password" inputmode="text" aria-label="סיסמה" placeholder="סיסמה" required>
+    <button type="submit">כניסה</button>
+    <p class="err" id="ge" role="alert"></p>
+  </form>
+</div>
+<main id="app">
+  <header class="top">
+    <div>
+      <h1>מה עלה</h1>
+      <p class="meta" id="meta"></p>
+    </div>
+    <div class="live">
+      <span class="stamp" id="stamp" aria-live="polite"></span>
+      <button class="rf sb" id="sb" type="button" title="חיפוש ריל (⌘K)" aria-label="חיפוש ריל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>חיפוש</span></button>
+      <button class="rf" id="rf" type="button" title="משיכת מספרים חדשים מאינסטגרם, יוטיוב וממומן"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span>רענן</span></button>
+    </div>
+  </header>
+
+  <div class="bar-sticky"><div class="bar-in">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="חלקי הדשבורד">
+      <button role="tab" data-t="home" aria-selected="true">היום</button>
+      <button role="tab" data-t="over" aria-selected="false">סקירה</button>
+      <button role="tab" data-t="next" aria-selected="false">מה עולה</button>
+      <button role="tab" data-t="ctrl" aria-selected="false">שליטה</button>
+      <button role="tab" data-t="why" aria-selected="false">למה זה עבד</button>
+      <button role="tab" data-t="plat" aria-selected="false">פלטפורמות</button>
+      <button role="tab" data-t="all" aria-selected="false">כל הרילס</button>
+      <button role="tab" data-t="ads" aria-selected="false">ממומן</button>
+    </nav>
+  </div></div>
+  <div class="ctl" id="ctl">
+    <div class="pseg" role="group" aria-label="פלטפורמה" id="plat"><button data-p="ig" aria-pressed="true">אינסטגרם</button><button data-p="yt" aria-pressed="false">יוטיוב</button><button data-p="tt" aria-pressed="false">טיקטוק</button></div>
+    <div class="seg" role="group" aria-label="תקופה" id="per">
+      <button data-d="7">7 ימים</button><button data-d="30" aria-pressed="true">30 ימים</button><button data-d="90">90 ימים</button><button data-d="0">הכול</button>
+    </div>
+  </div>
+
+  <div class="panel" data-p="home" role="tabpanel">
+    <div id="home"></div>
+    <section class="wait" id="wait" hidden><h2>מחכה לך</h2><ul id="waitL"></ul></section>
+    <h2 class="hh2">המספרים שלך</h2>
+    <div class="today" id="today"></div>
+    <div id="homeNext"></div>
+  </div>
+
+  <div class="panel" data-p="over" role="tabpanel" hidden>
+    <p class="psub" id="psub"></p>
+    <div class="ans" id="ans"></div>
+    <dl class="strip" id="strip"></dl>
+    <p class="howto">"ריל טיפוסי" = כמה צפיות מקבל ריל רגיל אצלך. ריל אחד שהתפוצץ לא מקלקל את המספר.</p>
+    <div class="ins" id="ins"></div>
+    <section>
+      <h2>הרילס הכי חזקים <span class="pn"></span></h2>
+      <p class="sub">הרילס שקיבלו הכי הרבה צפיות בתקופה שבחרת. לוחצים על ריל כדי לראות את כל הנתונים שלו.</p>
+      <div class="rail" id="best"></div>
+    </section>
+    <section>
+      <h2>כל ריל, כמה צפיות <span class="pn"></span></h2>
+      <p class="sub">כל עמודה היא ריל אחד. ככל שהעמודה גבוהה יותר, הוא קיבל יותר צפיות. מימין הישן, משמאל החדש. העמודות עם מספר הן החזקים, והתמונות שלהם מתחת לגרף.</p>
+      <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+      <div class="legend" id="leg"></div>
+      <div class="peaks" id="peaks"></div>
+    </section>
+  </div>
+
+  <div class="panel" data-p="next" role="tabpanel" hidden>
+    <section>
+      <h2>מה עולה בקרוב</h2>
+      <p class="sub" id="schsub"></p>
+      <div class="plats" id="plats"></div>
+      <div class="sch" id="sch" style="display:none"></div>
+    </section>
+    <section id="xsec" hidden>
+      <h2>כל פרק, בכל מקום</h2>
+      <p class="sub">אותו סרטון באינסטגרם, ביוטיוב ובטיקטוק. המספר הגדול הוא סך הצפיות, והשורה המוזהבת היא המקום שבו הוא הכי הצליח. לחיצה על שורה פותחת את הסרטון שם.</p>
+      <div class="rail xr" id="xrail"></div>
+    </section>
+  </div>
+
+  <div class="panel" data-p="why" role="tabpanel" hidden>
+    <section id="whySec">
+      <h2>למה זה עבד</h2>
+      <p class="sub" id="whySub"></p>
+      <ol class="wl" id="whyL"></ol>
+      <h2>הרבע החזק מול הרבע החלש</h2>
+      <p class="sub" id="qtSub"></p>
+      <div class="qt" id="qt"></div>
+      <div class="bw" id="bw"></div>
+      <h2>מה כל דבר שווה בצפיות</h2>
+      <p class="sub">ריל טיפוסי בכל קבוצה. המוזהב הוא החזק, ושורה חיוורת היא קבוצה עם פחות מ-3 רילס, אז לא מסיקים ממנה.</p>
+      <div class="wg" id="wg"></div>
+    </section>
+    <section id="wkSec" style="display:none">
+      <h2>מה למדנו השבוע</h2>
+      <p class="sub" id="wkWhen"></p>
+      <ul class="lessons" id="wkList"></ul>
+      <div class="wkHours" id="wkHours"></div>
+      <p class="sub" id="wkNext" style="margin-top:14px"></p>
+    </section>
+    <section>
+      <h2>מדד ויראליות <span class="pn"></span></h2>
+      <p class="sub"><b>מה זה:</b> ציון מ-0 עד 100 שאומר כמה הריל התפשט לאנשים חדשים, לא רק לעוקבים. הוא מחושב מכמה שיתפו, כמה שמרו, כמה נשארו לצפות ולכמה אנשים הוא הגיע.<br><span class="vs hi" style="display:inline-grid">80</span> ויראלי (70 ומעלה) &nbsp; <span class="vs mid" style="display:inline-grid">40</span> בינוני &nbsp; <span class="vs lo" style="display:inline-grid">20</span> נשאר אצל העוקבים<br><b>מה עושים עם זה:</b> מסתכלים מה משותף לרילס עם הציון הכי גבוה, ועושים עוד כאלה. לחיצה על ריל מראה מתי הגיעו הצפיות.</p>
+      <div class="vtop" id="vtop"></div>
+      <ul class="lessons" id="lessons"></ul>
+    </section>
+  </div>
+
+  <div class="panel" data-p="plat" role="tabpanel" hidden>
+    <div class="btl" id="platTL" hidden></div>
+    <section>
+      <h2>מה מביא עוקבים</h2>
+      <p class="sub">כמה עוקבים נוספו בכל יום, בכל פלטפורמה. הנקודות הצבעוניות מתחת מסמנות יום שעלה בו פרק, בצבע של הסדרה.</p>
+      <div class="gw" id="grow"></div>
+    </section>
+    <section>
+      <h2>מה עובד איפה</h2>
+      <p class="sub">אותו תוכן, שלושה מקומות. המספר הוא כמה צפיות מקבל סרטון טיפוסי. הנקודה מסמנת איפה זה הכי עובד.</p>
+      <div class="tw" id="where"></div>
+    </section>
+    <section>
+      <h2>סדרות מול השאר <span class="pn"></span></h2>
+      <p class="sub">כמה צפיות מקבל פרק טיפוסי בכל סדרה, מול ריל רגיל שלך.</p>
+      <div class="ser" id="ser"></div>
+    </section>
+    <section>
+      <h2>שלוש הפלטפורמות</h2>
+      <p class="sub" id="plsub"></p>
+      <div class="tw" id="plt"></div>
+    </section>
+    <section id="ytsec" hidden>
+      <h2>יוטיוב שורטס</h2>
+      <p class="sub" id="ytsub"></p>
+      <dl class="strip" id="ytstrip"></dl>
+      <ul class="list" id="ytlist"></ul>
+    </section>
+    <section id="ttsec">
+      <h2>טיקטוק</h2>
+      <p class="sub" id="ttsub">עוד אין נתונים. קלוד קורא אותם מ-TikTok Studio בכרום פעם בשבוע, ביום ראשון בבוקר.</p>
+      <dl class="strip" id="ttstrip"></dl>
+      <ul class="list" id="ttlist"></ul>
+    </section>
+  </div>
+
+  <div class="panel" data-p="all" role="tabpanel" hidden>
+    <section>
+      <h2>מתי הכי כדאי לעלות <span class="pn"></span></h2>
+      
+      <div class="tw" id="heat"></div>
+      <details class="more2"><summary><span>הטבלאות המלאות<br><small>לפי יום ולפי שעה, עם תגובות ומעורבות</small></span></summary><div class="two"><div class="tw" id="wdt"></div><div class="tw" id="hrt"></div></div></details>
+    </section>
+    <section>
+      <div class="tools">
+        <h2>כל הרילס <span class="pn"></span></h2>
+        <div class="vt" role="group" aria-label="תצוגה" id="vt"><button data-v="tbl" aria-pressed="true">טבלה</button><button data-v="list" aria-pressed="false">רשימה</button></div>
+        <label><span class="sub" style="margin-inline-end:6px">מיון</span>
+          <select id="sort"><option value="t">הכי חדש</option><option value="score">הציון הכי גבוה</option><option value="x">הכי חזק מול הרגיל</option><option value="viral">הכי ויראלי</option><option value="sh1k">הכי הרבה שיתופים לכל 1,000</option><option value="views">הכי נצפה</option><option value="er">הכי הרבה תגובות ושמירות (באחוזים)</option><option value="likes">הכי הרבה לייקים</option><option value="comments">הכי הרבה תגובות</option><option value="saved">הכי נשמר</option><option value="shares">הכי משותף</option><option value="watch">הכי הרבה זמן צפייה</option></select>
+        </label>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="סינון"></div>
+      <ul class="list" id="list"></ul>
+      <div class="tw" id="tbl"></div>
+      <button class="more" id="more" hidden>להציג עוד</button>
+    </section>
+  </div>
+
+  <div class="panel" data-p="ctrl" role="tabpanel" hidden>
+    <section id="ctrlSec"><p class="cx-note">טוען…</p></section>
+  </div>
+
+  <div class="panel" data-p="ads" role="tabpanel" hidden>
+    <section id="adsSec"></section>
+  </div>
+
+  <footer id="foot"></footer>
+</main>
+<nav class="bnav" id="bnav" aria-label="ניווט">
+  <button data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span>היום</span></button>
+  <button data-t="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>מה עולה</span></button>
+  <button data-t="over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>סקירה</span></button>
+  <button data-t="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>רילס</span></button>
+  <button data-more="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>עוד</span></button>
+</nav>
+<dialog id="moreD" class="bs"><div class="bsw"><i class="grab"></i>
+  <button data-t="why">למה זה עבד<small>מה משותף לרילס החזקים</small></button>
+  <button data-t="plat">פלטפורמות<small>אינסטגרם, יוטיוב וטיקטוק זה מול זה</small></button>
+  <button data-t="ads">ממומן<small>קידומים וכמה הם עלו</small></button>
+  <button data-t="ctrl">שליטה<small>מה עולה לבד ומה עצור</small></button>
+  <button data-find="1">חיפוש ריל<small>לפי מילה, סדרה או תאריך</small></button>
+</div></dialog>
+<dialog id="find" class="fd"><div class="fdw">
+  <label class="fdi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="fq" type="search" placeholder="חיפוש ריל: מילה, סדרה או תאריך" autocomplete="off" aria-label="חיפוש ריל"><kbd>esc</kbd></label>
+  <div class="fdr" id="fr" role="listbox"></div>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="web.js?v=1797085912"></script>
+<script>
+// 10.12 live: everything that depends on the data is drawn by boot(), so a refresh redraws the page without reloading it
+/* 12.12 a post he uploads himself: one sentence everywhere. The fallback goes up on the hour (Aviel: "ב-19 תמיד, לא 19:20");
+   when he asked for the video early or wrote "מעלה", the safety net is the hold time (s.fb) */
+function isLive(){return /^https?:$/.test(location.protocol)}
+// 12.12: a trial he uploads himself: reminder 15 minutes before its time, our backup ten minutes after it, only if his is not up
+function htr(s){const tt=(s.trial_after||'').slice(11,16),[h,m]=(tt||'0:0').split(':').map(Number),f=d=>{const x=h*60+m+d;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+  return s.trial_said?`סימנת שתזמנת את הטרייל ל-${tt}. אם הוא לא יעלה, המערכת מעלה אותו לבד ב-${f(10)}`:`תזכורת מגיעה לטלפון ב-${f(-15)}. אם לא העלית, הטרייל עולה לבד ב-${f(10)}`}
+function hnd(s){const[h,m]=(s.time||'0:0').split(':').map(Number),x=h*60+m-15,p=n=>String(n).padStart(2,'0'),fb=s.fb||s.time;
+  if(s.said)return `סימנת שתזמנת ל-${s.time}. אם הפוסט לא יעלה, המערכת מעלה אותו לבד ב-${fb}`;
+  return s.sent?`הסרטון, הקאבר והכיתוב כבר אצלך בטלפון מ-${s.sent}. אם לא יעלה פוסט עד ${fb}, זה עולה לבד`
+    :`הסרטון, הקאבר והכיתוב מגיעים לטלפון ב-${p(Math.floor(x/60))}:${p(x%60)}. אם לא העלית, זה עולה לבד ב-${fb}`}
+/* 12.12 what a trial's number means, in his rule: 1,000 views by the afternoon of the regular's day = "worked" (series_publish TRIAL_OK) */
+function trv(s){if(!s||s.trial!=='done'||s.trial_views==null)return null;const TRIAL_OK=1000;
+  const mn=x=>Date.parse(x.slice(0,10)+'T00:00:00Z')/6e4+(+x.slice(11,13))*60+(+x.slice(14,16)),st=s.trial_started||'',pl=s.trial_after||'';
+  const late=st.length>15&&pl.length>15&&mn(st)-mn(pl)>90,ok=!!s.graduated||s.trial_views>=TRIAL_OK,n=Math.round(s.trial_views).toLocaleString('he-IL');
+  return {ok,late,n,lab:s.graduated?'עבר לפרופיל':ok?'עבד':'לא עבד',
+    why:(s.graduated?'העברת אותו לפרופיל, אז הוא הפוסט הרגיל':ok?`מעל ${TRIAL_OK.toLocaleString('he-IL')} צפיות, אפשר להעביר אותו לפרופיל`:`מתחת ל-${TRIAL_OK.toLocaleString('he-IL')} צפיות, אז הפרק עולה כפוסט רגיל`)
+      +(late&&!ok?`. הטרייל עלה באיחור, ב-${st.slice(11,16)} במקום ${pl.slice(11,16)}, אז המספר נמוך מהרגיל`:'')}}
+const _ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}},_ss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let per=_ls('dash_per')!=null&&[0,7,30,90].includes(+_ls('dash_per'))?+_ls('dash_per'):30,filt='',sort='t',shown=20,view='tbl',plat=_ls('dash_plat')||'ig';
+function boot(){
+const D=window.DATA,$=s=>document.querySelector(s),nf=new Intl.NumberFormat('he-IL'),
+  fmt=n=>n>=10000?(n/1000).toFixed(n>=100000?0:1).replace(/\.0$/,'')+'K':nf.format(n),
+  day=t=>new Date(t),DAY=864e5,med=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2},
+  dfmt=t=>day(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}),
+  wd=t=>day(t).toLocaleDateString('he-IL',{weekday:'long'}),
+  esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TK=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),PAL=['--s1','--s2','--s3','--s4','--s5'].map(TK),REG=TK('--reg'),SC=n=>{const i=D.series.indexOf(n);return n&&i>=0?PAL[i%PAL.length]:'#6f6a63'};
+const bg=u=>u?`data-bg="${esc(u)}"`:'';   // lazy thumbnails (live.js)
+const now=Date.now();
+D.posts=D.posts.filter(p=>!p.trial);   // trials are ignored everywhere (Aviel 8.12)
+(function(){
+  const F=D.me.followers_count||1,A=D.posts.filter(p=>p.reach>=100);
+  const feat={sh:p=>p.shares/p.reach,rf:p=>p.reach/F,hold:p=>p.skip==null?null:100-p.skip,sv:p=>p.saved/p.reach,cm:p=>p.comments/p.reach,lk:p=>p.likes/p.reach,wt:p=>p.watch||0},
+    W={sh:3,rf:2.5,hold:2,sv:1.5,cm:1,lk:1,wt:1};
+  const ranks={};for(const k in feat){const v=A.map(feat[k]).filter(x=>x!=null).sort((a,b)=>a-b);ranks[k]=x=>{if(x==null||!v.length)return null;let lo=0,hi=v.length;while(lo<hi){const m=(lo+hi)>>1;if(v[m]<x)lo=m+1;else hi=m}return lo/Math.max(1,v.length-1)}}
+  D.posts.forEach(p=>{p.hold=p.skip==null?null:Math.round(100-p.skip);if(p.reach<100){p.viral=null;return}let s=0,w=0;for(const k in feat){const r=ranks[k](feat[k](p));if(r!=null){s+=Math.min(1,r)*W[k];w+=W[k]}}p.viral=w?Math.round(s/w*100):null});
+  // follows estimate: new followers on the posting day + the day after, split by views among reels posted in that window
+  const FL=D.follows||{},dk=t=>{const d=new Date(t);return new Date(d.getTime()+2*36e5).toISOString().slice(0,10)},nd=k=>new Date(Date.parse(k)+864e5).toISOString().slice(0,10);
+  const byDay={};D.posts.forEach(p=>{const k=dk(p.t);(byDay[k]=byDay[k]||[]).push(p)});
+  D.posts.forEach(p=>{const k=dk(p.t),k2=nd(k);if(FL[k]==null&&FL[k2]==null){p.fol=null;return}
+    const tot=(FL[k]||0)+(FL[k2]||0),peers=[...(byDay[k]||[]),...(byDay[k2]||[])],pv=peers.reduce((a,x)=>a+x.views,0)||1;p.fol=Math.round(tot*p.views/pv)});
+})();
+D.posts.forEach(p=>{p.er=p.reach?Math.round((p.likes+p.comments+p.saved+p.shares)/p.reach*1000)/10:0;p.watch=p.watch||0});
+// 10.12 market: every reel against YOUR typical reel of the 30 days before it (like YouTube Studio), and rates per 1,000 views
+(function(){const R=D.posts.filter(p=>p.reach>=100).sort((a,b)=>day(a.t)-day(b.t)),all=med(R.map(p=>p.views))||1;
+  D.posts.forEach(p=>{const t=day(p.t),A=R.filter(q=>q!==p&&day(q.t)<t&&t-day(q.t)<=30*DAY),m=A.length>=5?med(A.map(q=>q.views)):all;
+    p.x=p.reach>=100&&m?Math.round(p.views/m*10)/10:null;const v=Math.max(1,p.views);
+    p.sh1k=p.views>=100?Math.round(p.shares/v*1e4)/10:null;p.sv1k=p.views>=100?Math.round(p.saved/v*1e4)/10:null;p.fo1k=p.views>=100&&p.fol!=null?Math.round(p.fol/v*1e4)/10:null})})();
+const WD=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],
+  SLOTS=[['בוקר','6:00–12:00',6,12],['צהריים','12:00–16:00',12,16],['אחר הצהריים','16:00–19:00',16,19],['ערב','19:00–22:00',19,22],['לילה','22:00–6:00',22,30]],
+  slotOf=t=>{let h=day(t).getHours();if(h<6)h+=24;return SLOTS.findIndex(s=>h>=s[2]&&h<s[3])},
+  pct=(a,b)=>b?Math.round((a/b-1)*100):0,
+  dl=d=>`<span class="dlt ${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${Math.abs(d)}%</span>`;
+function inPrev(p){if(!per)return false;const a=now-day(p.t);return a>per*DAY&&a<=2*per*DAY}
+function groupTable(P,keyOf,labels,head){
+  const G=labels.map((l,i)=>{const A=P.filter(p=>keyOf(p)===i);return{l,c:A.length,m:med(A.map(p=>p.views)),cm:Math.round(med(A.map(p=>p.comments))),er:Math.round(med(A.map(p=>p.er))*10)/10}});
+  const ok=G.filter(g=>g.c>=3),best=ok.length?ok.reduce((a,b)=>b.m>a.m?b:a):null,mx=Math.max(1,...G.map(g=>g.m));
+  return `<table><thead><tr><th>${head}</th><th class="n">רילס</th><th class="n">ריל טיפוסי</th><th class="n">תגובות</th><th class="n">הגיבו או שמרו</th></tr></thead><tbody>${G.map(g=>`<tr class="${g===best?'best':''}"><td>${g.l}</td><td class="n">${g.c}</td><td class="n">${g.c?fmt(Math.round(g.m)):'–'}<i class="mb" style="width:${Math.round(g.m/mx*48)}px"></i></td><td class="n">${g.c?g.cm:'–'}</td><td class="n">${g.c?g.er+'%':'–'}</td></tr>`).join('')}</tbody></table>`;
+}
+function when(P){
+  // 10.12 market: a day x time heatmap (Later / Metricool style). Colour = typical reel there against your overall typical reel
+  const few=P.length<12;P=few?src():P;   // too few reels in the chosen period: the map uses all of them
+  const all=med(P.map(p=>p.views))||1,cell=(d,k)=>{const A=P.filter(p=>day(p.t).getDay()===d&&slotOf(p.t)===k);return{c:A.length,m:A.length?med(A.map(p=>p.views)):0}};
+  $('#heat').innerHTML=P.length<8?'<p class="empty">צריך יותר רילס בתקופה כדי לצייר את המפה. נסו "90 ימים" או "הכול".</p>':(()=>{let b=null;WD.forEach((w,d)=>SLOTS.forEach((s,k)=>{const c=cell(d,k);if(c.c>=3&&(!b||c.m>b.m))b={...c,w,s:s[0]}}));return b?`<div class="btl"><b>השורה התחתונה</b><p>הכי כדאי לעלות ביום ${b.w} ב${b.s}: ריל טיפוסי מקבל שם <strong>${fmt(Math.round(b.m))}</strong> צפיות (לפי ${b.c} רילס), מול ${fmt(Math.round(all))} בממוצע הרגיל שלך.</p></div>`:''})()+`<div class="hm"><span></span>${SLOTS.map(s=>`<span class="hh">${s[0]}<small dir="ltr">${s[1]}</small></span>`).join('')}${WD.map((w,d)=>`<span class="hd">${w}</span>${SLOTS.map((s,k)=>{const c=cell(d,k),r=c.m/all,a=c.c<2?0:Math.min(1,Math.max(.08,(r-.4)/1.8));return `<span class="hc${c.c<2?' few':''}" style="--a:${a.toFixed(2)}" title="${w}, ${s[0]}: ${c.c} רילס">${c.c?`<b>${fmt(Math.round(c.m))}</b><small>${c.c===1?'ריל אחד':c.c+' רילס'}</small>`:''}</span>`}).join('')}`).join('')}</div><p class="sub" style="margin-top:10px">כמה צפיות מקבל ריל טיפוסי בכל יום ושעה. ככל שהמשבצת מוזהבת יותר, שם הרילס שלך מצליחים יותר. משבצת ריקה או חיוורת: פחות מ-2 רילס, לא מסיקים ממנה.${few?' בתקופה שבחרת עלו מעט רילס, אז המפה בנויה מכל הרילס.':''}</p>`;
+  $('#wdt').innerHTML=groupTable(P,p=>day(p.t).getDay(),WD,'יום');
+  $('#hrt').innerHTML=groupTable(P,p=>slotOf(p.t),SLOTS.map(s=>`${s[0]} <small style="color:var(--dim)">${s[1]}</small>`),'שעה');
+}
+const xb=x=>x==null?'<span style="color:var(--dim)">–</span>':`<span class="xb ${x>=1.5?'hi':x<0.67?'lo':''}">${x>=1?'פי '+(x>=10?Math.round(x):x.toFixed(1).replace(/\.0$/,'')):Math.round(x*100)+'%'}</span>`;
+const tier=v=>v==null?'':v>=70?'hi':v>=40?'mid':'lo',vb=v=>v==null?'<span class="vs lo">–</span>':`<span class="vs ${tier(v)}">${v}</span>`;
+function timeline(p){
+  const S=(p.snaps||[]).map(x=>({t:Date.parse(x[0]),v:x[1],l:x[2],c:x[3]})).filter(x=>!isNaN(x.t)),t0=day(p.t).getTime();
+  const hrs=h=>{const n=Math.round(h);return n<48?n+' שעות':Math.round(n/24)+' ימים'};
+  if(S.length<2)return `<div class="tl"><div class="ln">עוד אין מספיק מדידות לריל הזה. המערכת שומרת את המספרים בכל פעם שהדשבורד מתעדכן, אז הגרף יתמלא מעכשיו.</div><div class="ln"><span>עכשיו: <b>${fmt(p.views)}</b> צפיות</span><span><b>${fmt(p.likes)}</b> לייקים</span><span><b>${fmt(p.comments)}</b> תגובות</span>${p.hold!=null?`<span>נשארו אחרי ההתחלה: <b>${p.hold}%</b></span>`:''}${p.fol!=null?`<span>עוקבים חדשים (הערכה): <b>${p.fol}</b></span>`:''}</div></div>`;
+  const late=S[0].t-t0>36*36e5,pts=late?S.filter(x=>x.t>=t0):[{t:t0,v:0,l:0},...S.filter(x=>x.t>=t0)],W=600,H=90,T0=pts[0].t,tx=Math.max(...pts.map(x=>x.t))-T0||1,mv0=Math.min(...pts.map(x=>x.v)),mv=Math.max(1,...pts.map(x=>x.v)),ml=Math.max(1,...pts.map(x=>x.l));
+  const path=(f)=>{const vs=pts.map(f),lo=Math.min(...vs),rg=Math.max(1,Math.max(...vs)-lo);return pts.map((x,i)=>`${i?'L':'M'}${((x.t-T0)/tx*W).toFixed(1)},${(H-4-(f(x)-lo)/rg*(H-10)).toFixed(1)}`).join('')};
+  const at=h=>{const lim=t0+h*36e5,b=pts.filter(x=>x.t<=lim);return b.length?b[b.length-1]:null},d1=at(24),last=pts[pts.length-1];
+  const lastGain=S.length>=2?S[S.length-1].v-S[S.length-2].v:0,gap=S.length>=2?(S[S.length-1].t-S[S.length-2].t)/36e5:0;
+  return `<div class="tl"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="צפיות ולייקים לאורך הזמן"><path d="${path(x=>x.v,mv)}" fill="none" stroke="${PAL[0]}" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="${path(x=>x.l,ml)}" fill="none" stroke="${PAL[1]}" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/></svg>
+   <div class="legend"><span><i style="background:${PAL[0]}"></i>צפיות</span><span><i style="background:${PAL[1]}"></i>לייקים (מקווקו)</span><span>${late?`המדידות התחילו ${dfmt(new Date(S[0].t))}, ${hrs((S[0].t-t0)/36e5)} אחרי שעלה`:`מהעלייה ועד עכשיו, ${hrs((last.t-t0)/36e5)}`}</span></div>
+   <div class="ln">${d1&&d1!==pts[0]?`<span>ביממה הראשונה: <b>${fmt(d1.v)}</b> צפיות (${Math.round(d1.v/Math.max(1,p.views)*100)}% מהכול)</span>`:''}${gap?`<span>ב-${hrs(gap)} האחרונות: <b>+${fmt(Math.max(0,lastGain))}</b> צפיות</span>`:''}<span><b>${fmt(p.likes)}</b> לייקים · <b>${fmt(p.comments)}</b> תגובות</span>${p.hold!=null?`<span>נשארו אחרי ההתחלה: <b>${p.hold}%</b></span>`:''}${p.fol!=null?`<span>עוקבים חדשים (הערכה): <b>${p.fol}</b></span>`:''}</div></div>`;
+}
+function viral(P){
+  if(plat==='yt'||plat==='tt'){$('#vtop').innerHTML='<p class="empty">מדד הוויראליות צריך שמירות, שיתופים וכמה נשארו לצפות, ואת זה נותן רק אינסטגרם. תבחר למעלה אינסטגרם רגיל או טרייל.</p>';$('#lessons').innerHTML='';return}
+  const V=P.filter(p=>p.viral!=null).sort((a,b)=>b.viral-a.viral);
+  const why=p=>[`<span><b>${fmt(p.shares)}</b> שיתופים</span>`,p.hold!=null?`<span>נשארו <b>${p.hold}%</b></span>`:'',`<span>הגיע ל-<b>${fmt(p.reach)}</b> אנשים</span>`,p.fol!=null?`<span><b>${p.fol}</b> עוקבים (הערכה)</span>`:'',`<span><b>${fmt(p.saved)}</b> שמירות</span>`].join('');
+  $('#vtop').innerHTML=V.slice(0,5).map(p=>`<div class="r" data-id="${p.id}">${vb(p.viral)}<span class="vt" ${bg(p.thumb)}></span><div><h3>${esc(p.title)||'בלי כיתוב'}</h3><div class="why"><span>${dfmt(p.t)}</span>${why(p)}</div></div><div class="v">${fmt(p.views)}<small>צפיות</small></div></div><div class="tlh" data-for="${p.id}" hidden></div>`).join('')||'<p class="empty">אין מספיק רילס בתקופה הזו.</p>';
+  $('#vtop').querySelectorAll('.r').forEach(r=>r.onclick=()=>{const h=$('#vtop').querySelector(`.tlh[data-for="${r.dataset.id}"]`);if(h.hidden){h.innerHTML=timeline(D.posts.find(x=>x.id===r.dataset.id));h.hidden=false}else h.hidden=true});
+  // lessons: what the top quarter has that the rest doesn't
+  const L=[];if(V.length>=8){const q=Math.max(3,Math.round(V.length/4)),T=V.slice(0,q),B=V.slice(q);
+    const m=(A,f)=>med(A.map(f).filter(x=>x!=null));
+    const h1=m(T,p=>p.hold),h2=m(B,p=>p.hold);if(h1&&h2&&h1-h2>=5)L.push(`ההתחלה היא הכול: ברילס הוויראליים <b>${Math.round(h1)}%</b> נשארו אחרי השניות הראשונות, בשאר רק <b>${Math.round(h2)}%</b>. כל שיפור בהוק שווה צפיות.`);
+    const s1=m(T,p=>p.shares/p.reach*1000),s2=m(B,p=>p.shares/p.reach*1000);if(s1>s2*1.5&&s1>=2)L.push(`הוויראליים משותפים פי <b>${(s1/Math.max(.1,s2))>=10?Math.round(s1/Math.max(.1,s2)):(s1/Math.max(.1,s2)).toFixed(1)}</b> יותר. מה שאנשים שולחים לחבר ("שלחו למי ש...") הוא מה שמתפזר.`);
+    const w1=m(T,p=>p.watch),w2=m(B,p=>p.watch);if(w1&&w2&&w1-w2>=1.5)L.push(`בוויראליים צופים בממוצע <b>${w1.toFixed(1)}</b> שניות, בשאר <b>${w2.toFixed(1)}</b>. רילס שמחזיקים עד הסוף מקבלים הפצה.`);
+    const ps=A=>A.filter(p=>p.series).length/A.length;if(ps(T)>ps(B)*1.5&&ps(T)>=.15)L.push(`<b>${Math.round(ps(T)*100)}%</b> מהוויראליים הם פרקים בסדרה, מול <b>${Math.round(ps(B)*100)}%</b> בשאר. סדרות עובדות.`);
+    const ev=A=>A.filter(p=>slotOf(p.t)===3).length/A.length;if(ev(T)>ev(B)*1.5&&ev(T)>=.2)L.push(`<b>${Math.round(ev(T)*100)}%</b> מהוויראליים עלו בערב (19:00 עד 22:00), מול <b>${Math.round(ev(B)*100)}%</b> בשאר.`);
+    const f1=m(T,p=>p.fol),f2=m(B,p=>p.fol);if(f1!=null&&f2!=null&&f1>f2*1.5&&f1>=3)L.push(`ביום שעולה ריל ויראלי מגיעים בערך <b>${Math.round(f1)}</b> עוקבים חדשים, מול <b>${Math.round(f2)}</b> ביום רגיל.`);
+  }
+  $('#lessons').innerHTML=L.map(x=>`<li>${x}</li>`).join('')||(V.length<8?'<li>צריך לפחות 8 רילס בתקופה כדי ללמוד משהו. נסו "90 ימים" או "הכול".</li>':'');
+}
+function answers(P){
+  const out=[],card=(q,a,w,hi)=>out.push(`<div class="c${hi?' hi':''}"><span class="q">${q}</span><span class="a">${a}</span><span class="w">${w}</span></div>`);
+  const allM=med(P.map(p=>p.views)),bm=med(P.filter(p=>!p.series).map(p=>p.views));
+  // 1. what works
+  const ser=D.series.map(n=>{const A=P.filter(p=>p.series===n);return{n,c:A.length,m:med(A.map(p=>p.views))}}).filter(s=>s.c>=2).sort((a,b)=>b.m-a.m);
+  if(ser.length&&bm&&ser[0].m>bm*1.3)card('מה עובד הכי טוב?',`הסדרות, <em>פי ${(ser[0].m/bm).toFixed(0)}</em>`,`פרק של <b>${esc(ser[0].n)}</b> מקבל בערך ${fmt(Math.round(ser[0].m))} צפיות. ריל רגיל: ${fmt(Math.round(bm))}.`,1);
+  else{const top=[...P].sort((a,b)=>b.views-a.views)[0];if(top)card('מה עבד הכי טוב?',`${fmt(top.views)} צפיות`,`<a href="${esc(top.url)}" target="_blank" rel="noopener">${esc((top.title||'בלי כיתוב').slice(0,60))}</a>`,1)}
+  // 2. when to post
+  const bySl=SLOTS.map((s,i)=>{const A=P.filter(p=>slotOf(p.t)===i);return{s,c:A.length,m:med(A.map(p=>p.views))}}).filter(g=>g.c>=3).sort((a,b)=>b.m-a.m);
+  if(bySl.length)card(`מתי לעלות ב${plat==='yt'?'יוטיוב':plat==='tt'?'טיקטוק':plat==='trial'?'טרייל':'אינסטגרם'}?`,`<em>${bySl[0].s[0]}</em>`,`בין ${bySl[0].s[1].replace('–',' ל-')}. רילס שעלו בשעות האלה קיבלו בערך ${fmt(Math.round(bySl[0].m))} צפיות. בשאר השעות: ${fmt(Math.round(allM))}.`);
+  // 3. up or down
+  if(per){const Q=src().filter(inPrev);if(Q.length>=3&&P.length>=3){const a=med(P.map(p=>p.views)),b=med(Q.map(p=>p.views)),d=pct(a,b);
+    card('אני בעלייה או בירידה?',d>=0?`<em>עלייה</em> של ${d}%`:`ירידה של ${-d}%`,`ריל טיפוסי ב-${per} הימים האחרונים: ${fmt(Math.round(a))} צפיות. ב-${per} שלפני: ${fmt(Math.round(b))}.${d<0&&P.length>Q.length*1.5?' עלו הרבה יותר רילס, אז כל אחד קיבל פחות.':''}`)}}
+  // 4. what's next
+  const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),nx=[...D.schedule].filter(s=>!s.done&&s.date>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+  if(false&&nx)card('מה עולה הבא?',`${esc(nx.title)}`,`${esc(nx.series)} · ${wd(nx.date)} ${dfmt(nx.date)} ב-${nx.time} · ${nx.status==='auto'?'עולה לבד':'מתוזמן אצלך באפליקציה'}`);
+  $('#ans').innerHTML=out.join('');
+}
+function insights(P){
+  const out=[],add=(h,t)=>out.push(`<div><small>${h}</small><p>${t}</p></div>`);
+  if(per){const Q=src().filter(inPrev);if(Q.length>=3&&P.length>=3){const d=pct(med(P.map(p=>p.views)),med(Q.map(p=>p.views)));
+    add('המגמה',`חציון הצפיות ${d>=0?'עלה':'ירד'} ב-<b>${Math.abs(d)}%</b> לעומת ${per} הימים שלפני.`)}}
+  const byWd=WD.map((l,i)=>{const A=P.filter(p=>day(p.t).getDay()===i);return{l,c:A.length,m:med(A.map(p=>p.views))}}).filter(g=>g.c>=3).sort((a,b)=>b.m-a.m),allM=med(P.map(p=>p.views));
+  const bySl=SLOTS.map((s,i)=>{const A=P.filter(p=>slotOf(p.t)===i);return{l:s[0],c:A.length,m:med(A.map(p=>p.views))}}).filter(g=>g.c>=3).sort((a,b)=>b.m-a.m);
+  if(byWd.length>1)add('היום החזק',`יום <b>${byWd[0].l}</b>: חציון ${fmt(Math.round(byWd[0].m))} צפיות לריל, מול ${fmt(Math.round(allM))} בכל הימים יחד.`);
+  if(bySl.length>1)add('השעה החזקה',`<b>${bySl[0].l}</b> מביא הכי הרבה: חציון ${fmt(Math.round(bySl[0].m))} צפיות לריל, מתוך ${bySl[0].c} רילס.`);
+  const ser=D.series.map(n=>{const A=P.filter(p=>p.series===n);return{n,c:A.length,m:med(A.map(p=>p.views))}}).filter(s=>s.c>=2).sort((a,b)=>b.m-a.m),bm=med(P.filter(p=>!p.series).map(p=>p.views));
+  if(ser.length&&bm){const d=pct(ser[0].m,bm);add('הסדרה המובילה',`<b>${esc(ser[0].n)}</b>: חציון ${fmt(Math.round(ser[0].m))} צפיות לפרק, מול ${fmt(Math.round(bm))} לריל רגיל.`)}
+  const top=[...P].filter(p=>p.reach>=300).sort((a,b)=>b.er-a.er)[0];
+  if(top)add('הכי הרבה מעורבות',`<a href="${esc(top.url)}" target="_blank" rel="noopener">${esc(top.title.slice(0,46))}…</a> <b>${top.er}%</b> מהאנשים שראו הגיבו, שמרו או שיתפו.`);
+  $('#ins').innerHTML=out.slice(0,4).join('');
+}
+function table(L){
+  const cols=[['t','תאריך'],['views','צפיות'],['score','ציון'],['x','מול הרגיל'],['hold','נשארו בהתחלה'],['comments','תגובות']];
+  $('#tbl').innerHTML=L.length?`<table><thead><tr><th>ריל</th>${cols.map(([k,l])=>`<th class="s n ${sort===k?'on':''}" data-k="${k}">${l}${sort===k?' ▾':''}</th>`).join('')}</tr></thead><tbody>${L.slice(0,shown).map(p=>`<tr><td class="ti"><span class="tth" ${bg(p.thumb)}></span><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)||'בלי כיתוב'}</a>${p.series?`<span class="tg">${esc(p.series)}</span>`:''}${p.trial?'<span class="tg" style="color:var(--fg)">טרייל</span>':''}</td><td class="n">${dfmt(p.t)}</td><td class="n"><b>${fmt(p.views)}</b></td><td class="n">${scB(p,1)||'–'}</td><td class="n">${xb(p.x)}</td><td class="n">${p.hold!=null?p.hold+'%':'–'}</td><td class="n">${fmt(p.comments)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">אין רילס שמתאימים לסינון.</p>';
+  $('#tbl').querySelectorAll('tbody tr').forEach(tr=>{const p=L[tr.rowIndex-1];tr.style.cursor='pointer';tr.onclick=e=>{if(e.target.closest('a'))return;if(D.posts.includes(p))sheet(p);else if(p.url)window.open(p.url,'_blank','noopener')}});
+  $('#tbl').querySelectorAll('th.s').forEach(th=>th.onclick=()=>{sort=th.dataset.k;$('#sort').value=sort;render()});
+}
+function ttDate(s){if(!s)return null;const m=String(s).match(/(\d{1,2})\.(\d{1,2})/);if(!m)return null;const n=new Date();let d=new Date(n.getFullYear(),+m[2]-1,+m[1]);if(d-n>2*DAY)d=new Date(n.getFullYear()-1,+m[2]-1,+m[1]);return d}
+function platforms(P){
+  const inP=t=>!per||(t&&now-t<=per*DAY);
+  const Y=((D.yt||{}).shorts||[]).filter(v=>inP(day(v.t))),T=((D.tt||{}).videos||[]).filter(v=>inP(ttDate(v.date)));
+  const PC={'אינסטגרם':'#d55181','יוטיוב שורטס':'#e66767','טיקטוק':'#199e70'},TOT=[P.reduce((a,p)=>a+p.views,0),Y.reduce((a,v)=>a+v.views,0),T.reduce((a,v)=>a+(v.views||0),0)],TM=Math.max(1,...TOT);
+  const row=(n,A,v,l,note)=>{const V=A.map(v),tot=V.reduce((a,b)=>a+b,0);return `<tr><td><span class="pl" style="background:${PC[n]}"></span>${n}${note?` <small style="color:var(--dim)">${note}</small>`:''}</td><td class="n">${A.length||'–'}</td><td class="n">${A.length?fmt(tot):'–'}<i class="mb" style="opacity:1;background:${PC[n]};width:${Math.round(tot/TM*60)}px"></i></td><td class="n">${A.length?fmt(Math.round(med(V))):'–'}</td><td class="n">${A.length?fmt(Math.max(...V)):'–'}</td><td class="n">${A.length?fmt(Math.round(A.reduce((a,x)=>a+(l(x)||0),0)/A.length)):'–'}</td></tr>`};
+  $('#plsub').textContent='כמה עלה וכמה ראו אותו בכל מקום, בתקופה שנבחרה.';
+  {const G=[['אינסטגרם',P.map(p=>p.views)],['יוטיוב',Y.map(v=>v.views)],['טיקטוק',T.map(v=>v.views||0)]].filter(g=>g[1].length).map(([n,V])=>({n,c:V.length,tot:V.reduce((a,b)=>a+b,0),m:med(V)})),tl=$('#platTL');
+   if(G.length>1){const bt=[...G].sort((a,b)=>b.tot-a.tot)[0],G2=G.filter(g=>g.c>=2),bm=[...G2].sort((a,b)=>b.m-a.m)[0],wk=[...G2].sort((a,b)=>a.m-b.m)[0];
+    tl.hidden=false;tl.innerHTML=`<b>השורה התחתונה</b><p>${per?'ב-'+per+' הימים האחרונים':'בכל הזמן'} הכי הרבה צפיות הגיעו מ${bt.n}: <strong>${fmt(bt.tot)}</strong> מתוך ${bt.c} סרטונים.${bm&&wk&&bm!==wk?` סרטון טיפוסי מקבל הכי הרבה ב${bm.n} (<strong>${fmt(Math.round(bm.m))}</strong> צפיות), והכי מעט ב${wk.n} (${fmt(Math.round(wk.m))}).`:''}</p>`}else tl.hidden=true}
+  $('#plt').innerHTML=`<table><thead><tr><th>פלטפורמה</th><th class="n">סרטונים</th><th class="n">צפיות</th><th class="n">ריל טיפוסי</th><th class="n">השיא</th><th class="n">לייקים לסרטון</th></tr></thead><tbody>
+   ${row('אינסטגרם',P,p=>p.views,p=>p.likes)}
+   ${row('יוטיוב שורטס',Y,v=>v.views,v=>v.likes,D.yt&&!D.yt.fresh?'(לא מעודכן)':'')}
+   ${row('טיקטוק',T,v=>v.views||0,v=>v.likes,D.tt?'':'(מתעדכן ביום ראשון)')}</tbody></table>`;
+}
+function inPer(p){return !per||now-day(p.t)<=per*DAY}
+const PN={ig:'אינסטגרם',trial:'טרייל',yt:'יוטיוב',tt:'טיקטוק'};
+const mk=(id,t,v,thumb)=>({id,t,title:v.title||v.desc||'',cap:v.title||'',url:v.url||'',thumb:thumb||'',trial:false,views:v.views||0,reach:0,likes:v.likes||0,comments:v.comments||0,saved:0,shares:v.shares||0,watch:0,skip:null,hold:null,viral:null,er:0,fol:null,series:v.series||''});
+const YTP=((D.yt||{}).shorts||[]).map(v=>mk('yt'+v.id,v.t,v,v.thumb));
+const TTP=((D.tt||{}).videos||[]).map((v,i)=>{const d=ttDate(v.date);return d?mk('tt'+i,d.toISOString(),v,v.cover||v.thumb):null}).filter(Boolean);
+function src(k){k=k||plat;return k==='ig'?D.posts.filter(p=>!p.trial):k==='trial'?D.posts.filter(p=>p.trial):k==='yt'?YTP:TTP}
+function where(){
+  const cols=['ig','yt','tt'],rows=[...D.series.map(n=>[n,p=>p.series===n]),['רילס רגילים',p=>!p.series]];
+  const cell=(k,f)=>{const A=src(k).filter(inPer).filter(f);return{c:A.length,m:A.length?med(A.map(p=>p.views)):null}};
+  $('#where').innerHTML=`<table><thead><tr><th>תוכן</th>${cols.map(k=>`<th class="n">${PN[k]}</th>`).join('')}</tr></thead><tbody>${rows.map(([n,f])=>{const C=cols.map(k=>cell(k,f));if(!C.some(c=>c.c))return'';const ok=C.filter(c=>c.c>=2&&c.m!=null),mx=ok.length>1?Math.max(...ok.map(c=>c.m)):null;
+    return `<tr><td>${n!=='רילס רגילים'?`<span class="pl" style="background:${SC(n)}"></span>`:''}${esc(n)}</td>${C.map(c=>`<td class="n${mx!=null&&c.m===mx&&c.c>=2?' hi':''}">${c.c?`<b>${fmt(Math.round(c.m))}</b><small style="display:block;color:var(--dim)">${c.c===1?'סרטון אחד':c.c+' סרטונים'}</small>`:'<span style="color:var(--dim)">–</span>'}</td>`).join('')}</tr>`}).join('')}</tbody></table>`+(TTP.length?'':'<p class="sub" style="margin-top:10px">בטיקטוק עוד אין מספרים. קלוד קורא אותם מ-TikTok Studio בכרום כל יום ראשון.</p>');
+}
+function railNav(){
+  document.querySelectorAll('.rail').forEach(r=>{if(r.previousElementSibling&&r.previousElementSibling.classList.contains('rnav'))return;
+    const n=document.createElement('div');n.className='rnav';n.innerHTML='<button aria-label="אחורה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button aria-label="קדימה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>';
+    const [b,f]=n.querySelectorAll('button');b.onclick=()=>r.scrollBy({left:r.clientWidth*.8,behavior:'smooth'});f.onclick=()=>r.scrollBy({left:-r.clientWidth*.8,behavior:'smooth'});
+    r.before(n)});
+}
+function best(P){
+  const B=[...P].sort((a,b)=>b.views-a.views).slice(0,8);
+  $('#best').innerHTML=B.map((p,i)=>`<a class="ep" href="${esc(p.url)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="im" ${bg(p.thumb)}><span class="sd" style="background:${p.series?SC(p.series):'#8e8e93'}"></span><div class="when">מקום ${i+1}<small>${dfmt(p.t)}</small></div></div><div class="best-v">${fmt(p.views)}<small>צפיות</small></div>${p.x!=null?`<div class="st">${xb(p.x)} <small style="color:var(--mut)">מהרגיל שלך</small></div>`:''}<div class="nm">${esc(p.title||'בלי כיתוב')}</div></a>`).join('')||'<p class="empty">אין רילס בתקופה הזו.</p>';
+}
+function render(){
+  const P=src().filter(inPer),IG=D.posts.filter(inPer),soc=plat==='yt'||plat==='tt',U=soc?'סרטונים':'רילס';
+  try{best(P)}catch(e){}
+  // header
+  $('#meta').innerHTML=`@${esc(D.me.username)} · אינסטגרם, יוטיוב, טיקטוק וממומן`;
+  // strip
+  const tv=P.reduce((a,p)=>a+p.views,0),tc=P.reduce((a,p)=>a+p.comments,0),ts=P.reduce((a,p)=>a+p.saved+p.shares,0),top=[...P].sort((a,b)=>b.views-a.views)[0];
+  const Q=per?src().filter(inPrev):[],cmp=(a,b)=>Q.length>=3&&P.length?dl(pct(a,b)):'',sum=(A,f)=>A.reduce((a,p)=>a+f(p),0);
+  $('#strip').innerHTML=`<div><dt>צפיות</dt><dd>${fmt(tv)}</dd><small>${P.length} רילס${cmp(tv,sum(Q,p=>p.views))}</small></div>
+   <div><dt>ריל טיפוסי</dt><dd>${fmt(Math.round(med(P.map(p=>p.views))))}</dd><small>צפיות${cmp(med(P.map(p=>p.views)),med(Q.map(p=>p.views)))}</small></div>
+   ${soc?`<div><dt>לייקים</dt><dd>${fmt(sum(P,p=>p.likes))}</dd><small>${P.length?Math.round(sum(P,p=>p.likes)/P.length):0} לסרטון</small></div><div><dt>השיא</dt><dd>${top?fmt(top.views):'–'}</dd><small>צפיות</small></div>`:`<div><dt>תגובות</dt><dd>${fmt(tc)}</dd><small>${P.length?(tc/P.length).toFixed(1):0} לריל${cmp(tc,sum(Q,p=>p.comments))}</small></div>
+   <div><dt>שמירות ושיתופים</dt><dd>${fmt(ts)}</dd><small>${top?'השיא: '+fmt(top.views):''}${cmp(ts,sum(Q,p=>p.saved+p.shares))}</small></div>`}`;
+  $('#strip').querySelector('small').innerHTML=`${P.length} ${U}${cmp(tv,sum(Q,p=>p.views))}`;
+  document.querySelectorAll('.pn').forEach(e=>e.textContent='· '+PN[plat]);
+  $('#psub').textContent=plat==='trial'?'רק רילס שעלו כטרייל, לאנשים שלא עוקבים.':plat==='yt'?'שורטס ביוטיוב. ביוטיוב אין נתוני שמירות ושיתופים, אז מדד הוויראליות מחושב רק לאינסטגרם.':plat==='tt'?(TTP.length?'סרטונים בטיקטוק.':'עוד אין מספרים מטיקטוק. קלוד קורא אותם מ-TikTok Studio בכרום כל יום ראשון, ואז הכול כאן יתמלא.'):'כל הרילס שעלו לפרופיל. טריילים לא נספרים כאן בכלל.';
+  for(const f of [()=>answers(P),()=>insights(P),()=>chart(P),()=>viral(P),()=>when(P),()=>series(P),()=>list(P),()=>platforms(IG),where,railNav,waiting])try{f()}catch(e){console.error(e)}
+}
+function chart(P){
+  const el=$('#chart'),A=[...P].sort((a,b)=>day(a.t)-day(b.t)),n=A.length,W=1000,H=200,V=A.map(p=>p.views).sort((a,b)=>a-b),top=V[V.length-1]||1,p90=V[Math.floor(V.length*.9)]||1,mx=Math.max(1,top>p90*3?p90*1.6:top);
+  el.querySelectorAll('.cap').forEach(x=>x.remove());
+  if(!n){el.querySelector('svg')?.remove();return}
+  const g=W/n,bw=Math.max(2,Math.min(28,g*.66));
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="צפיות לכל ריל לאורך זמן">`;
+  A.forEach((p,i)=>{const h=Math.max(2,Math.min(1,p.views/mx)*(H-6)),x=W-(i+.5)*g-bw/2;if(p.views>mx)el.insertAdjacentHTML('beforeend',`<span class="cap" style="left:${((x+bw/2)/W*100).toFixed(2)}%">${fmt(p.views)} ↑</span>`);
+    s+=`<rect data-i="${i}" x="${x.toFixed(1)}" y="${(H-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(4,bw/2)}" fill="${p.series?SC(p.series):REG}"></rect>`});
+  const used=D.series.filter(n=>A.some(p=>p.series===n));$('#leg').innerHTML=used.map(n=>`<span><i style="background:${SC(n)}"></i>${esc(n)}</span>`).join('')+'<span><i style="background:${REG}"></i>ריל רגיל</span>';
+  s+='</svg>';el.querySelector('svg')?.remove();el.insertAdjacentHTML('beforeend',s);
+  el.querySelectorAll('.bn').forEach(x=>x.remove());
+  const TOP=[...A].sort((a,b)=>b.views-a.views).slice(0,5);
+  TOP.forEach((p,k)=>{const i=A.indexOf(p),h=Math.max(2,Math.min(1,p.views/mx)*(H-6)),x=W-(i+.5)*g;if(p.views<=mx)el.insertAdjacentHTML('beforeend',`<span class="bn" style="left:${(x/W*100).toFixed(2)}%;top:${((H-h)/H*100).toFixed(1)}%">${k+1}</span>`)});
+  $('#peaks').innerHTML=TOP.map((p,k)=>`<a class="pk" href="${esc(p.url)}" target="_blank" rel="noopener"><i ${bg(p.thumb)}><b>${k+1}</b></i><span><strong>${fmt(p.views)}</strong>${dfmt(p.t)}</span></a>`).join('');
+  const tip=$('#tip');
+  el.querySelectorAll('rect').forEach(r=>{const p=A[+r.dataset.i];
+    const show=e=>{const b=el.getBoundingClientRect(),rb=r.getBoundingClientRect();tip.innerHTML=`${p.thumb?`<img src="${esc(p.thumb)}" alt="">`:''}<b>${nf.format(p.views)} צפיות</b>${dfmt(p.t)} · ${esc(p.title.slice(0,34))}`;tip.style.left=(rb.left+rb.width/2-b.left)+'px';tip.style.top=(rb.top-b.top)+'px';tip.style.opacity=1};
+    r.addEventListener('mouseenter',show);r.addEventListener('click',show);r.addEventListener('mouseleave',()=>tip.style.opacity=0)});
+}
+function series(P){
+  let base=P.filter(p=>!p.series),bnote=base.length+' רילס';
+  if(base.length<5){const B=src().filter(p=>!p.series&&now-day(p.t)<=90*DAY);if(B.length>=5){base=B;bnote=`לפי ${B.length} רילס מ-90 הימים האחרונים, כי בתקופה שבחרת יש מעט מדי`}}
+  const bm=med(base.map(p=>p.views)),rows=[];
+  D.series.forEach(n=>{const S=P.filter(p=>p.series===n);if(S.length)rows.push({n,c:S.length,m:med(S.map(p=>p.views)),cm:med(S.map(p=>p.comments)),th:([...S].sort((a,b)=>b.views-a.views).find(p=>p.thumb)||{}).thumb})});
+  const mx=Math.max(bm,...rows.map(r=>r.m),1);
+  $('#ser').innerHTML=rows.map(r=>{const d=bm?Math.round((r.m/bm-1)*100):0;
+    return `<div class="row"><div class="name"><span class="sth" ${bg(r.th)}></span><span><span class="pl" style="background:${SC(r.n)}"></span>${esc(r.n)}<small>${r.c} רילס · ${r.cm} תגובות לפרק</small></span></div><div class="bar"><i style="width:${(r.m/mx*100).toFixed(1)}%;background:${SC(r.n)}"></i></div><div class="val">${fmt(Math.round(r.m))}<small class="${d>=0?'up':'down'}">${r.m>=bm*1.5?'פי '+(r.m/Math.max(1,bm)).toFixed(1).replace(/\.0$/,'')+' מרגיל':(d>=0?'+':'')+d+'% מרגיל'}</small></div></div>`}).join('')+
+    `<div class="row"><div class="name"><span class="sth" ${bg(([...base].sort((a,b)=>b.views-a.views).find(p=>p.thumb)||{}).thumb)}></span><span>רילס רגילים<small>${bnote}</small></span></div><div class="bar base"><i style="width:${(bm/mx*100).toFixed(1)}%"></i></div><div class="val">${fmt(Math.round(bm))}<small>&nbsp;</small></div></div>`;
+  if(!rows.length&&!base.length)$('#ser').innerHTML='<p class="empty">אין רילס בתקופה הזו.</p>';
+}
+function regTrial(P){
+  const groups=[...D.series.map(n=>[n,P.filter(p=>p.series===n)]),['שאר התוכן',P.filter(p=>!p.series)]];
+  const rows=groups.map(([n,A])=>{const R=A.filter(p=>!p.trial),T=A.filter(p=>p.trial);return{n,R,T,rm:med(R.map(p=>p.views)),tm:med(T.map(p=>p.views))}}).filter(r=>r.R.length||r.T.length);
+  const mx=Math.max(1,...rows.flatMap(r=>[r.rm,r.tm]));
+  const bar=(cls,lbl,m,A,c)=>A.length?`<div class="b ${cls}"><span>${lbl}</span><div class="tr"><i style="width:${(m/mx*100).toFixed(1)}%;background-color:${c}"></i></div><b>${fmt(Math.round(m))}<small>${A.length} ${A.length===1?'ריל':'רילס'}</small></b></div>`
+    :`<div class="b ${cls}"><span>${lbl}</span><p class="none">${cls==='trial'?'עוד לא עלה טרייל':'עוד לא עלה רגיל'}</p><b></b></div>`;
+  $('#rt').innerHTML=rows.map(r=>{let w='';if(r.R.length&&r.T.length){const d=Math.round((r.tm/Math.max(1,r.rm)-1)*100);w=d>=0?`הטרייל מביא פי ${(r.tm/Math.max(1,r.rm)).toFixed(1)}`:`הרגיל חזק יותר ב-${-d}%`}
+    return `<div class="g"><div class="nm"><span class="pl" style="background:${SC(r.n==='שאר התוכן'?'':r.n)}"></span>${esc(r.n)}<small>${w||'&nbsp;'}</small></div><div class="bars">${bar('reg','רגיל',r.rm,r.R,SC(r.n==='שאר התוכן'?'':r.n))}${bar('trial','טרייל (מפוספס)',r.tm,r.T,SC(r.n==='שאר התוכן'?'':r.n))}</div></div>`}).join('')||'<p class="empty">אין רילס בתקופה הזו.</p>';
+}
+function yt(){
+  const Y=D.yt;if(!Y||!Y.shorts.length)return;$('#ytsec').hidden=false;
+  const A=Y.shorts,tv=A.reduce((a,v)=>a+v.views,0),last=[...A].sort((a,b)=>day(b.t)-day(a.t))[0];
+  $('#ytsub').textContent=(Y.fresh?'המספרים עודכנו ':'המספרים מ-')+day(Y.at).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+(Y.fresh?'.':'. החיבור ליוטיוב פג, אז הם לא מתעדכנים עד שמתחברים מחדש.');
+  $('#ytstrip').innerHTML=`<div><dt>צפיות</dt><dd>${fmt(tv)}</dd><small>${A.length} שורטס</small></div>
+   <div><dt>שורט טיפוסי</dt><dd>${fmt(Math.round(med(A.map(v=>v.views))))}</dd><small>צפיות</small></div>
+   <div><dt>השיא</dt><dd>${fmt(Math.max(...A.map(v=>v.views)))}</dd><small>צפיות</small></div>
+   <div><dt>אחרון שעלה</dt><dd style="font-size:22px">${dfmt(last.t)}</dd><small>${wd(last.t)}</small></div>`;
+  $('#ytlist').innerHTML=[...A].sort((a,b)=>b.views-a.views).slice(0,8).map(v=>`<li class="post"><div style="grid-column:span 2"><h3><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a></h3>
+    <div class="tags"><span>${wd(v.t)} ${dfmt(v.t)}</span>${v.topic?`<span class="tag">${esc(v.topic)}</span>`:''}</div>
+    <div class="stats"><span><b>${fmt(v.likes)}</b> לייקים</span>${v.v24!=null?`<span><b>${fmt(v.v24)}</b> צפיות ביממה הראשונה</span>`:''}</div></div>
+    <div class="views">${fmt(v.views)}<small>צפיות</small></div></li>`).join('');
+}
+function tt(){
+  const T=D.tt;if(!T||!(T.videos||[]).length)return;
+  const A=T.videos,tv=A.reduce((a,v)=>a+(v.views||0),0);
+  $('#ttsub').textContent=`נקרא מ-TikTok Studio ב-${day(T.at).toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}. מתעדכן כל יום בצהריים.`;
+  $('#ttstrip').innerHTML=`<div><dt>צפיות</dt><dd>${fmt(tv)}</dd><small>${A.length} סרטונים</small></div>
+   <div><dt>סרטון טיפוסי</dt><dd>${fmt(Math.round(med(A.map(v=>v.views||0))))}</dd><small>צפיות</small></div>
+   <div><dt>השיא</dt><dd>${fmt(Math.max(...A.map(v=>v.views||0)))}</dd><small>צפיות</small></div>
+   <div><dt>עוקבים</dt><dd>${T.followers!=null?fmt(T.followers):'–'}</dd><small>${(()=>{const L=T.followers_log||{},K=Object.keys(L).sort();if(K.length<2)return K.length?'הגרף יתחיל להתמלא מחר':'ייקרא בריצה היומית הבאה';const d=L[K[K.length-1]]-L[K[0]];return (d?`<b class="${d>0?'up':'down'}">${d>0?'+':''}${gNf.format(d)}</b> `:'בלי שינוי ')+'מאז '+gDm(K[0])})()}</small>${(()=>{const L=T.followers_log||{};return gSpark(Object.keys(L).sort().map(k=>L[k]))})()}</div>`;
+  $('#ttlist').innerHTML=[...A].sort((a,b)=>(b.views||0)-(a.views||0)).slice(0,8).map(v=>`<li class="post"><div style="grid-column:span 2"><h3>${v.url?`<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title||'בלי כיתוב')}</a>`:esc(v.title||'בלי כיתוב')}</h3>
+    <div class="tags">${v.date?`<span>${esc(v.date)}</span>`:''}</div>
+    <div class="stats"><span><b>${fmt(v.likes||0)}</b> לייקים</span><span><b>${fmt(v.comments||0)}</b> תגובות</span><span><b>${fmt(v.shares||0)}</b> שיתופים</span></div></div>
+    <div class="views">${fmt(v.views||0)}<small>צפיות</small></div></li>`).join('');
+}
+function chips(){
+  const opts=[['','הכול'],...D.series.map(s=>[s,s]),['__reg','רגיל']];
+  $('#chips').innerHTML=opts.map(([v,l])=>`<button class="chip" data-v="${esc(v)}" aria-pressed="${v===filt}">${esc(l)}</button>`).join('');
+  $('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{filt=b.dataset.v;shown=20;chips();render()});
+}
+function list(P){
+  let L=P.filter(p=>!filt||(filt==='__trial'?p.trial:filt==='__reg'?!p.series:p.series===filt));
+  L.sort((a,b)=>sort==='t'?day(b.t)-day(a.t):(b[sort]??-1)-(a[sort]??-1));
+  $('#list').hidden=view!=='list';$('#tbl').hidden=view!=='tbl';
+  if(view==='tbl'){table(L);$('#more').hidden=L.length<=shown;return}
+  $('#list').innerHTML=L.slice(0,shown).map(p=>`<li class="post">
+    <a class="th" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="לפתוח באינסטגרם" ${bg(p.thumb)}></a>
+    <div><h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)||'בלי כיתוב'}</a></h3>
+      <div class="tags"><span>${wd(p.t)} ${dfmt(p.t)}</span>${p.series?`<span class="tag">${esc(p.series)}</span>`:''}${p.trial?'<span class="tag trial">טרייל</span>':''}</div>
+      <div class="stats"><span><b>${fmt(p.likes)}</b> לייקים</span><span><b>${fmt(p.comments)}</b> תגובות</span><span><b>${fmt(p.saved)}</b> שמירות</span><span><b>${fmt(p.shares)}</b> שיתופים</span>${p.watch?`<span><b>${p.watch}</b> שנ׳ צפייה ממוצעת</span>`:''}</div></div>
+    <div class="views">${fmt(p.views)}<small>צפיות</small></div></li>`).join('')||'<li class="empty">אין רילס שמתאימים לסינון.</li>';
+  $('#more').hidden=L.length<=shown;
+}
+function nextSun(){const d=new Date();d.setDate(d.getDate()+((7-d.getDay())%7||7));return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+const IC={"אינסטגרם": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\"/></svg>", "טרייל": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-6 6-6\"/><path d=\"M15 12h6M18 9v6\"/></svg>", "יוטיוב": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\" fill=\"currentColor\"/><path d=\"M10 9l5 3-5 3z\" fill=\"#000\"/></svg>", "טיקטוק": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\"><path d=\"M14 3h3c.3 2 1.6 3.4 4 3.6v3c-1.5 0-2.9-.4-4-1.1V15a6 6 0 1 1-6-6v3.1A3 3 0 1 0 14 15z\"/></svg>"};
+function cross(){
+  const E=D.schedule.filter(s=>s.x&&(s.x.ig||s.x.yt||s.x.tt)).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  $('#xsec').hidden=!E.length;if(!E.length)return;
+  const PL=[['ig','אינסטגרם'],['yt','יוטיוב'],['tt','טיקטוק']];
+  $('#xrail').innerHTML=E.map(s=>{const x=s.x,vs=PL.map(([k])=>x[k]?x[k].views:0),tot=vs.reduce((a,b)=>a+b,0),mx=Math.max(1,...vs),n=PL.filter(([k])=>x[k]).length;
+    const off=k=>k==='tt'?((s.tiktok==='posted'||(s.tiktok==='scheduled'&&new Date(s.date+'T'+(s.time||'19:00'))<new Date()))?'המספרים נקראים מחר בצהריים':s.tiktok==='scheduled'?'מתוזמן':'עוד לא עלה'):k==='yt'?(s.yt==='held'?'נעצר':s.yt_date?`עולה ${dfmt(s.yt_date)} ב-${s.yt_time}`:'עוד לא עלה'):'עוד לא עלה';
+    const ser=/^פרק/.test(s.title),nm=ser?s.series:s.title.replace(/^\d+[א-ת]?\s*-\s*/,''),sub=(ser?s.title:s.series+(s.ep?' · פרק '+s.ep:''))+' · '+dfmt(s.date);
+    return `<article class="xc" data-sid="${esc(s.id)}" tabindex="0" role="button" aria-label="הנתונים של ${esc(nm)}"><div class="im" ${bg(s.cover)}><span class="sd" style="background:${SC(s.series)}"></span><div class="tot"><b>${fmt(tot)}</b><small>צפיות ב-${n===1?'מקום אחד':n+' מקומות'}</small></div></div>
+     <div class="bd"><div class="nm">${esc(nm)}<small>${esc(sub)}</small></div>
+     ${PL.map(([k,l])=>x[k]?`<div class="pr${n>1&&x[k].views===mx?' top':''}">${IC[l]}<span class="pn2">${l}</span><b>${fmt(x[k].views)}</b><span class="tr"><i style="width:${Math.max(3,x[k].views/mx*100).toFixed(1)}%"></i></span><small>${n>1&&x[k].views===mx?'<em>הכי חזק</em> · ':''}${fmt(x[k].likes)} לייקים${x[k].comments!=null?' · '+fmt(x[k].comments)+' תגובות':''}</small></div>`
+       :`<div class="pr off">${IC[l]}<span class="pn2">${l}</span><small>${off(k)}</small></div>`).join('')}
+     <span class="go">לכל הנתונים</span></div></article>`}).join('');
+}
+// 11.12: every reel opens a sheet with its numbers (Aviel: "שכל רילס יהיה לחיץ")
+// 11.12 app: one score per reel (1-10) = where it stands among your own reels: views 40%, hold 25%, shares 20%, saves 15%
+function scoreAll(){
+  const A=D.posts.filter(p=>p.reach>=100),C=[['צפיות',p=>p.views,.4],['החזקה בהתחלה',p=>p.hold,.25],['שיתופים',p=>p.sh1k,.2],['שמירות',p=>p.sv1k,.15]];
+  const cols=C.map(([l,g])=>A.map(g).filter(v=>v!=null)),pct=(V,v)=>{let lt=0,eq=0;for(const x of V){if(x<v)lt++;else if(x===v)eq++}return V.length?(lt+eq/2)/V.length:null};
+  D.posts.forEach(p=>{p.score=null;if(!(p.reach>=100))return;let s=0,w=0;const parts=[];
+    C.forEach(([l,g,k],i)=>{const v=g(p);if(v==null)return;const q=pct(cols[i],v);if(q==null)return;s+=q*k;w+=k;parts.push([l,q])});
+    if(w<.4)return;p.score=Math.max(1,Math.min(10,Math.round(1+9*s/w)));p.spct=Math.round(s/w*100);parts.sort((a,b)=>b[1]-a[1]);
+    p.sbest=parts[0][1]>=.6?parts[0][0]:null;const wr=parts[parts.length-1];p.sworst=parts.length>1&&wr[1]<=.4?wr[0]:null});
+}
+const scB=(p,sm)=>p.score==null?'':`<span class="sc${sm?' sm':''} ${p.score>=8?'hi':p.score>=5?'mid':'lo'}" title="ציון ${p.score} מתוך 10">${p.score}</span>`;
+const scT=p=>p.score==null?'':`${p.score>=8?'ריל חזק':p.score>=5?'ריל סביר':'ריל חלש'}, טוב יותר מ-${p.spct}% מהרילס שלך.${p.sbest?' הכי חזק ב'+p.sbest+'.':''}${p.sworst?' הכי חלש ב'+p.sworst+'.':''}${now-day(p.t)<DAY?' עלה לפני פחות מיממה, אז הציון עוד ישתנה.':''}`;
+// the home screen: what happens today, how the last reel did, where the week stands
+function home(){
+  const el=$('#home');if(!el)return;
+  const pad=n=>String(n).padStart(2,'0'),isoD=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),N=new Date(),t0=isoD(N),t1=isoD(new Date(N.getTime()+DAY)),hm=pad(N.getHours())+':'+pad(N.getMinutes());
+  const tAdd=(t,m)=>{const[h,mi]=(t||'0:0').split(':').map(Number),x=h*60+mi+m;return pad(Math.floor(x/60)%24)+':'+pad(x%60)};
+  const nm=s=>/^פרק/.test(s.title)?s.series+', '+s.title:s.title.replace(/^\d+[א-ת]?\s*-\s*/,''),S=D.schedule||[],ev=[];
+  S.forEach(s=>{
+    if(s.date===t0){
+      if(s.done)ev.push({t:s.time,past:1,b:'עלה לאינסטגרם: '+nm(s),s:'',sid:s.id});
+      else if(s.status==='auto'&&s.hand&&s.said)ev.push({t:s.time,b:'אינסטגרם: '+nm(s),s:hnd(s),sid:s.id});
+      else if(s.status==='auto'&&s.hand)ev.push({t:s.sent?s.time:tAdd(s.time,-15),me:1,b:(s.sent?'לתזמן באינסטגרם ל-'+s.time+': ':'להעלות לאינסטגרם: ')+nm(s),s:hnd(s),sid:s.id,said:1});
+      else ev.push({t:s.time,b:'אינסטגרם: '+nm(s),s:s.status==='auto'?'עולה לבד':'מתוזמן באפליקציה של אינסטגרם, עולה לבד',sid:s.id});
+      if(s.tiktok==='scheduled')ev.push({t:(s.tt_at||'').slice(11,16)||s.time,b:'טיקטוק: '+nm(s),s:'מתוזמן, עולה לבד',sid:s.id});
+      const tv=trv(s);if(tv&&!s.done)ev.push({t:'14:00',past:1,b:`הטרייל ${tv.lab}: ${tv.n} צפיות · ${nm(s)}`,s:tv.why,sid:s.id});
+    }
+    if(s.yt_date===t0&&s.yt!=='done'&&s.yt!=='held')ev.push({t:s.yt_time||'13:00',b:'יוטיוב: '+nm(s),s:'עולה לבד',sid:s.id});
+    if(s.trial_after&&s.trial_after.slice(0,10)===t0&&s.trial!=='done'){const tt=s.trial_after.slice(11,16);
+      ev.push(s.hand_trial&&s.trial_said?{t:tt,b:'טרייל: '+nm(s),s:htr(s),sid:s.id}:s.hand_trial?{t:tt,me:1,b:'להעלות טרייל: '+nm(s),s:htr(s),sid:s.id,said:1,kind:'trial'}:{t:tt,b:'טרייל: '+nm(s),s:'עולה לבד',sid:s.id})}
+  });
+  ev.sort((a,b)=>a.t.localeCompare(b.t));ev.forEach(e=>{if(!e.me&&e.t<hm)e.past=1});
+  const me=ev.filter(e=>e.me&&!e.past),W=(D.waiting||[]).length,up=S.filter(s=>!s.done&&s.date>t0).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),nx=up[0];
+  const dl=d=>d===t1?'מחר':wd(d+'T12:00')+' '+dfmt(d+'T12:00');
+  const h=me.length?(me.length===1?'יש לך דבר אחד לעשות היום':`יש לך ${me.length} דברים לעשות היום`):ev.some(e=>!e.past)?'היום הכול עולה לבד':ev.length?'מה שהיה צריך לעלות היום כבר עלה':'היום לא עולה כלום';
+  const ld=(me.length?'הנקודה הזהובה מסמנת מה שדורש אותך. כל השאר קורה לבד.':ev.some(e=>!e.past)?'אין לך מה לעשות. רק לענות לתגובות אחרי שזה עולה.':nx?`הבא בתור: ${dl(nx.date)} ב-${nx.time}, ${nm(nx)}.`:'אין כרגע פרקים מתוכננים.')+(W?` ${W===1?'דבר אחד מחכה':W+' דברים מחכים'} לך למטה.`:'');
+  const tm=S.filter(s=>s.date===t1&&!s.done).map(s=>`<li class="auto" data-sid="${esc(s.id)}" tabindex="0" style="cursor:pointer"><time>${s.time}</time><div><b>${esc(nm(s))}<span class="tg2">מחר</span></b><small>${s.hand&&s.said?`תזמנת לאינסטגרם ב-${s.time}`:s.hand?`מגיע לטלפון ב-${tAdd(s.time,-15)}, להעלות לאינסטגרם ב-${s.time}`:'עולה לבד'}${s.yt_date===t1?' · יוטיוב ב-'+(s.yt_time||'13:00'):''}${s.tiktok==='scheduled'?' · טיקטוק מתוזמן':''}</small></div></li>`).join('');
+  const hero=`<div class="hm1"><div class="dt">${N.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})}</div><h2>${h}</h2><p class="ld">${ld}</p>${ev.length||tm?`<ul class="tdy">${ev.map(e=>`<li class="${e.me?'me':'auto'}${e.past?' past':''}" data-sid="${esc(e.sid)}" tabindex="0" style="cursor:pointer"><time>${e.t}</time><div><b>${esc(e.b)}</b>${e.s?`<small>${esc(e.s)}</small>`:''}${e.said&&isLive()?`<button class="saidbtn" data-said="${esc(e.sid)}" data-kind="${e.kind||'regular'}">תזמנתי</button>`:''}</div></li>`).join('')}${tm}</ul>`:''}</div>`;
+  // last reel
+  const L=[...D.posts].sort((a,b)=>b.t.localeCompare(a.t))[0];let last='';
+  if(L){const hrs=(now-day(L.t))/36e5,ago=hrs<1?'עכשיו':hrs<24?`לפני ${Math.round(hrs)} שעות`:hrs<48?'אתמול':`לפני ${Math.round(hrs/24)} ימים`;
+    last=`<a class="hc" href="${esc(L.url)}" target="_blank" rel="noopener"><div class="q"><span>הריל האחרון שעלה</span><span>${ago}</span></div><div class="lr"><span class="ph" ${bg(L.thumb)}></span><div><h3>${esc(L.title||'בלי כיתוב')}</h3>${L.score!=null?`<div class="scl">${scB(L)}<span>${scT(L)}</span></div>`:'<p class="vd"><em>עוד אין מספיק צפיות כדי לתת ציון.</em></p>'}<div class="nm"><span><b>${fmt(L.views)}</b>צפיות</span>${L.hold!=null?`<span><b>${L.hold}%</b>נשארו אחרי ההתחלה</span>`:''}<span><b>${fmt(L.shares||0)}</b>שיתופים</span><span><b>${fmt(L.comments||0)}</b>תגובות</span></div></div></div></a>`}
+  // the week (Sunday to Saturday) against the goal of 3
+  const ws=new Date(N);ws.setDate(N.getDate()-N.getDay());const we=new Date(ws);we.setDate(ws.getDate()+6);const a=isoD(ws),b=isoD(we),WK=S.filter(s=>s.date>=a&&s.date<=b),dn=WK.filter(s=>s.done).length,G=(D.runway||{}).min||3,tot=Math.max(G,WK.length);
+  const week=`<div class="hc wk"><div class="q"><span>השבוע</span><span>${dfmt(a+'T12:00')} עד ${dfmt(b+'T12:00')}</span></div><div class="big">${dn} <small>מתוך ${WK.length} פרקים עלו</small></div><div class="pips">${Array.from({length:tot},(_,i)=>`<i class="${i<dn?'on':i<WK.length?'pl':''}"></i>`).join('')}</div><p>${WK.length>=G?`השבוע עומדים ביעד של ${G} פרקים.`:`מתוכננים רק ${WK.length} פרקים השבוע, והיעד הוא ${G}.`}${(D.runway||{}).ok_until?` יש תוכן ל-${G} בשבוע עד ${dfmt(D.runway.ok_until+'T12:00')}.`:''}</p></div>`;
+  el.innerHTML=hero+`<div class="hrow">${last}${week}</div>`;
+  $('#homeNext').innerHTML=up.length?`<section style="margin-top:8px"><div class="hc"><div class="q"><span>הימים הקרובים</span><button class="lnk" id="hnAll">לכל הלוח</button></div><div class="nx">${up.slice(0,4).map(s=>`<div class="r" data-sid="${esc(s.id)}" tabindex="0"><span class="ph" ${bg(s.cover)}></span><span style="min-width:0"><b>${esc(nm(s))}</b><small>${esc(s.series||'')}${s.ep?' · פרק '+s.ep:''}</small></span><span class="w">${dl(s.date)}<small>${s.time}</small></span></div>`).join('')}</div></div></section>`:'';
+  const ha=$('#hnAll');if(ha)ha.onclick=()=>document.querySelector('#tabs [data-t=next]').click();
+  const hb=document.querySelector('#tabs [data-t=home]');if(hb)hb.innerHTML='היום'+(me.length||W?'<span class="dot"></span>':'');
+}
+// quick search: ⌘K or "/" from anywhere
+function finder(){
+  const fd=$('#find'),fq=$('#fq'),fr=$('#fr');if(!fd)return;let R=[],fi=0;
+  const mark=()=>fr.querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-selected',i===fi);if(i===fi)b.scrollIntoView({block:'nearest'})});
+  const go=i=>{const r=R[i];if(!r)return;fd.close();r.p?sheet(r.p):sheet(null,r.s)};
+  const draw=()=>{const q=fq.value.trim().toLowerCase(),ws=q.split(/\s+/).filter(Boolean),hit=x=>ws.every(w=>x.includes(w));
+    const P=[...D.posts].sort((a,b)=>b.t.localeCompare(a.t)).filter(p=>!q||hit(((p.title||'')+' '+(p.cap||'')+' '+(p.series||'')+' '+dfmt(p.t)).toLowerCase())).slice(0,q?30:8);
+    const U=q?(D.schedule||[]).filter(s=>!s.done&&hit(((s.title||'')+' '+(s.series||'')+' '+(s.caption||'')+' '+dfmt(s.date+'T12:00')).toLowerCase())).slice(0,12):[];
+    R=[...U.map(s=>({s})),...P.map(p=>({p}))];fi=0;
+    fr.innerHTML=R.length?R.map((r,i)=>(i===0&&U.length?'<div class="gl">מתוכננים</div>':'')+(i===U.length?`<div class="gl">${q?'רילס שעלו':'האחרונים שעלו'}</div>`:'')+(r.p?`<button data-i="${i}" role="option"><span class="ph" ${bg(r.p.thumb)}></span><span style="min-width:0"><b>${esc(r.p.title||'בלי כיתוב')}</b><small>${dfmt(r.p.t)} · ${esc(r.p.series||'ריל רגיל')}</small></span><span class="v">${fmt(r.p.views)} ${scB(r.p,1)}</span></button>`:`<button data-i="${i}" role="option"><span class="ph" ${bg(r.s.cover)}></span><span style="min-width:0"><b>${esc(/^פרק/.test(r.s.title)?r.s.series+', '+r.s.title:r.s.title.replace(/^\d+[א-ת]?\s*-\s*/,''))}</b><small>${esc(r.s.series||'')}</small></span><span class="v">${dfmt(r.s.date+'T12:00')} ${r.s.time||''}</span></button>`)).join(''):'<p class="none">לא מצאתי ריל כזה. אפשר לנסות מילה אחרת מהכיתוב.</p>';
+    fr.querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i));mark()};
+  fq.oninput=draw;
+  fq.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();fi=Math.max(0,Math.min(R.length-1,fi+(e.key==='ArrowDown'?1:-1)));mark()}else if(e.key==='Enter'){e.preventDefault();go(fi)}};
+  fd.onclick=e=>{if(e.target===fd)fd.close()};
+  window._find=()=>{if(fd.open)return;fq.value='';draw();fd.showModal();fq.focus()};
+  $('#sb').onclick=window._find;
+  if(!window._kb){window._kb=1;document.addEventListener('keydown',e=>{const tg=(document.activeElement||{}).tagName||'',typing=/INPUT|TEXTAREA|SELECT/.test(tg);
+    if((e.metaKey||e.ctrlKey)&&e.code==='KeyK'){e.preventDefault();window._find()}
+    else if(e.key==='/'&&!typing){e.preventDefault();window._find()}
+    else if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!typing){const sh=document.querySelector('#sheet');if(sh&&sh.open&&window._shNav){e.preventDefault();window._shNav(e.key==='ArrowLeft'?1:-1)}}})}
+}
+function sheet(p,s){
+  if(!p&&s&&s.x&&s.x.ig)p=D.posts.find(q=>q.url===s.x.ig.url);
+  if(!s&&p)s=D.schedule.find(q=>q.x&&q.x.ig&&q.x.ig.url===p.url);
+  if(!p&&!s)return;
+  const ser=s&&/^פרק/.test(s.title),title=s?(ser?s.series+', '+s.title:s.title.replace(/^\d+[א-ת]?\s*-\s*/,'')):(p.title||'בלי כיתוב');
+  const meta=[p?wd(p.t)+' '+dfmt(p.t):s?wd(s.date)+' '+dfmt(s.date)+(s.time?' ב-'+s.time:''):'',(p&&p.series)||(s&&s.series)||'',p&&p.trial?'טרייל':''].filter(Boolean).join(' · ');
+  const st=(l,v,sub)=>v==null?'':`<div><dt>${l}</dt><dd>${v}</dd>${sub?`<small>${sub}</small>`:''}</div>`,pc=(a,b)=>b?(a/b*100).toFixed(a/b<.1?1:0).replace(/\.0$/,'')+'%':null;
+  let body='';
+  if(p){
+    body+=`<dl class="shg">${st('צפיות',fmt(p.views),p.x!=null?(p.x>=1?'פי '+String(p.x).replace(/\.0$/,''):Math.round(p.x*100)+'%')+' מהרגיל שלך':'')}${st('אנשים שראו',fmt(p.reach))}${st('לייקים',fmt(p.likes),p.reach?pc(p.likes,p.reach)+' מהצופים':'')}${st('תגובות',fmt(p.comments))}${st('שמירות',fmt(p.saved),p.reach?pc(p.saved,p.reach)+' מהצופים':'')}${st('שיתופים',fmt(p.shares),p.reach?pc(p.shares,p.reach)+' מהצופים':'')}${st('נשארו אחרי ההתחלה',p.hold!=null?p.hold+'%':null)}${st('צפייה ממוצעת',p.watch?String(p.watch).replace(/\.0$/,'')+' שנ׳':null)}${st('מדד ויראליות',p.viral!=null?p.viral:null,'מתוך 100')}${st('עוקבים חדשים',p.fol!=null?fmt(p.fol):null,'הערכה')}</dl>`;
+    const O=D.posts.filter(q=>q.id!==p.id&&!q.trial).sort((a,b)=>b.t.localeCompare(a.t)).slice(0,40);
+    body+=`<div class="shcm"><label>להשוות לריל אחר <select id="shsel"><option value="">לבחור ריל…</option>${O.map(q=>`<option value="${esc(q.id)}">${dfmt(q.t)} · ${esc((q.title||'בלי כיתוב').slice(0,46))}</option>`).join('')}</select></label><div id="shcmp"></div></div>`;
+    try{body+=`<h4>איך הצפיות גדלו</h4>${timeline(p)}`}catch(e){}
+  }
+  if(s){const x=s.x||{},PL=[['ig','אינסטגרם'],['yt','יוטיוב'],['tt','טיקטוק']],mx=Math.max(1,...PL.map(([k])=>x[k]?x[k].views:0));
+    if(s.trial_after&&s.trial==='todo'&&s.hand_trial&&isLive())body+=`<div class="saidb"><p>${esc(htr(s))}</p>${s.trial_said?`<button class="saidbtn off" data-said="${esc(s.id)}" data-kind="trial" data-on="0">לבטל את הסימון</button>`:`<button class="saidbtn" data-said="${esc(s.id)}" data-kind="trial">תזמנתי טרייל</button>`}</div>`;
+    if(!s.done&&s.status==='auto'&&s.hand&&isLive())body+=`<div class="saidb"><p>${esc(hnd(s))}</p>${s.said?`<button class="saidbtn off" data-said="${esc(s.id)}" data-on="0">לבטל את הסימון</button>`:`<button class="saidbtn" data-said="${esc(s.id)}">תזמנתי</button>`}</div>`;
+    const wait={ig:s.done?'':s.status==='auto'&&s.said?`תזמנת ל-${dfmt(s.date)} ב-${s.time}`:s.status==='auto'?`עולה ${dfmt(s.date)} ב-${s.time}`:`מתוזמן אצלך ל-${dfmt(s.date)} ב-${s.time}`,yt:s.yt==='held'?'ההעלאה נעצרה':s.yt_date?`עולה ${dfmt(s.yt_date)} ב-${s.yt_time}`:'',tt:s.tiktok==='scheduled'?`מתוזמן ל-${dfmt(s.date)} ב-${s.time}`:s.tiktok==='posted'?'עלה, המספרים נקראים בצהריים':'עוד לא מתוזמן'};
+    body+=`<h4>בכל הפלטפורמות</h4><div class="shp">${PL.map(([k,l])=>x[k]?`<a class="pr" ${x[k].url?`href="${esc(x[k].url)}" target="_blank" rel="noopener" data-ext="1"`:''}>${IC[l]}<span>${l}<small>${fmt(x[k].likes)} לייקים${x[k].comments!=null?' · '+fmt(x[k].comments)+' תגובות':''}</small></span><b>${fmt(x[k].views)}</b><span class="tr"><i style="width:${Math.max(3,x[k].views/mx*100).toFixed(1)}%"></i></span></a>`:`<div class="pr off">${IC[l]}<span>${l}<small>${wait[k]||'עוד לא עלה'}</small></span><b>–</b></div>`).join('')}</div>`;
+    if(s.trial_after){const v=trv(s);body+=`<p class="shn">טרייל: ${v?`${v.lab} · ${v.n} צפיות. ${v.why}`:s.trial==='done'?'עלה':'עולה '+dfmt(s.trial_after.slice(0,10))+' ב-'+s.trial_after.slice(11,16)}</p>`}}
+  const cap=(p&&p.cap)||(s&&s.caption)||'';
+  if(cap)body+=`<h4>הכיתוב</h4><p class="shc">${esc(cap)}${!p&&s&&cap.length>=140?'…':''}</p>`;
+  const NV=p?[...D.posts].sort((a,b)=>b.t.localeCompare(a.t)):[],ni=p?NV.indexOf(p):-1;
+  window._shNav=p&&ni>=0?dir=>{const q=NV[ni+dir];if(q)sheet(q)}:null;
+  let d=$('#sheet');if(!d){d=document.createElement('dialog');d.id='sheet';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()});
+    let ty=null;d.addEventListener('touchstart',e=>{ty=d.scrollTop<=0?e.touches[0].clientY:null},{passive:true});d.addEventListener('touchend',e=>{if(ty!=null&&d.scrollTop<=0&&e.changedTouches[0].clientY-ty>130)d.close();ty=null},{passive:true})}
+  d.innerHTML=`<div class="shw"><button class="shx" data-x="1" aria-label="סגירה"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <header><span class="sht" ${(p&&p.thumb)||(s&&s.cover)?`style="background-image:url('${esc((p&&p.thumb)||s.cover)}')"`:''}></span><div><h3>${esc(title)}</h3><p>${esc(meta)}</p>${p?`<a class="shb" href="${esc(p.url)}" target="_blank" rel="noopener" data-ext="1">לפתוח באינסטגרם</a>`:''}</div></header>${p&&p.score!=null?`<div class="scl">${scB(p)}<span><b>ציון ${p.score} מתוך 10.</b> ${scT(p)}</span></div>`:''}${window._shNav?`<div class="shnav"><button data-nv="-1" ${ni<=0?'disabled':''}>→ ריל חדש יותר</button><button data-nv="1" ${ni>=NV.length-1?'disabled':''}>ריל ישן יותר ←</button></div>`:''}${body}</div>`;
+  d.querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>{if(!b.disabled&&window._shNav)window._shNav(+b.dataset.nv)});
+  if(!d.open)d.showModal();d.scrollTop=0;
+  const sel=d.querySelector('#shsel');if(sel)sel.onchange=()=>{const q=D.posts.find(x=>x.id===sel.value),box=d.querySelector('#shcmp');if(!q){box.innerHTML='';return}
+    const M=[['צפיות',x=>x.views,fmt],['אנשים שראו',x=>x.reach,fmt],['לייקים',x=>x.likes,fmt],['תגובות',x=>x.comments,fmt],['שמירות',x=>x.saved,fmt],['שיתופים',x=>x.shares,fmt],['נשארו אחרי ההתחלה',x=>x.hold,v=>v+'%'],['צפייה ממוצעת',x=>x.watch||null,v=>String(v).replace(/\.0$/,'')+' שנ׳'],['מדד ויראליות',x=>x.viral,v=>v]];
+    box.innerHTML=`<table class="cmp"><thead><tr><th></th><th>הריל הזה</th><th>${esc((q.title||'בלי כיתוב').slice(0,28))}<small>${dfmt(q.t)}</small></th></tr></thead><tbody>${M.map(([l,g,f])=>{const a=g(p),b=g(q);if(a==null&&b==null)return'';return `<tr><td>${l}</td><td class="${a!=null&&(b==null||a>b)?'win':''}">${a!=null?f(a):'–'}</td><td class="${b!=null&&(a==null||b>a)?'win':''}">${b!=null?f(b):'–'}</td></tr>`}).join('')}</tbody></table>`};
+}
+document.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const a=e.target.closest('a[href]');
+  if(a&&!a.dataset.ext){const h=a.getAttribute('href'),p=D.posts.find(q=>q.url===h);if(p){e.preventDefault();e.stopPropagation();sheet(p);return}}
+  if(a)return;
+  const c=e.target.closest('[data-sid]');
+  if(c){const s=D.schedule.find(q=>q.id===c.dataset.sid);if(s)sheet(null,s)}
+},true);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-sid]')){e.preventDefault();e.target.click()}});
+function waiting(){const W=D.waiting||[],el=$('#wait');el.hidden=false;$('#waitL').innerHTML=W.length?W.map(w=>`<li class="${w.k}">${esc(w.txt)}</li>`).join(''):'<li class="none">אין כרגע שום דבר שמחכה לך. הכול רץ לבד.</li>'}
+function ytd(s){if((s.time||'')<'13:00')return s.date;const d=new Date(s.date+'T12:00');d.setDate(d.getDate()+1);return d.toISOString().slice(0,10)}
+
+// 10.12: own copies for grow() and tt(): spark, nf and dmy are defined in a later script, after boot() runs
+const gNf=new Intl.NumberFormat('he-IL'),gDm=s=>{const d=new Date(s);return d.getDate()+'.'+(d.getMonth()+1)};
+const gSpark=(V,c)=>{V=V.filter(v=>v!=null);if(V.length<3)return'';const W=200,H=30,lo=Math.min(...V),hi=Math.max(...V),r=hi-lo||1,pts=V.map((v,i)=>[(i/(V.length-1)*W).toFixed(1),(H-3-(v-lo)/r*(H-6)).toFixed(1)]);
+  return `<svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.map(p=>p.join(',')).join('L')}" fill="none" stroke="${c||'var(--gold)'}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`};
+function grow(){
+  const el=$('#grow');if(!el)return;
+  const iso=d=>d.toISOString().slice(0,10),today=new Date(),days=[...Array(30)].map((_,i)=>iso(new Date(today-(29-i)*DAY)));
+  // episode days: every series reel that went up (not trials), by its post day
+  const EP={};D.posts.filter(p=>p.series&&!p.trial).forEach(p=>{const k=iso(new Date(p.t));(EP[k]=EP[k]||[]).push(p.series)});
+  const diffs=L=>{const K=Object.keys(L||{}).sort(),o={};K.forEach((k,i)=>{if(i&&(new Date(k)-new Date(K[i-1]))<=1.5*DAY)o[k]=L[k]-L[K[i-1]]});return o};
+  const P=[
+    {name:'אינסטגרם',total:D.me.followers_count,gain:D.follows||{},unit:'עוקבים'},
+    {name:'טיקטוק',total:(D.tt||{}).followers,gain:diffs((D.tt||{}).followers_log),unit:'עוקבים',log:(D.tt||{}).followers_log},
+    {name:'יוטיוב',total:(D.yt||{}).subs,gain:diffs((D.yt||{}).subs_log),unit:'מנויים',log:(D.yt||{}).subs_log}];
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,r1=x=>Math.round(x*10)/10;
+  el.innerHTML=P.map(p=>{
+    const V=days.map(d=>p.gain[d]),have=V.filter(v=>v!=null).length;
+    const nlog=Object.keys(p.log||{}).length;
+    let chart='';
+    if(have<2){chart=`<div class="ge">${p.total==null?'המספר נקרא פעם ביום, בצהריים. הוא יופיע כאן אחרי הקריאה הראשונה':nlog<=1?'הגרף מתחיל מחר: צריך שני ימים כדי לראות כמה נוספו':'הגרף יופיע בעוד יום או יומיים, כשיהיו מספיק ימים להשוואה'}</div>`}
+    else{
+      const W=300,H=110,B=18,hi=Math.max(1,...V.filter(v=>v!=null)),lo=Math.min(0,...V.filter(v=>v!=null)),bw=W/30,y=v=>(H-B)*(1-(v-lo)/(hi-lo||1)),z=y(0);
+      const bars=V.map((v,i)=>v==null?'':`<rect x="${(i*bw+1).toFixed(1)}" y="${Math.min(y(v),z).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${Math.max(1,Math.abs(z-y(v))).toFixed(1)}" rx="1.5" fill="${EP[days[i]]?'var(--gold)':'var(--reg)'}"><title>${gDm(days[i])}: ${v>0?'+':''}${v}</title></rect>`).join('');
+      const dots=days.map((d,i)=>(EP[d]||[]).map((s,j)=>`<circle cx="${(i*bw+bw/2).toFixed(1)}" cy="${H-B+7+j*6}" r="2.6" fill="${SC(s)}"><title>${gDm(d)}: ${esc(s)}</title></circle>`).join('')).join('');
+      chart=`<svg viewBox="0 0 ${W} ${H+8}" role="img" aria-label="${p.name}: עוקבים חדשים בכל יום ב-30 הימים האחרונים">${bars}${dots}</svg>`}
+    // what an episode day is worth: the episode day and the day after, against the other days
+    let ins='';
+    const on=[],off=[],per={};
+    days.forEach((d,i)=>{const v=p.gain[d];if(v==null)return;const e=EP[d]||EP[days[i-1]]||null;(e?on:off).push(v);(EP[d]||[]).forEach(s=>{const n=(p.gain[d]||0)+(p.gain[days[i+1]]||0);(per[s]=per[s]||[]).push(n)})});
+    if(on.length>=3&&off.length>=5){const a=avg(on),b=avg(off);
+      const best=Object.entries(per).filter(([,a])=>a.length>=2).map(([s,a])=>[s,avg(a)]).sort((x,y)=>y[1]-x[1])[0];
+      ins=`<div class="gi">ביום של פרק ויום אחריו: <b>${r1(a)}</b> ${p.unit} ביום. בשאר הימים: <b>${r1(b)}</b>.${best?` הכי מביאה: <b>${esc(best[0])}</b>, ${Math.round(best[1])} בממוצע לפרק.`:''}</div>`}
+    else if(have>=2) ins=`<div class="gi" style="color:var(--dim)">צריך עוד כמה ימים של נתונים כדי להשוות ימי פרק לשאר הימים.</div>`;
+    const wk=days.slice(-7).map(d=>p.gain[d]).filter(v=>v!=null),ws=wk.reduce((a,b)=>a+b,0);
+    return `<div class="gc"><h3>${p.name}</h3><div class="gv">${p.total!=null?fmt(p.total):'–'}</div><div class="gs">${wk.length?`<b class="${ws>=0?'up':'down'}">${ws>0?'+':''}${gNf.format(ws)}</b> ב-${wk.length} הימים האחרונים`:'&nbsp;'}</div>${chart}${ins}</div>`}).join('')
+  + `<div class="gl" style="grid-column:1/-1">${D.series.map(s=>`<span><i style="background:${SC(s)}"></i>${esc(s)}</span>`).join('')}<span><i style="background:var(--gold);border-radius:2px"></i>יום עם פרק</span></div>`;
+}
+function plats(){
+  const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),ns=nextSun();
+  const S=[...D.schedule].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const dOf=s=>new Date(s+'T12:00'),iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const tAdd=(t,m)=>{const[h,mi]=(t||'0:0').split(':').map(Number),x=h*60+mi+m;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+  const dd=s=>dfmt(s),rel=d=>{const n=Math.round((dOf(d)-dOf(today))/864e5);return n===0?'היום':n===1?'מחר':n===2?'מחרתיים':n>0?`בעוד ${n} ימים`:n===-1?'אתמול':`לפני ${-n} ימים`};
+  const when=(d,t,base)=>`<span class="w">${esc(t||'')}<small>${d===today?'היום':d===base?wd(d):wd(d)+' '+dd(d)}</small></span>`;
+  const li=(ic,name,cls,txt,w)=>`<li class="${cls}">${IC[ic]||''}<span class="n">${name}<small><i></i>${txt}</small></span>${w}</li>`;
+  // the Sunday on which the weekly TikTok run reaches this date (it schedules 28 days ahead)
+  const ttSun=d=>{const x=dOf(d);x.setDate(x.getDate()-28);x.setDate(x.getDate()+((7-x.getDay())%7));const m=dOf(ns);return iso(x<m?m:x)};
+  // 11.12 (Aviel: yes): the Sunday on which TikTok should have taken the episode has passed and it is still not there -> red
+  const ttDue=d=>{const x=dOf(d);x.setDate(x.getDate()-28);x.setDate(x.getDate()+((7-x.getDay())%7));return iso(x)},ttLate=s=>!s.done&&!s.novideo&&s.tiktok!=='posted'&&s.tiktok!=='scheduled'&&s.date>=ns&&ttDue(s.date)<today;
+  const card=s=>{
+    const ser=/^פרק/.test(s.title),name=ser?s.series:s.title.replace(/^\d+[א-ת]?\s*-\s*/,''),sub=ser?s.title:s.series+(s.ep?' · פרק '+s.ep:'');
+    const miss=!s.done&&s.date<today,R=[];
+    const tv=trv(s);if(s.trial==='done')R.push(li('טרייל','טרייל','ok',tv?`${tv.lab} · ${tv.n} צפיות${tv.late&&!tv.ok?' · עלה באיחור':''}`:'עלה',when(s.trial_after.slice(0,10),s.trial_after.slice(11,16),s.date)));
+    else if(s.trial_after){const td=s.trial_after.slice(0,10),tt=s.trial_after.slice(11,16);
+      R.push(li('טרייל','טרייל',s.hand_trial&&s.trial_said?'me':'au',s.hand_trial?(s.trial_said?`תזמנת · אם לא יעלה, עולה לבד ב-${tAdd(tt,10)}`:`תזכורת אליך · אם לא העלית, עולה לבד ב-${tAdd(tt,10)}`):'עולה לבד',when(td,tt,s.date)))}
+    if(s.yt_date)R.push(s.yt==='done'?li('יוטיוב','יוטיוב','ok',`עלה${s.x&&s.x.yt?' · '+fmt(s.x.yt.views)+' צפיות':''}`,when(s.yt_date,s.yt_time,s.date))
+      :s.yt==='held'?li('יוטיוב','יוטיוב','bad','ההעלאה נעצרה, לבדוק',when(s.yt_date,s.yt_time,s.date))
+      :li('יוטיוב','יוטיוב','au','עולה לבד',when(s.yt_date,s.yt_time,s.date)));
+    R.push(s.done?li('אינסטגרם','אינסטגרם','ok',`עלה${s.x&&s.x.ig?' · '+fmt(s.x.ig.views)+' צפיות':''}`,when(s.date,s.time,s.date))
+      :miss?li('אינסטגרם','אינסטגרם','bad','לא עלה, לבדוק',when(s.date,s.time,s.date))
+      :s.status==='auto'&&s.hand&&s.said?li('אינסטגרם','אינסטגרם','me',`תזמנת · אם לא יעלה, עולה לבד ב-${s.fb||s.time}`,when(s.date,s.time,s.date))
+      :s.status==='auto'?li('אינסטגרם','אינסטגרם','au',s.hand?(s.sent?`אצלך בטלפון מ-${s.sent} · אם לא יעלה פוסט, עולה לבד ב-${s.fb||s.time}`:`לטלפון שלך ב-${tAdd(s.time,-15)} · אם לא העלית, עולה לבד ב-${s.fb||s.time}`):'עולה לבד',when(s.date,s.time,s.date))
+      :li('אינסטגרם','אינסטגרם','me','מתוזמן אצלך באפליקציה',when(s.date,s.time,s.date)));
+    const ta=s.tt_at||'';
+    R.push(s.tiktok==='posted'?li('טיקטוק','טיקטוק','ok',`עלה${s.x&&s.x.tt?' · '+fmt(s.x.tt.views)+' צפיות':''}`,when(s.date,s.time,s.date))
+      :s.tiktok==='scheduled'?(s.date<today||(s.date===today&&s.done)?li('טיקטוק','טיקטוק','ok','עלה לפי התזמון',when(s.date,s.time,s.date)):li('טיקטוק','טיקטוק','ok','מתוזמן בטיקטוק',when(ta.slice(0,10)||s.date,ta.slice(11,16)||s.time,s.date)))
+      :s.date<ns?li('טיקטוק','טיקטוק','bad','לא מתוזמן',when(s.date,s.time,s.date))
+      :ttLate(s)?li('טיקטוק','טיקטוק','bad',`לא נכנס לטיקטוק, היה אמור ביום ראשון ${dd(ttDue(s.date))}`,when(s.date,s.time,s.date))
+      :li('טיקטוק','טיקטוק','me',`יתוזמן לבד ביום ראשון ${dd(ttSun(s.date))}`,when(s.date,s.time,s.date)));
+    return `<article class="ec${miss?' miss':''}${s.date===today?' now':''}" data-sid="${esc(s.id)}" tabindex="0" role="button"><div class="hd"><div class="im" ${bg(s.cover)}>${s.cover?'':`<span>${s.novideo?'מחכה לאישור שלך בעורך':'אין תמונה'}</span>`}</div><div class="tx"><span class="dy">${wd(s.date)} ${dd(s.date)} · ${rel(s.date)}</span><span class="tt">${esc(name)}</span><span class="sr"><i style="background:${SC(s.series)}"></i>${esc(sub)}</span></div></div><ul>${R.join('')}</ul></article>`};
+  // how far the content reaches (Aviel 11.12: at least 3 a week)
+  const rw=D.runway;let top='';
+  if(rw&&rw.weeks&&rw.weeks.length){
+    const mx=Math.max(rw.min,...rw.weeks.map(w=>w.n)),ok=rw.ok_until,th=rw.weeks.find(w=>w.n<rw.min);
+    const head=ok?`${rw.min} פרקים בשבוע עד ${dd(ok)}`:`השבוע יש פחות מ-${rw.min} פרקים`;
+    const note=th?`מהשבוע של ${dd(th.a)} נשארים ${th.n} בשבוע, אז צריך סדרה חדשה מוכנה עד אז. `:'';
+    const ends=Object.entries(rw.ends||{}).sort((a,b)=>a[1].localeCompare(b[1])).map(([n,d])=>`<span><i style="background:${SC(n)}"></i>${esc(n)} <b>${dd(d)}</b></span>`).join('');
+    top=`<div class="rw"><div class="rwh"><b>${head}</b><span>${note}הפרק האחרון שמוכן עולה ב-${dd(rw.last)}.</span></div>
+      <div class="rwb" style="--mn:${rw.min/mx}">${rw.weeks.map((w,i)=>`<div class="${w.n<rw.min?'low':''}" title="${dd(w.a)} עד ${dd(w.b)}: ${w.series.join(', ')}"><b>${w.n}</b><i style="height:${Math.round(w.n/mx*100)}%"></i><small>${i?dd(w.a):'השבוע'}</small></div>`).join('')}</div>
+      <div class="rwe"><em>מתי כל סדרה נגמרת</em>${ends}</div>
+      <dl class="rwf"><div><dt>${IC['אינסטגרם']}אינסטגרם</dt><dd>${rw.ig_app_until?`מתוזמן אצלך עד ${dd(rw.ig_app_until)}`:'הכול עולה דרך המערכת'}</dd><small>אחר כך כל פרק מגיע לטלפון ועולה לבד, עד ${dd(rw.last)}. לא צריך לחדש.</small></div>
+      <div><dt>${IC['יוטיוב']}יוטיוב</dt><dd>עולה לבד עד ${dd(rw.last)}</dd><small>כל פרק ביום שלו ב-13:00. לא צריך לחדש.</small></div>
+      <div><dt>${IC['טיקטוק']}טיקטוק</dt><dd>${rw.tt_until?`מתוזמן עד ${dd(rw.tt_until)}`:'עוד לא מתוזמן'}</dd><small>מתחדש לבד כל יום ראשון, ארבעה שבועות קדימה. הבא: ${dd(ns)}.</small></div></dl></div>`}
+  // 11.12: today and tomorrow, hour by hour, across every platform
+  const tmr=iso(new Date(dOf(today).getTime()+864e5)),EV=[];
+  S.forEach(s=>{const nm=/^פרק/.test(s.title)?s.series+', '+s.title:s.title.replace(/^\d+[א-ת]?\s*-\s*/,''),ev=(d,t,ic,what,cls,note)=>{if(d===today||d===tmr)EV.push({d,t:t||'',ic,what,cls,note,nm,c:s.cover})};
+    if(s.trial_after)ev(s.trial_after.slice(0,10),s.trial_after.slice(11,16),'טרייל','טרייל',s.trial==='done'?'ok':s.hand_trial&&s.trial_said?'me':'au',s.trial==='done'?'עלה':s.hand_trial?(s.trial_said?`תזמנת · עולה לבד ב-${tAdd(s.trial_after.slice(11,16),10)} אם לא עלה`:`תזכורת אליך · עולה לבד ב-${tAdd(s.trial_after.slice(11,16),10)} אם לא העלית`):'עולה לבד');
+    if(s.yt_date)ev(s.yt_date,s.yt_time,'יוטיוב','יוטיוב',s.yt==='done'?'ok':s.yt==='held'?'bad':'au',s.yt==='done'?'עלה':s.yt==='held'?'נעצר, לבדוק':'עולה לבד');
+    if(s.hand&&!s.done&&!s.sent&&!s.said)ev(s.date,tAdd(s.time,-15),'אינסטגרם','לטלפון שלך','me','הסרטון, הקאבר והכיתוב מגיעים בוואטסאפ');
+    ev(s.date,s.time,'אינסטגרם','אינסטגרם',s.done?'ok':s.status==='auto'&&!s.said?'au':'me',s.done?'עלה':s.status==='auto'?(s.said?`תזמנת · אם לא יעלה, עולה לבד ב-${s.fb||s.time}`:s.hand?`אתה מעלה · עולה לבד ב-${s.fb||s.time} אם לא העלית`:'עולה לבד'):'מתוזמן אצלך באפליקציה');
+    if(s.tiktok==='scheduled'||s.tiktok==='posted')ev(s.date,s.time,'טיקטוק','טיקטוק','ok',s.tiktok==='posted'?'עלה':'מתוזמן בטיקטוק')});
+  EV.sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t));
+  const hm=new Date().toTimeString().slice(0,5),day=d=>{const E=EV.filter(e=>e.d===d);return `<div class="agd"><h4>${d===today?'היום':'מחר'} <small>${wd(d)} ${dd(d)}</small></h4>${E.length?E.map(e=>`<div class="agr ${e.cls}${d===today&&e.t<hm?' past':''}"><time>${esc(e.t)}</time>${IC[e.ic]||''}<span><b>${e.what}</b> · ${esc(e.nm)}<small><i></i>${e.note}</small></span></div>`).join(''):'<p class="agn">אין העלאות</p>'}</div>`};
+  top=`<div class="ag">${day(today)}${day(tmr)}</div>`+top;
+  const L0=S.filter(s=>s.date>=today||!s.done),fs=window._plS||'',L=fs?L0.filter(s=>s.series===fs):L0,late=L.filter(s=>s.date<today),up=L.filter(s=>s.date>=today);
+  const sers=[...new Set(L0.map(s=>s.series))],chipsH=`<div class="fch" role="group" aria-label="סינון לפי סדרה"><button data-fs="" aria-pressed="${!fs}">הכול <small>${L0.length}</small></button>${sers.map(n=>`<button data-fs="${esc(n)}" aria-pressed="${fs===n}"><i style="background:${SC(n)}"></i>${esc(n)} <small>${L0.filter(s=>s.series===n).length}</small></button>`).join('')}</div>`;
+  const wkOf=d=>{const x=dOf(d);x.setDate(x.getDate()-x.getDay());return iso(x)},w0=wkOf(today),G={};
+  up.forEach(s=>(G[wkOf(s.date)]=G[wkOf(s.date)]||[]).push(s));
+  const keys=Object.keys(G).sort(),nW=window._plW||2,wn=k=>{const n=Math.round((dOf(k)-dOf(w0))/6048e5);return n===0?'השבוע':n===1?'שבוע הבא':`השבוע של ${dd(k)}`};
+  // 11.12 board view (Aviel: "like monday"): groups, one row per episode, a coloured status cell with its day and hour for every platform
+  const V=window._plV||(window._plV=_ls('dash_plv')||'board'),GB=window._plG||(window._plG=_ls('dash_plg')||'week');
+  if(!window._plC){try{window._plC=JSON.parse(_ls('dash_plc')||'{}')||{}}catch(e){window._plC={}}}
+  const seg=(k,cur,o)=>`<div class="seg" role="group" aria-label="${k==='v'?'תצוגה':'קיבוץ'}">${o.map(([v,l])=>`<button data-${k}="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
+  const ctl=`<div class="mbvs">${seg('v',V,[['board','לוח'],['cards','כרטיסים'],['mine','המשימות שלי']])}${V==='board'?seg('g',GB,[['week','לפי שבוע'],['series','לפי סדרה']]):''}</div>`;
+  const ws=d=>dOf(d).toLocaleDateString('he-IL',{weekday:'short'}),wl=(d,t)=>`${d===today?'היום':ws(d)+' '+dd(d)}${t?' · '+esc(t):''}`,vw=n=>n?' · '+fmt(n):'';
+  const cells=s=>{const miss=!s.done&&s.date<today,ta=s.tt_at||'',tr=s.trial_after||'',X=s.x||{};return [
+    ['טרייל',...(s.trial==='done'?(v=>v?[v.ok?'ok':'na',v.lab+' · '+v.n,tr.slice(0,10),tr.slice(11,16),v.why]:['ok','עלה',tr.slice(0,10),tr.slice(11,16)])(trv(s)):tr?[s.hand_trial?(s.trial_said?'me':'hd'):'au',s.hand_trial?(s.trial_said?'תזמנת':'אתה מעלה'):'עולה לבד',tr.slice(0,10),tr.slice(11,16),s.hand_trial?htr(s):'']:['na','אין'])],
+    ['יוטיוב',...(s.yt_date?[...(s.yt==='done'?['ok','עלה'+vw(X.yt&&X.yt.views)]:s.yt==='held'?['bad','נעצר']:['au','עולה לבד']),s.yt_date,s.yt_time]:['na','אין'])],
+    ['אינסטגרם',...(s.done?['ok','עלה'+vw(X.ig&&X.ig.views),s.date,s.time]:miss?['bad','לא עלה',s.date,s.time]:s.status==='auto'?(s.hand?(s.said?['me','תזמנת',s.date,s.time,hnd(s)]:['hd','אתה מעלה',s.date,s.time,hnd(s)]):['au','עולה לבד',s.date,s.time]):['me','תזמנת',s.date,s.time,'תזמנת באפליקציה של אינסטגרם, עולה משם לבד'])],
+    ['טיקטוק',...(s.tiktok==='posted'?['ok','עלה'+vw(X.tt&&X.tt.views),s.date,s.time]:s.tiktok==='scheduled'?(s.date<today||(s.date===today&&s.done)?['ok','עלה',s.date,s.time]:['sc','מתוזמן',ta.slice(0,10)||s.date,ta.slice(11,16)||s.time]):s.date<ns?['bad','לא מתוזמן',s.date,s.time]:ttLate(s)?['bad','לא נכנס',ttDue(s.date),'',`היה אמור להיכנס לטיקטוק ביום ראשון ${dd(ttDue(s.date))} ולא נכנס. לכתוב בצ'אט: לתזמן בטיקטוק`,`היה אמור ב-${dd(ttDue(s.date))}`]:['no','יתוזמן לבד',ttSun(s.date),'','טיקטוק מתזמן לבד כל יום ראשון, ארבעה שבועות קדימה'])]]};
+  const brow=s=>{const ser=/^פרק/.test(s.title),name=ser?s.series:s.title.replace(/^\d+[א-ת]?\s*-\s*/,''),sub=ser?s.title:s.series+(s.ep?' · פרק '+s.ep:''),miss=!s.done&&s.date<today;
+    return `<div class="mbr${miss?' miss':''}${s.date===today?' now':''}" data-sid="${esc(s.id)}" tabindex="0" role="button" aria-label="${esc(name+', '+sub+', '+wd(s.date)+' '+dd(s.date))}"><div class="mbn"><span class="im" ${bg(s.cover)}></span><span class="tx"><b>${esc(name)}</b><small><i style="background:${SC(s.series)}"></i>${esc(sub)}</small><span class="mmw">${wd(s.date)} ${dd(s.date)} · ${esc(s.time)} · ${rel(s.date)}</span></span></div><div class="mbw"><b>${wd(s.date)} ${dd(s.date)}</b><small>${esc(s.time)} · ${rel(s.date)}</small></div>${cells(s).map(c=>`<div class="mbc s-${c[1]}"${c[5]?` title="${esc(c[5])}"`:''}><em>${c[0]}</em><b>${c[2]}</b>${c[3]?`<small>${c[6]||wl(c[3],c[4])}</small>`:''}</div>`).join('')}</div>`};
+  const LBL={ok:'עלה',au:'עולה לבד',sc:'מתוזמן',me:'תזמנת',hd:'אתה מעלה',no:'יתוזמן לבד',bad:'לבדוק',na:'אין'},ORD=Object.keys(LBL),PN=['טרייל','יוטיוב','אינסטגרם','טיקטוק'];
+  const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const grp=(key,title,color,rows,dflt,badge)=>{const col=key in window._plC?!!window._plC[key]:!!dflt,CS=rows.map(cells);
+    const bat=i=>{const n={};CS.forEach(c=>n[c[i][1]]=(n[c[i][1]]||0)+1);const K=ORD.filter(k=>n[k]),t=PN[i]+': '+K.map(k=>LBL[k]+' '+n[k]).join(', ');return `<div class="mbb" role="img" aria-label="${t}" title="${t}"><span>${K.map(k=>`<i class="s-${k}" style="flex:${n[k]}"></i>`).join('')}</span></div>`};
+    const a=rows[0].date,b=rows[rows.length-1].date;
+    return `<section class="mbg${col?' col':''}" style="--gc:${color}"><div class="mbgh"><button class="mbgt" data-bgk="${esc(key)}" data-col="${col?1:0}" aria-expanded="${!col}">${chev}<b>${esc(title)}</b><small>${rows.length===1?'פרק אחד':rows.length+' פרקים'} · ${a===b?dd(a):dd(a)+' עד '+dd(b)}</small></button>${badge||''}</div>${col?'':`<div class="mbt"><div class="mbr mbh" aria-hidden="true"><div>פרק</div><div>מתי</div>${PN.map(n=>`<div>${IC[n]||''}${n}</div>`).join('')}</div>${rows.map(brow).join('')}${rows.length<2?'':`<div class="mbr mbf"><div class="mbn">סיכום הקבוצה</div><div class="mbw"></div>${[0,1,2,3].map(bat).join('')}</div>`}</div>`}</section>`};
+  // 11.12 "my tasks": only what waits for Aviel himself, in order of time (all 34 planned episodes have something of his, so a row filter says nothing)
+  const tasks=()=>{const T=[];L.forEach(s=>{const tr=s.trial_after||'',ser=/^פרק/.test(s.title),N=ser?s.series+' · '+s.title:s.title.replace(/^\d+[א-ת]?\s*-\s*/,'')+' · '+s.series+(s.ep?' · פרק '+s.ep:''),add=(d,t,k,w,n)=>T.push({d,t,k,w,n,s,N});
+      if(tr&&s.trial!=='done'&&s.hand_trial&&!s.trial_said&&tr.slice(0,10)>=today)add(tr.slice(0,10),tr.slice(11,16),'hd','להעלות טרייל',htr(s));
+      if(!s.done&&s.date<today)add(s.date,s.time,'bad','לבדוק: לא עלה לאינסטגרם','');
+      else if(!s.done&&s.status==='auto'&&s.hand&&!s.said)add(s.date,s.time,'hd',s.sent?'לתזמן באינסטגרם ל-'+s.time:'להעלות לאינסטגרם',hnd(s));
+      if(s.yt==='held')add(s.yt_date||s.date,s.yt_time||'','bad','לבדוק: ההעלאה ליוטיוב נעצרה','');
+      if(s.tiktok!=='posted'&&s.tiktok!=='scheduled'&&s.date>=today&&s.date<ns)add(s.date,s.time,'bad','לבדוק: טיקטוק לא מתוזמן','');
+      if(ttLate(s))add(today,'','bad','לבדוק: לא נכנס לטיקטוק',`היה אמור להיכנס ביום ראשון ${dd(ttDue(s.date))}. הפרק עולה ב-${dd(s.date)}. לכתוב בצ'אט: לתזמן בטיקטוק`)});
+    return T.sort((x,y)=>(x.d+x.t).localeCompare(y.d+y.t))};
+  let body;
+  if(V==='mine'){const T=tasks(),days=[...new Set(T.map(x=>x.d))],nD=window._plT||7,l7=iso(new Date(+dOf(today)+7*864e5)),n7=T.filter(x=>x.k==='hd'&&x.d>=today&&x.d<l7).length,nB=T.filter(x=>x.k==='bad').length;
+    body=`<div class="mtl"><p class="mts">${T.length?`${n7===1?'דבר אחד מחכה':n7+' דברים מחכים'} לך בשבעת הימים הקרובים${nB?`, ועוד ${nB===1?'דבר אחד':nB+' דברים'} לבדוק`:''}. כל השאר עולה לבד.`:'אין כרגע שום דבר שמחכה לך. הכול עולה לבד.'}</p>${days.slice(0,nD).map(d=>`<section class="mtd"><h4>${d===today?'היום':d===tmr?'מחר':wd(d)+' '+dd(d)} <small>${d===today||d===tmr?wd(d)+' '+dd(d):d>today?rel(d):'עבר'}</small></h4>${T.filter(x=>x.d===d).map(x=>`<div class="mtr s-${x.k}${x.d===today&&x.k==='hd'&&x.t<hm?' past':''}" data-sid="${esc(x.s.id)}" tabindex="0" role="button" aria-label="${esc(x.w+', '+x.N+', '+x.t)}">${x.t?`<time>${esc(x.t)}</time>`:'<time class="nw">עכשיו</time>'}<span class="im" ${bg(x.s.cover)}></span><span class="tx"><b>${x.w}</b><small><i style="background:${SC(x.s.series)}"></i>${esc(x.N)}</small>${x.n?`<small class="nt">${x.n}</small>`:''}</span></div>`).join('')}</section>`).join('')}${days.length>nD?`<button class="more" id="mtm">להציג עוד שבוע</button>`:''}</div>`}
+  else if(V==='board'){const gs=[];
+    if(late.length)gs.push(grp('late','לא עלה, לבדוק','var(--down)',late));
+    if(GB==='series')sers.filter(n=>up.some(s=>s.series===n)).forEach(n=>gs.push(grp('s:'+n,n,SC(n),up.filter(s=>s.series===n))));
+    else keys.forEach((k,i)=>{const w=rw&&(rw.weeks||[]).find(x=>x.a===k);gs.push(grp('w:'+k,wn(k),k===w0?'var(--gold)':['var(--s1)','var(--s3)','var(--s5)','var(--s2)'][i%4],G[k],i>=3,!fs&&w&&w.n<rw.min?`<span class="mbgw">רק ${w.n===1?'פרק אחד':w.n+' פרקים'} בשבוע הזה, המינימום ${rw.min}</span>`:''))});
+    body=`<p class="mbleg"><span><i style="background:#1e7f4f"></i>עלה או תזמנת</span><span><i style="background:var(--gold)"></i>מחכה לך</span><span><i style="background:#3a3a40"></i>קורה לבד</span><span><i style="background:#b93a3a"></i>לבדוק</span></p><div class="mboard">${gs.join('')||'<p class="agn">אין כרגע פרקים מתוכננים</p>'}</div>`}
+  else body=(late.length?`<h3 class="eh bad">לא עלה, לבדוק</h3><div class="eg">${late.map(card).join('')}</div>`:'')
+    +keys.slice(0,nW).map(k=>`<h3 class="eh">${wn(k)} <small>${G[k].length===1?'פרק אחד':G[k].length+' פרקים'}</small></h3><div class="eg">${G[k].map(card).join('')}</div>`).join('')
+    +(keys.length>nW?`<button class="more" id="plm">להציג עוד ${Math.min(4,keys.length-nW)===1?'שבוע':Math.min(4,keys.length-nW)+' שבועות'}</button>`:'')||'<span class="me">אין כרגע</span>';
+  $('#plats').innerHTML=chipsH+ctl+body+`<div class="nxu">${top}</div>`;
+  const m=$('#plm');if(m)m.onclick=()=>{window._plW=nW+4;plats();if(window.lazy)lazy()};
+  const mt=$('#mtm');if(mt)mt.onclick=()=>{window._plT=(window._plT||7)+7;plats();if(window.lazy)lazy()};
+  const again=sel=>{plats();if(window.lazy)lazy();const f=$('#plats').querySelector(sel);if(f)f.focus({preventScroll:true})};
+  $('#plats').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{if(b.dataset.v){window._plV=b.dataset.v;_ss('dash_plv',b.dataset.v);again(`.seg [data-v="${b.dataset.v}"]`)}else{window._plG=b.dataset.g;_ss('dash_plg',b.dataset.g);again(`.seg [data-g="${b.dataset.g}"]`)}});
+  $('#plats').querySelectorAll('.mbgt').forEach(b=>b.onclick=()=>{const k=b.dataset.bgk;window._plC[k]=b.dataset.col!=='1';_ss('dash_plc',JSON.stringify(window._plC));again(`.mbgt[data-bgk="${k.replace(/"/g,'')}"]`)});
+  $('#plats').querySelectorAll('.fch button').forEach(b=>b.onclick=()=>{window._plS=b.dataset.fs;window._plW=b.dataset.fs?99:2;plats();if(window.lazy)lazy()});
+}
+function schedule(){
+  const S=[...D.schedule].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const st=s=>s.done?['ok','עלה']:s.date<today?['wait','לבדוק']:s.status==='auto'?['auto','יעלה אוטומטית']:s.status==='scheduled'?['','מתוזמן באפליקציה']:['wait','עוד לא תוזמן'];
+  const up=S.filter(s=>!s.done&&s.date>=today);
+  $('#schsub').textContent=up.length?`עוד ${up.length} פרקים מתוכננים. הבא: ${up[0].series}, ${up[0].title}, ${dfmt(up[0].date)}.`:'אין כרגע פרקים מתוכננים.';
+  const L=S.filter(s=>!s.done||s.date>=today),all=window._schAll;
+  const tri=s=>s.trial==='done'?(v=>v?`<span class="${v.ok?'ok':''}" title="${esc(v.why)}">${v.lab} · ${v.n} צפיות</span>`:'<span class="ok">עלה</span>')(trv(s)):s.trial_after?`<b>${dfmt(s.trial_after)} ${s.trial_after.slice(11,16)}</b>`:'<span class="no">אין</span>';
+  const tk={scheduled:'<span class="ok">מתוזמן</span>',posted:'<span class="ok">עלה</span>',held:'<span>נעצר</span>'};
+  $('#sch').innerHTML=(all?L:L.slice(0,10)).map(s=>{const[c,l]=st(s);return `<div class="card"><div class="cv" ${bg(s.cover)}><span class="dt">${dfmt(s.date)}<small>${wd(s.date)} ${s.time}</small></span></div>
+    <div class="bd"><div class="tt">${esc(s.title)}</div><div class="sr"><span class="pl" style="background:${SC(s.series)}"></span>${esc(s.series)}</div>
+    <div class="pfs"><span>אינסטגרם: <b class="${c==='ok'?'ok':''}">${l}</b></span><span>יוטיוב: ${s.yt==='done'?'<span class="ok">עלה</span>':'<span class="no">בזמן הפוסט</span>'}</span><span>טיקטוק: ${tk[s.tiktok]||(s.date<nextSun()?'<span class="wait">לא מתוזמן</span>':'<span class="no">יתוזמן ביום ראשון</span>')}</span></div></div></div>`}).join('')+(L.length>10?`<button class="more" id="schm">${all?'להציג פחות':'להציג את כל '+L.length+' הפרקים'}</button>`:'');
+  const m=$('#schm');if(m)m.onclick=()=>{window._schAll=!all;schedule()};
+}
+$('#per').querySelectorAll('button').forEach(b=>b.onclick=()=>{per=+b.dataset.d;_ss('dash_per',per);shown=20;$('#per').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#plat').querySelectorAll('button').forEach(b=>b.onclick=()=>{plat=b.dataset.p;_ss('dash_plat',plat);shown=20;filt='';chips();$('#plat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#sort').onchange=e=>{sort=e.target.value;render()};
+$('#vt').querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.v;$('#vt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#more').onclick=()=>{shown+=20;render()};
+$('#foot').textContent='המספרים מגיעים ישר מאינסטגרם, מיוטיוב וממטא. "רענן" מושך הכול מחדש תוך כמה שניות, והדף מתרענן לבד כשנפתח אחרי יותר משעה. טיקטוק מתעדכן פעם בשבוע.';
+try{scoreAll()}catch(e){console.error('score',e)}
+if(![...$('#plat').querySelectorAll('button')].some(b=>b.dataset.p===plat))plat='ig';
+$('#per').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.d===per));$('#plat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===plat));
+try{home()}catch(e){console.error('home',e)}try{finder()}catch(e){console.error('find',e)}
+chips();try{grow()}catch(e){console.error('grow',e)}plats();schedule();try{cross()}catch(e){console.error(e)}render();yt();tt();railNav();try{weekly()}catch(e){console.error(e)}
+try{extra(D)}catch(e){console.error(e)}
+}
+(function(){const $=s=>document.querySelector(s);
+// gate (unchanged)
+const OK='web',K='aviel_gate';
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+if(localStorage.getItem(K)!==OK&&sessionStorage.getItem(K)!==OK&&location.protocol!=='file:'){
+  $('#gate').hidden=false;$('#app').setAttribute('aria-hidden','true');$('#gp').focus();
+  $('#gf').onsubmit=async e=>{e.preventDefault();if(await sha($('#gp').value.trim())===OK){localStorage.setItem(K,OK);$('#gate').hidden=true;$('#app').removeAttribute('aria-hidden')}else{$('#ge').textContent='הסיסמה לא נכונה. אותה סיסמה של הדשבורד הקודם.';$('#gp').select()}};
+}
+})();
+
+// 8.12: the weekly lesson (written every Thursday by the weekly review: what worked, why, at what hours)
+function weekly(){const D=window.DATA||{},$=q=>document.querySelector(q),W=D.weekly;if(!W||!W.points)return;const e=t=>String(t||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+$('#wkSec').style.display='';$('#wkWhen').textContent=(W.week||'')+(W.written?' · נכתב '+W.written:'');
+$('#wkList').innerHTML=W.points.map(x=>'<li>'+(x.what?'<b>'+e(x.what)+'</b> ':'')+e(x.why||x)+'</li>').join('');
+$('#wkHours').innerHTML=(W.hours||[]).map(h=>'<div><b>'+e(h.where)+'</b><strong>'+e(h.best)+'</strong><span>'+e(h.why)+'</span></div>').join('');
+$('#wkNext').innerHTML=W.next?'<b>לשבוע הבא:</b> '+e(W.next):'';}
+</script>
+<script>
+// ===== 10.12 live: tabs, top strip, "למה זה עבד", paid ads, refresh without reloading, lazy thumbnails =====
+(function(){
+const $=s=>document.querySelector(s),nf=new Intl.NumberFormat('he-IL'),
+  fmt=n=>n>=10000?(n/1000).toFixed(n>=100000?0:1).replace(/\.0$/,'')+'K':nf.format(Math.round(n)),
+  esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+  bg=u=>u?`data-bg="${esc(u)}"`:'',DAY=864e5,
+  dmy=s=>{const d=new Date(s);return d.getDate()+'.'+(d.getMonth()+1)},
+  isoToday=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const LIVE=/^https?:$/.test(location.protocol),APP=!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.dash);
+let busy=false,stampV=null,pageV=null,lastBad=[];
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+// lazy thumbnails: a picture loads only when it is about to be seen
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.style.backgroundImage=`url("${el.dataset.bg}")`;io.unobserve(el)}),{rootMargin:'500px 300px'}):null;
+window.lazy=function(){document.querySelectorAll('[data-bg]:not([data-lz])').forEach(el=>{el.dataset.lz=1;if(io&&!el.closest('.panel[data-p=home]'))io.observe(el);else el.style.backgroundImage=`url("${el.dataset.bg}")`})};
+let raf=0;new MutationObserver(()=>{if(!raf)raf=setTimeout(()=>{raf=0;lazy()},40)}).observe(document.body,{childList:true,subtree:true});
+
+// tabs
+const TABS=['home','over','next','ctrl','why','plat','all','ads'],CTL={over:1,why:1,plat:1,all:1},MORE={why:1,plat:1,ads:1,ctrl:1},TN={home:'מה עלה',next:'מה עולה',over:'סקירה',all:'כל הרילס',why:'למה זה עבד',plat:'פלטפורמות',ads:'ממומן',ctrl:'שליטה'};
+function tab(t,push){
+  if(!TABS.includes(t))t='home';
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.dataset.p!==t);
+  $('#ctl').hidden=!CTL[t];store.set('dash_tab',t);
+  document.querySelectorAll('#bnav button').forEach(b=>{const on=b.dataset.t?b.dataset.t===t:!!MORE[t];on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+  const h1=document.querySelector('header.top h1');if(h1)h1.textContent=matchMedia('(max-width:700px)').matches?TN[t]:'מה עלה';
+  if(push)history.replaceState(null,'','#'+t);
+  if(t==='ctrl'&&window.ctrlLoad)ctrlLoad();
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab(b.dataset.t,1);const y=$('.bar-sticky').offsetTop;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})});
+document.getElementById('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;const B=[...document.querySelectorAll('#tabs button')],i=B.findIndex(b=>b.getAttribute('aria-selected')==='true'),n=B[(i+(e.key==='ArrowLeft'?1:-1)+B.length)%B.length];n.click();n.focus()});
+tab((location.hash||'').slice(1)||'home');
+document.querySelectorAll('#bnav button[data-t],#moreD button[data-t]').forEach(b=>b.onclick=()=>{const m=$('#moreD');if(m.open)m.close();tab(b.dataset.t,1);scrollTo({top:0})});
+$('#bnav [data-more]').onclick=()=>$('#moreD').showModal();
+$('#moreD').onclick=e=>{if(e.target===$('#moreD'))$('#moreD').close()};
+$('#moreD [data-find]').onclick=()=>{$('#moreD').close();if(window._find)window._find()};
+matchMedia('(max-width:700px)').addEventListener('change',()=>tab((location.hash||'').slice(1)||'home'));
+
+const spark=(V,c)=>{V=V.filter(v=>v!=null);if(V.length<3)return'';const W=200,H=30,lo=Math.min(...V),hi=Math.max(...V),r=hi-lo||1,pts=V.map((v,i)=>[(i/(V.length-1)*W).toFixed(1),(H-3-(v-lo)/r*(H-6)).toFixed(1)]);
+  return `<svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.map(p=>p.join(',')).join('L')}" fill="none" stroke="${c||'var(--gold)'}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`};
+const chg=(a,b)=>{if(!b)return'';const d=Math.round((a/b-1)*100);return `<span class="dl ${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${Math.abs(d)}%</span>`};
+// the top strip: what matters today
+function today(D){
+  const P=D.posts.filter(p=>!p.trial),now=Date.now(),F=D.follows||{},fall=Object.keys(F).sort(),keys=fall.slice(-7),nw=keys.reduce((a,k)=>a+(F[k]||0),0),pw=fall.slice(-14,-7).reduce((a,k)=>a+(F[k]||0),0);
+  const FL=D.followers_log||{},fk=Object.keys(FL).sort(),f0=fk.length>1?FL[fk.find(k=>k>=new Date(now-7*DAY).toISOString().slice(0,10))||fk[0]]:null,fd=f0!=null?D.me.followers_count-f0:null;
+  const k=[];
+  k.push(`<div class="k"><span class="q">עוקבים</span><span class="v">${nf.format(D.me.followers_count||0)}</span><span class="s">${fd!=null&&fd!==0?`<b class="${fd>0?'up':'down'}">${fd>0?'+':''}${nf.format(fd)}</b> מאז ${dmy(fk[0])} · `:''}<b>${nf.format(nw)}</b> עקבו ב-7 ימים${fall.length>=14?chg(nw,pw):''}</span>${spark(fall.slice(-30).map(k=>F[k]))}</div>`);
+  const pu=D.pulse||{};
+  k.push(`<div class="k"><span class="q">צפיות ${pu.full||!pu.since?'ב-7 הימים האחרונים':'מאז '+dmy(pu.since)}</span><span class="v">${pu.views!=null?fmt(pu.views):'–'}</span><span class="s">${(()=>{const G=(pu.days||[]).map((d,i,a)=>i?d[1]-a[i-1][1]:null).filter(x=>x!=null);return G.length?`בערך <b>${fmt(Math.round(G.reduce((a,b)=>a+b,0)/G.length))}</b> ביום, בכל הרילס בפרופיל`:'בכל הרילס בפרופיל, כולל ישנים שעוד צוברים'})()}</span>${spark((pu.days||[]).map((d,i,a)=>i?d[1]-a[i-1][1]:null))}</div>`);
+  const W=P.filter(p=>now-new Date(p.t)<=7*DAY).sort((a,b)=>b.views-a.views),w=W[0]||P.filter(p=>now-new Date(p.t)<=14*DAY).sort((a,b)=>b.views-a.views)[0];
+  k.push(w?`<a class="k pic gold" href="${esc(w.url)}" target="_blank" rel="noopener"><span class="ph" ${bg(w.thumb)}></span><span class="q">${W[0]?'הריל הכי חזק השבוע':'הכי חזק בשבועיים'}</span><span class="v">${fmt(w.views)} <small style="font-size:13px;color:var(--mut);font-weight:500">צפיות</small></span><span class="t">${w.x!=null?`<span class="xb ${w.x>=1.5?'hi':''}">${w.x>=1?'פי '+w.x.toFixed(1).replace(/\.0$/,''):Math.round(w.x*100)+'%'} מהרגיל שלך</span> `:''}${esc(w.title||'בלי כיתוב')}</span></a>`:`<div class="k"><span class="q">הריל הכי חזק השבוע</span><span class="v">–</span><span class="s">לא עלה ריל לפרופיל השבוע</span></div>`);
+  const t=isoToday(),nx=[...(D.schedule||[])].filter(s=>!s.done&&s.date>=t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+  const wd=s=>new Date(s+'T12:00').toLocaleDateString('he-IL',{weekday:'long'});
+  k.push(nx?`<div class="k pic"><span class="ph" ${bg(nx.cover)}></span><span class="q">מה עולה הבא</span><span class="t">${esc(/^פרק/.test(nx.title)?nx.series+', '+nx.title:nx.title)}</span><span class="s">${nx.date===t?'<b>היום</b>':wd(nx.date)+' '+dmy(nx.date+'T12:00')} ב-${esc(nx.time||'')} · ${nx.status==='auto'?(nx.hand?'מגיע לטלפון רבע שעה לפני, ואם לא העלית עולה לבד אחרי 20 דקות':'עולה לבד'):'מתוזמן אצלך'}</span></div>`:`<div class="k"><span class="q">מה עולה הבא</span><span class="v">–</span><span class="s">אין כרגע פרק מתוכנן</span></div>`);
+  $('#today').innerHTML=k.join('');
+}
+
+// "למה זה עבד" (data from analysis.py)
+function why(D){
+  const W=D.why,byId={};D.posts.forEach(p=>byId[p.id]=p);
+  if(!W||!W.lessons||!W.lessons.length){$('#whySub').textContent='צריך לפחות 12 רילס רגילים כדי ללמוד משהו.';['#whyL','#qt','#bw','#wg'].forEach(s=>$(s).innerHTML='');return}
+  $('#whySub').innerHTML=`מתוך <b>${W.n}</b> רילס שעלו לפרופיל והגיעו ל-100 אנשים לפחות. ריל טיפוסי: <b>${fmt(W.base)}</b> צפיות.${W.trial?` טריילים לא נכנסים לניתוח (טרייל טיפוסי: ${fmt(W.trial.m)} צפיות, רק להשוואה).`:''}`;
+  $('#whyL').innerHTML=W.lessons.map(l=>`<li><h3>${esc(l.h)}</h3><p>${esc(l.t)}</p><p class="do"><b>מה עושים:</b> ${esc(l.do)}</p></li>`).join('');
+  const Q=W.quart;$('#qtSub').textContent=`${Q.n} הרילס הכי נצפים מול ${Q.n} הכי פחות נצפים. איפה הם שונים.`;
+  $('#qt').innerHTML=Q.rows.map(r=>{const mx=Math.max(r.t,r.b)||1,u=r.u||'';return `<div class="r"><span class="l">${esc(r.l)}</span><div class="bs"><div class="b t"><span>החזקים</span><span class="tr"><i style="width:${(r.t/mx*100).toFixed(1)}%"></i></span><b>${r.t}${u}</b></div><div class="b"><span>החלשים</span><span class="tr"><i style="width:${Math.max(1,r.b/mx*100).toFixed(1)}%"></i></span><b>${r.b}${u}</b></div></div></div>`}).join('');
+  const it=c=>{const p=byId[c.id]||{};return `<a class="it" href="${esc(p.url||'#')}" target="_blank" rel="noopener"><span class="ph" ${bg(p.thumb)}></span><span style="min-width:0"><h4>${esc(p.title||'בלי כיתוב')}</h4><span class="tg"><span class="hk">${esc(c.hook)}</span><span>${esc(c.when)}</span>${c.why.slice(0,3).map(x=>`<span>${esc(x)}</span>`).join('')}</span></span><span class="vv">${fmt(c.views)}<small>צפיות</small></span></a>`};
+  $('#bw').innerHTML=`<div><h3>8 החזקים</h3>${W.best.map(it).join('')}</div><div><h3>8 החלשים</h3>${W.worst.map(it).join('')}</div>`;
+  $('#wg').innerHTML=W.groups.map(g=>{const ok=g.rows.filter(r=>r.ok),mx=Math.max(1,...g.rows.map(r=>r.m)),best=ok.length>1?ok[0]:null;
+    return `<div class="c"><h3>${esc(g.h)}${g.sub?`<small>${esc(g.sub)}</small>`:''}</h3>${g.rows.map(r=>`<div class="row${r===best?' best':''}${r.ok?'':' few'}"><span>${esc(r.l)}<span class="n">${r.c} רילס · ${r.sr} שיתופים ו-${r.sv} שמירות לכל 1,000</span></span><span class="tr"><i style="width:${(r.m/mx*100).toFixed(1)}%"></i></span><b>${fmt(r.m)}</b></div>`).join('')}</div>`}).join('');
+}
+
+// paid ads (ads.py)
+const ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function ads(D){
+  const A=D.ads,el=$('#adsSec'),tb=$('#tabs [data-t=ads]');
+  const accs=(A&&A.accounts)||[],L=accs.flatMap(a=>(a.ads||[]).map(x=>({...x,cur:a.currency})));
+  const cur=c=>c==='ILS'||!c?'₪':c+' ',money=(n,c)=>cur(c)+nf.format(Math.round(n));
+  let conn='';
+  if(A&&A.connected){
+    const left=A.expires_at?Math.ceil((new Date(A.expires_at+'T00:00')-Date.now())/DAY):null,errs=accs.filter(a=>a.error);
+    conn=`<div class="conn"><span class="ok">מחובר ל${accs.length===1?'חשבון המודעות':accs.length===2?'שני חשבונות מודעות':'-'+accs.length+' חשבונות מודעות'}: <b>${accs.map(a=>esc(a.name)).join(', ')}</b></span>${left!=null?(left<7?`<span class="warn">החיבור למטא נגמר בעוד ${Math.max(0,left)} ימים (${dmy(A.expires_at+'T12:00')}). כדאי לבקש מקלוד לחדש אותו.</span>`:`<span>החיבור בתוקף עד <b>${new Date(A.expires_at+'T12:00').toLocaleDateString('he-IL')}</b></span>`):''}${errs.length?`<span class="warn">לא הצלחתי לקרוא את ${errs.map(a=>esc(a.name)).join(', ')}</span>`:''}<span>נבדק ${A.at?new Date(A.at).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):''}</span></div>`;
+  }
+  tb.innerHTML='ממומן'+(L.some(x=>/ACTIVE/.test(x.status))?'<span class="dot"></span>':'');
+  if(!L.length){
+    el.innerHTML=`<div class="ad0"><div class="ic">${ICO}</div><h3>עוד אין כאן קידומים</h3><p>ברגע שתקדם ריל, הוא יופיע כאן לבד: כמה הוצאת, לכמה אנשים הגיע, כמה צפיות קיבל וכמה עלתה כל תוצאה. ליד כל קידום יופיעו גם הצפיות האורגניות של אותו ריל, כדי לראות מה הכסף הוסיף.</p></div>${conn||'<div class="conn"><span>החשבון במטא עוד לא מחובר.</span></div>'}`;return}
+  const S=(f)=>L.reduce((a,x)=>a+(x[f]||0),0),sp=S('spend'),res=S('results'),c0=L[0].cur;
+  el.innerHTML=`<h2>ממומן</h2><p class="sub">כל הקידומים בשני החשבונות, מההתחלה. המספר המוזהב הוא הצפיות האורגניות של אותו ריל.</p>
+   <dl class="strip"><div><dt>הוצאה</dt><dd>${money(sp,c0)}</dd><small>${L.length} קידומים</small></div><div><dt>הגיע לאנשים</dt><dd>${fmt(S('reach'))}</dd><small>${sp&&S('reach')?money(sp/S('reach')*1000,c0)+' לכל 1,000':''}</small></div><div><dt>צפיות</dt><dd>${fmt(S('views'))}</dd><small>ממומנות</small></div><div><dt>עלות לתוצאה</dt><dd>${res?cur(c0)+(sp/res).toFixed(2):'–'}</dd><small>${res?nf.format(res)+' תוצאות':''}</small></div></dl>
+   <div class="tw adl"><div class="r h"><span></span><span>קידום</span><span>הוצאה</span><span>הגיע ל</span><span>צפיות</span><span>תוצאות</span><span>אורגני</span></div>
+   ${L.sort((a,b)=>b.spend-a.spend).map(x=>{const o=x.org||{};return `<div class="r"><span class="ph" ${bg(o.thumb||x.thumb)}></span><span class="nm"><b>${x.permalink||o.url?`<a href="${esc(x.permalink||o.url)}" target="_blank" rel="noopener">${esc(o.title||x.name)}</a>`:esc(o.title||x.name)}</b><small>${esc(x.campaign)}${/ACTIVE/.test(x.status)?' · <span class="up">פעיל</span>':''}</small></span><span>${money(x.spend,x.cur)}</span><span>${fmt(x.reach)}</span><span>${fmt(x.views)}</span><span>${x.results?nf.format(x.results)+' '+esc(x.result_type)+(x.cpr!=null?`<small style="display:block;color:var(--mut)">${cur(x.cur)}${x.cpr} לתוצאה</small>`:''):'–'}</span><span class="org">${o.views!=null?fmt(o.views):'–'}</span></div>`}).join('')}</div>${conn}`;
+}
+
+window.extra=function(D){for(const f of [today,why,ads,stamp])try{f(D)}catch(e){console.error(e)}};
+
+// "עודכן לפני X דקות"
+function stamp(){
+  const D=window.DATA;if(!D||!D.at)return;const m=Math.max(0,Math.round((Date.now()-new Date(D.at))/6e4)),el=$('#stamp');
+  el.textContent=busy?'מושך מספרים חדשים...':m<1?'עודכן עכשיו':m===1?'עודכן לפני דקה':m<60?`עודכן לפני ${m} דקות`:m<120?'עודכן לפני שעה':m<1440?(m<180?'עודכן לפני שעתיים':`עודכן לפני ${Math.round(m/60)} שעות`):'עודכן '+new Date(D.at).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric'});
+  el.classList.toggle('old',m>=60&&!busy);
+  // one warning per source that did not answer; the other sources are still shown fresh
+  const B=[...lastBad];if(D.yt&&D.yt.fresh===false&&!B.includes('יוטיוב'))B.push('יוטיוב');
+  let w=$('#srcw');if(!w){w=document.createElement('span');w.id='srcw';w.className='srcw';el.after(w)}
+  w.hidden=!B.length;w.textContent=B.length?B.join(' ו')+' לא התעדכן, מוצג המספר הקודם':'';
+}
+setInterval(stamp,30e3);
+
+let tt=0;function toast(t,bad){const el=$('#toast');el.textContent=t;el.classList.toggle('bad',!!bad);el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),bad?7000:3500)}
+function setBusy(b){busy=b;document.body.classList.toggle('refreshing',b);const r=$('#rf');r.setAttribute('aria-busy',b);r.querySelector('span').textContent=b?'מרענן':'רענן';stamp()}
+function apply(j){if(j.stamp)stampV=j.stamp;window.DATA=j.data;const y=scrollY;boot();scrollTo(0,y)}
+window.dashRefresh=async function(quiet){
+  if(busy)return;
+  if(!LIVE){if(APP)window.webkit.messageHandlers.dash.postMessage('refresh');return}
+  setBusy(true);const t0=performance.now();
+  try{const r=await fetch('/refresh',{method:'POST'});if(!r.ok)throw 0;const j=await r.json();apply(j);
+    const bad=Object.entries(j.result.sources||{}).filter(([k,v])=>!v.ok).map(([k])=>({ig:'אינסטגרם',yt:'יוטיוב',ads:'ממומן',build:'הבנייה'})[k]);lastBad=bad;
+    if(!quiet||bad.length)toast(`עודכן תוך ${((performance.now()-t0)/1000).toFixed(1)} שניות`+(bad.length?`. ${bad.join(' ו')} לא ענה, מוצגים המספרים הקודמים שם`:''),bad.length>0)}
+  catch(e){if(quiet){}else if(APP&&revive())toast('מפעיל מחדש ומרענן...');else if(APP)toast('לא הצלחתי לרענן. אם זה חוזר, לסגור את האפליקציה ולפתוח אותה שוב',true);else toast('לא הצלחתי לרענן. כנראה הדשבורד נסגר אחרי חצי שעה בלי שימוש: לפתוח שוב את "דשבורד רילסים" מהשולחן',true)}
+  setBusy(false);
+};
+$('#rf').onclick=()=>dashRefresh(false);
+if(!LIVE&&!APP)$('#rf').hidden=true;
+// while the page is open and visible: notice a rebuild made elsewhere (a chat, the weekly lesson) and redraw without a reload
+// 11.12: the server closes after 30 minutes while the window is hidden. Back at the window: ask the app to start it again
+// (at most once in 90 seconds, so a server that cannot start does not loop), then catch up
+let rvAt=0,autoAt=0;
+function revive(){if(!APP||Date.now()-rvAt<9e4)return false;rvAt=Date.now();try{window.webkit.messageHandlers.dash.postMessage('revive');return true}catch(e){return false}}
+async function poll(){
+  if(!LIVE||busy||document.hidden)return;
+  let r0;try{r0=await fetch('/stamp',{cache:'no-store'})}catch(e){if(revive())setTimeout(poll,1e4);return}
+  // 12.12: the server now rebuilds the data before it answers (plan changed, or older than 15 minutes), so the first check
+  // also takes the data (the page may have loaded a moment before the rebuild). Nothing is redrawn under an open sheet.
+  try{const s=(await r0.json()).stamp;
+    if((stampV==null||s!==stampV)&&!document.querySelector('dialog[open]')){const j=await (await fetch('/data',{cache:'no-store'})).json();apply(j)}}catch(e){}
+  // the numbers themselves (Instagram, YouTube, paid): pulled quietly when they are older than 30 minutes, at most once in 30 minutes
+  try{const at=window.DATA&&window.DATA.at;if(at&&Date.now()-new Date(at)>30*6e4&&Date.now()-autoAt>30*6e4&&!document.querySelector('dialog[open]')){autoAt=Date.now();dashRefresh(true)}}catch(e){}
+  pv();
+}
+// 11.12: the page itself was upgraded (a chat changed index.html): reload once, quietly, when nothing is open.
+// The first call runs right at load, so the baseline is the version this window is actually showing
+async function pv(){
+  if(!LIVE)return;
+  try{const h=await (await fetch('/index.html',{cache:'no-store'})).text();let g=h.length;for(let i=0;i<h.length;i+=89)g=(g*31+h.charCodeAt(i))>>>0;
+    if(pageV==null)pageV=g;else if(g!==pageV&&!busy&&!document.querySelector('dialog[open]')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))location.reload()}catch(e){}
+}
+pv();
+// 12.12: the "תזמנתי" button. He scheduled the regular post himself in the Instagram app; the uploader only backs it up ten minutes after the hour
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-said]');if(!b)return;e.preventDefault();e.stopPropagation();if(b.disabled)return;b.disabled=true;
+  try{const r=await fetch('/control/said',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.said,on:b.dataset.on!=='0',kind:b.dataset.kind||'regular'})});if(!r.ok)throw 0;const j=await r.json();
+    const d=document.querySelector('#sheet');if(d&&d.open)d.close();toast(j.msg||j.error||'',!j.ok);
+    apply(await (await fetch('/data',{cache:'no-store'})).json())}
+  catch(x){b.disabled=false;toast('לא הצלחתי לסמן. לסגור את האפליקציה, לפתוח אותה שוב ולנסות',true)}},true);
+if(LIVE){setInterval(poll,60e3);document.addEventListener('visibilitychange',poll);window.addEventListener('focus',poll);poll()}
+
+boot();
+// opened with numbers older than an hour: refresh once by itself
+if(LIVE&&window.DATA&&Date.now()-new Date(window.DATA.at)>36e5)setTimeout(dashRefresh,400);
+})();
+</script>
+
+<script>
+// 10.12 control tab: reads /control live (the publisher's own plan), never waits for a build. Works only through the local app.
+(function(){
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),sec=()=>document.querySelector('#ctrlSec');
+let S=null,open=null,busy=false,clash=null,err='';
+const chip=(name,st)=>`<div class="cx-p cx-${E(st[0])}"><b>${name}</b><span>${E(st[1]||'אין')}</span></div>`;
+function row(r,act){
+  const ed=open===r.id;
+  return `<div class="cx-row${[r.ig,r.trial,r.yt,r.tt].some(x=>x[0]==='bad'||x[0]==='late')?' bad':''}">
+  <div><div class="cx-when">${E(r.day)} ${E(r.date)} · ${E(r.time)}</div><div class="cx-name">${E(r.ep)}<small>${E(r.series)}</small></div></div>
+  <div class="cx-pl">${chip('אינסטגרם',r.ig)}${chip('טרייל',r.trial)}${chip('יוטיוב',r.yt)}${chip('טיקטוק',r.tt)}</div>
+  <div class="cx-act">${!act?'':r.can_move?`<button class="cx-btn" data-ed="${E(r.id)}">${ed?'ביטול':'שינוי מועד'}</button>`:`<div class="cx-fix">${E(r.why_fixed)}</div>`}
+  ${act&&r.music&&r.can_move?`<button class="cx-btn" data-mu="${E(r.id)}" data-to="${r.music==='on'?'off':'on'}">${r.music==='on'?'עולה עם מוזיקה · להחליף':'עולה בלי מוזיקה · להחליף'}</button>`:''}</div>
+  ${ed&&act?`<div class="cx-edit"><label for="cxd">מועד חדש</label><input class="cx-in" id="cxd" type="datetime-local" value="${E(r.at)}" step="300"><button class="cx-btn go" data-go="${E(r.id)}"${busy?' disabled':''}>${clash?'להזיז בכל זאת':'שמירה'}</button>${clash||err?`<p role="alert">${E(clash||err)}</p>`:''}</div>`:''}
+  </div>`}
+function draw(){
+  const el=sec();if(!el)return;
+  if(!S){el.innerHTML='<p class="cx-note">טוען…</p>';return}
+  const keep=document.querySelector('#cxd')&&document.querySelector('#cxd').value;
+  el.innerHTML=`
+  <div class="cx-sec"><div class="cx-h"><h2>היום</h2><span>נכון ל-${E(S.at)}</span><button class="cx-btn" data-re="1" style="margin-inline-start:auto">בדיקה מחדש</button></div>
+    <div class="cx-list">${S.today.length?S.today.map(r=>row(r,0)).join(''):'<div class="cx-fine" style="color:var(--mut)">היום לא מתוכנן שום דבר.</div>'}</div></div>
+  <div class="cx-sec"><div class="cx-h"><h2>משהו נתקע?</h2></div>
+    <div class="cx-list">${S.stuck.length?S.stuck.map(x=>`<div class="cx-stuck"><b>${E(x.what)}</b><span>${E(x.why)}</span></div>`).join(''):'<div class="cx-fine">שום דבר לא תקוע. הכול עלה או מחכה לשעה שלו.</div>'}</div></div>
+  <div class="cx-sec"><div class="cx-h"><h2>מה עולה ומתי</h2><span>45 הימים הקרובים</span></div>
+    <p class="cx-note" style="margin:0 0 12px">אפשר להזיז כל פרק שהמערכת מעלה לבד. הטרייל והיוטיוב שלו זזים איתו. פרק שתזמנת ביד באינסטגרם משנים רק באפליקציה, ושיר מהספרייה מוסיפים רק בטלפון.</p>
+    <div class="cx-list">${S.upcoming.map(r=>row(r,1)).join('')}</div></div>
+  <div class="cx-sec"><div class="cx-h"><h2>שיר מהספרייה מול בלי</h2><span>טריילים של הסדרות</span></div>
+    <p class="cx-note" style="margin:0 0 12px">${S.music.enough?'הממוצע מחושב בלי טריילים ששותפו לפרופיל, כי שם הצפיות מתערבבות.':'עוד אין מספיק טריילים בכל קבוצה כדי להכריע. צריך לפחות שלושה בשתי קבוצות. הממוצע מחושב בלי טריילים ששותפו לפרופיל.'}</p>
+    <div class="cx-mu">${S.music.groups.map(g=>`<div class="cx-mg"><b>${E(g.name)}</b><div class="cx-big">${g.avg==null?'אין עדיין':g.avg.toLocaleString('he')}</div><small>${g.avg==null?'':'צפיות בממוצע · '+g.skip+'% דילגו · '}${g.n} טריילים</small>
+      <ul>${g.rows.map(r=>`<li><span>${E(r.name)}${r.shared?' · שותף לפרופיל':''}</span><span>${r.views.toLocaleString('he')}</span></li>`).join('')}</ul></div>`).join('')}</div></div>
+  <div class="cx-sec"><div class="cx-h"><h2>טיקטוק</h2></div>
+    <div class="cx-fine" style="color:var(--mut)">${S.tiktok.at?`המספרים של טיקטוק נקראו לאחרונה ב-${E(S.tiktok.at)}${S.tiktok.days>=3?', לפני '+S.tiktok.days+' ימים':''}.`:'עוד לא נקראו מספרים מטיקטוק.'} טיקטוק לא נותן חיבור ישיר, אז "רענן" לא מעדכן אותו. המספרים נקראים לבד כל יום בסביבות 12:45, כשהמחשב דלוק והכרום פתוח.</div></div>
+  <div class="cx-sec"><div class="cx-h"><h2>מה המערכת עשתה לאחרונה</h2></div><ul class="cx-log">${S.log.map(l=>`<li><time>${E(l.t)}</time>${E(l.text)}</li>`).join('')}</ul></div>`;
+  if(keep&&document.querySelector('#cxd'))document.querySelector('#cxd').value=keep;
+}
+function say(t,bad){const el=document.querySelector('#toast');if(!el)return;el.textContent=t;el.classList.toggle('bad',!!bad);el.classList.add('on');setTimeout(()=>el.classList.remove('on'),bad?7000:4000)}
+async function post(u,b){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw 0;return r.json()}
+window.ctrlLoad=async function(){
+  if(location.protocol==='file:'){sec().innerHTML='<p class="cx-note">הלשונית הזאת עובדת רק דרך האפליקציה "דשבורד רילסים" שבשולחן העבודה.</p>';return}
+  try{const r=await fetch('/control',{cache:'no-store'});if(!r.ok)throw 0;S=await r.json();draw()}
+  catch(e){console.error('ctrl',e&&e.stack||e);sec().innerHTML='<p class="cx-note">לא הצלחתי לקרוא את מצב ההעלאות. לסגור את האפליקציה ולפתוח אותה שוב.</p>'}
+};
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('#ctrlSec button');if(!b||busy)return;
+  if(b.dataset.re){S=null;draw();return ctrlLoad()}
+  if(b.dataset.ed){open=open===b.dataset.ed?null:b.dataset.ed;clash=null;err='';return draw()}
+  if(b.dataset.go||b.dataset.mu){
+    busy=true;err='';const at=document.querySelector('#cxd')&&document.querySelector('#cxd').value;
+    try{
+      const j=b.dataset.go?await post('/control/move',{id:b.dataset.go,at:at,force:!!clash}):await post('/control/music',{id:b.dataset.mu,mode:b.dataset.to});
+      busy=false;if(j.state)S=j.state;
+      if(j.ok){open=null;clash=null;say(j.msg+(j.warn?' '+j.warn:''),!!j.warn)}
+      else if(j.clash){clash=j.clash}
+      else{clash=null;err=j.error||'לא נשמר';if(!b.dataset.go)say(err,1)}
+    }catch(x){busy=false;err='לא נשמר. לנסות שוב.';if(!b.dataset.go)say(err,1)}
+    draw();
+  }
+});
+if(location.hash==='#ctrl'||(function(){try{return localStorage.getItem('dash_tab')==='ctrl'}catch(e){return false}})())setTimeout(()=>{if(!document.querySelector('[data-p=ctrl]').hidden)ctrlLoad()},300);
+})();
+</script>
+</body>
+</html>
