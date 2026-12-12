@@ -444,6 +444,20 @@ footer{color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-
 .vtop .why{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut);margin-top:4px}
 .vtop .why b{color:var(--fg);font-weight:600}
 .vtop .v{text-align:left;font-size:20px;font-weight:650}.vtop .v small{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.hrTop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.hrTop div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.hrTop div:first-child{border-color:var(--gold);background:var(--goldbg)}
+.hrTop b{display:block;font-size:13px;color:var(--mut);font-weight:600}.hrTop strong{display:block;font-size:20px;margin:4px 0 2px}.hrTop span{font-size:13px;color:var(--mut)}
+.hrMap{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));gap:4px;font-size:13px}
+.hrMap .hh{color:var(--mut);font-size:12px;text-align:center;padding:4px 0}.hrMap .dd{color:var(--mut);display:flex;align-items:center}
+.hrMap .c{border-radius:8px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#202024;color:var(--dim)}
+.hrMap .c b{font-size:15px;color:#fff}.hrMap .c i{font-style:normal;font-size:11px;color:rgba(255,255,255,.7)}.hrMap .c.top{outline:2px solid var(--gold);outline-offset:-2px}
+.hrH3{font-size:15px;margin:22px 0 8px;color:var(--fg)}.hrHist{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.hrHist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}.hrHist li span{color:var(--mut)}.hrHist li.now{color:var(--gold2);font-weight:600}
+.wkc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:220px;margin-top:12px}
+.wkc .w{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:var(--mut);min-width:0}
+.wkc .w em{font-style:normal;color:var(--fg);font-size:11px;white-space:nowrap}.wkc .w i{display:block;width:100%;max-width:38px;background:#1e7f4f;border-radius:6px 6px 2px 2px;min-height:2px}
+.wkc .w.now i{background:repeating-linear-gradient(135deg,#1e7f4f 0 6px,#2a9a63 6px 12px)}.wkc .w.none i{background:#3a3a40}.wkc .w small{font-size:10px;color:var(--dim)}
+@media(max-width:600px){.hrTop{grid-template-columns:1fr}.hrMap{grid-template-columns:46px repeat(4,minmax(0,1fr))}.hrMap .c{min-height:40px}.hrMap .c b{font-size:13px}.wkc{gap:3px;height:180px}.wkc .w em{font-size:9px}.wkc .w span{font-size:9px}}
 .wkHours{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}.wkHours div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.wkHours b{display:block;font-size:13px;opacity:.7;font-weight:500}.wkHours strong{display:block;font-size:22px;margin:4px 0}.wkHours span{font-size:13px;opacity:.75;line-height:1.45}
 .lessons{list-style:none;display:grid;gap:10px;margin:22px 0 0;padding:0}
 .lessons li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5}
@@ -719,6 +733,20 @@ header.top{padding:calc(26px + env(safe-area-inset-top)) 0 18px;display:flex;fle
     <dl class="strip" id="strip"></dl>
     <p class="howto">"ריל טיפוסי" = כמה צפיות מקבל ריל רגיל אצלך. ריל אחד שהתפוצץ לא מקלקל את המספר.</p>
     <div class="ins" id="ins"></div>
+    <section id="hrSec" style="display:none">
+      <h2>מתי להעלות</h2>
+      <p class="sub" id="hrSub"></p>
+      <div class="hrTop" id="hrTop"></div>
+      <div class="hrMap" id="hrMap" role="table" aria-label="צפיות טיפוסיות לפי יום ושעה"></div>
+      <p class="howto">כל משבצת: כמה צפיות מקבל בדרך כלל פוסט רגיל שעלה ביום ובשעות האלה, ב-12 השבועות האחרונים. ירוק כהה = טוב יותר. משבצת ריקה = פחות משלושה פוסטים, אז אין ממה ללמוד. טריילים לא נספרים.</p>
+      <h3 class="hrH3">השעה הכי טובה, שבוע אחרי שבוע</h3>
+      <ol class="hrHist" id="hrHist"></ol>
+    </section>
+    <section id="wkcSec" style="display:none">
+      <h2>כל שבוע</h2>
+      <p class="sub">כל עמודה היא שבוע. הגובה הוא כמה צפיות קיבל פוסט רגיל טיפוסי באותו שבוע. מתחת: כמה פוסטים רגילים עלו. השבוע הנוכחי עוד מתעדכן.</p>
+      <div class="wkc" id="wkc"></div>
+    </section>
     <section>
       <h2>הרילס הכי חזקים <span class="pn"></span></h2>
       <p class="sub">הרילס שקיבלו הכי הרבה צפיות בתקופה שבחרת. לוחצים על ריל כדי לראות את כל הנתונים שלו.</p>
@@ -1440,7 +1468,7 @@ try{scoreAll()}catch(e){console.error('score',e)}
 if(![...$('#plat').querySelectorAll('button')].some(b=>b.dataset.p===plat))plat='ig';
 $('#per').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.d===per));$('#plat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===plat));
 try{home()}catch(e){console.error('home',e)}try{finder()}catch(e){console.error('find',e)}
-chips();try{grow()}catch(e){console.error('grow',e)}plats();schedule();try{cross()}catch(e){console.error(e)}render();yt();tt();railNav();try{weekly()}catch(e){console.error(e)}
+chips();try{grow()}catch(e){console.error('grow',e)}plats();schedule();try{cross()}catch(e){console.error(e)}render();yt();tt();railNav();try{hoursDraw()}catch(e){console.error('hours',e)}try{weekly()}catch(e){console.error(e)}
 try{extra(D)}catch(e){console.error(e)}
 }
 (function(){const $=s=>document.querySelector(s);
@@ -1453,6 +1481,22 @@ if(localStorage.getItem(K)!==OK&&sessionStorage.getItem(K)!==OK&&location.protoc
 }
 })();
 
+// 12.12: "מתי להעלות" and "כל שבוע" (hours.py, recomputed on every build). Aviel: graphs that are easy to read, learn the best hours every week
+function hoursDraw(){const D=window.DATA||{},H=D.hours,$=q=>document.querySelector(q);if(!H||!H.cells)return;
+  const e=t=>String(t==null?'':t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),k=n=>n==null?'–':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':String(n);
+  $('#hrSec').style.display='';$('#wkcSec').style.display='';
+  $('#hrSub').textContent=`פוסט רגיל טיפוסי אצלך מקבל ${k(H.base)} צפיות. ככה זה מתחלק לפי יום ושעה (${H.n} פוסטים, מעודכן ${H.at}).`;
+  $('#hrTop').innerHTML=(H.top||[]).map((t,i)=>`<div><b>${i?'מקום '+(i+1):'הכי טוב'}</b><strong>${e(t.day)} ${e(t.block)}</strong><span>${k(t.med)} צפיות בדרך כלל · ${t.n} פוסטים${H.base?' · פי '+(t.med/H.base).toFixed(1):''}</span></div>`).join('');
+  const ok=H.cells.flat().filter(c=>c.n>=3).map(c=>c.med),lo=Math.min(...ok),hi=Math.max(...ok),top=new Set((H.top||[]).map(t=>t.d+'-'+t.b));
+  let m='<div></div>'+H.blocks.map(b=>`<div class="hh" role="columnheader">${e(b)}</div>`).join('');
+  H.cells.forEach((row,d)=>{m+=`<div class="dd" role="rowheader">${e(H.days[d])}</div>`+row.map((c,b)=>{if(c.n<3)return `<div class="c" role="cell" aria-label="${e(H.days[d])} ${e(H.blocks[b])}: מעט מדי פוסטים">${c.n?'·':''}</div>`;
+    const r=hi>lo?(c.med-lo)/(hi-lo):.5,bg=`rgba(30,127,79,${(.18+.82*Math.sqrt(r)).toFixed(2)})`;
+    return `<div class="c${top.has(d+'-'+b)?' top':''}" role="cell" style="background:${bg}" title="${c.n} פוסטים" aria-label="${e(H.days[d])} ${e(H.blocks[b])}: ${c.med} צפיות, ${c.n} פוסטים"><b>${k(c.med)}</b><i>${c.n} פוסטים</i></div>`}).join('')});
+  $('#hrMap').innerHTML=m;
+  $('#hrHist').innerHTML=(H.history||[]).slice().reverse().map((h,i)=>`<li class="${i?'':'now'}"><span>${i?'עד '+e(h.week):'היום'}</span>${h.best?`${e(h.best)} · ${k(h.med)}`:'אין מספיק פוסטים'}</li>`).join('');
+  const W=H.weeks||[],mx=Math.max(1,...W.map(w=>w.med||0));
+  $('#wkc').innerHTML=W.map(w=>`<div class="w${w.now?' now':''}${w.med==null?' none':''}" title="שבוע ${e(w.start)}: ${w.n} פוסטים, סך הכל ${w.total} צפיות"><em>${w.med==null?'':k(w.med)}</em><i style="height:${w.med==null?2:Math.max(3,Math.round(w.med/mx*150))}px"></i><span>${e(w.start)}</span><small>${w.n}</small></div>`).join('');
+}
 // 8.12: the weekly lesson (written every Thursday by the weekly review: what worked, why, at what hours)
 function weekly(){const D=window.DATA||{},$=q=>document.querySelector(q),W=D.weekly;if(!W||!W.points)return;const e=t=>String(t||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 $('#wkSec').style.display='';$('#wkWhen').textContent=(W.week||'')+(W.written?' · נכתב '+W.written:'');
