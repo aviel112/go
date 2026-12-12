@@ -4,8 +4,12 @@
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbyEVRiwDzwsp07moNM2kHhZg9toAIy9FfhX0PNgjZ6RC6xOGQv3GZnCcNTPlfHxHZOC/exec', K = 'dash_tok', DK = 'dash_data', OV = 'dash_ov';
   // 12.12 (Aviel: "בלי סיסמה"): the personal link carries a login made by the Mac; it is kept here and removed from the address
-  var lk = location.hash.match(/(?:^#|&)k=([a-f0-9]{40,80})/);
-  if (lk) { localStorage.setItem(K, lk[1]); history.replaceState(null, '', location.pathname); }
+  // it stays in the address (?k=): on the iPhone a home-screen icon keeps its own storage and opens the address it was saved with
+  var lk = location.search.match(/[?&]k=([a-f0-9]{40,80})/) || location.hash.match(/(?:^#|&)k=([a-f0-9]{40,80})/);
+  if (lk) {
+    localStorage.setItem(K, lk[1]);
+    if (!/[?&]k=/.test(location.search)) history.replaceState(null, '', location.pathname + '?k=' + lk[1]);
+  }
   var tok = localStorage.getItem(K), raw = null;
   try { raw = JSON.parse(localStorage.getItem(DK) || 'null'); } catch (e) {}
   localStorage.setItem('aviel_gate', 'web');   // the page's own gate is replaced by the server login below
