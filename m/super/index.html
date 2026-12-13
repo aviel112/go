@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>קונים חכם בסופר · אביאל עמירה</title><meta name="robots" content="noindex">
+<meta property="og:title" content="קונים חכם בסופר"><meta property="og:image" content="https://aviel112.github.io/go/m/c/super-open.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a08;--card:#15130f;--ln:#2a261d;--tx:#f2ede4;--mut:#a69e90;--gold:#e2b04a;--gold2:#f3d58c;--green:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font-family:Heebo,system-ui,sans-serif;color:var(--tx);line-height:1.55;font-size:17px;max-width:680px;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+em{font-style:normal;color:var(--gold)}
+.hero{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px 30px;overflow:hidden}
+.hero .ph{position:absolute;inset:0;background-size:cover}
+.hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,.5) 0,rgba(11,10,8,0) 18%,rgba(11,10,8,0) 42%,rgba(11,10,8,.92) 66%,var(--bg) 84%)}
+.hero>*:not(.ph):not(.sh){position:relative}
+.top{position:absolute!important;top:22px;right:22px;left:22px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold2)}
+h1{font-size:clamp(46px,13vw,76px);line-height:.98;font-weight:900;letter-spacing:-.01em}
+.lead{margin:16px 0 20px;font-size:18px;color:#e4ddd1;max-width:34em}
+.stats{display:flex;gap:10px;margin-bottom:22px}
+.stats div{border:1px solid rgba(226,176,74,.55);border-radius:14px;padding:10px 16px;background:rgba(0,0,0,.35)}
+.stats b{display:block;font-size:28px;font-weight:900;color:var(--gold);line-height:1.05}
+.stats span{font-size:13px;color:#d6cfc3}
+.sign{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1px solid rgba(226,176,74,.35);padding-top:14px}
+.sign b{display:block;font-size:18px}.sign small{color:var(--mut);font-size:13px}
+.sign q{font-size:14px;color:#ece6dc;max-width:58%;text-align:left;quotes:none}
+main{padding:8px 18px 10px}
+h2{font-size:24px;font-weight:900;color:var(--gold);margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--ln)}
+main>p{color:#ddd6ca;margin:0 0 12px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 16px 14px 16px;margin-bottom:10px;display:grid;grid-template-columns:34px 1fr;gap:2px 10px;break-inside:avoid}
+.steps li::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1b1407;font-weight:900;display:grid;place-items:center;font-size:15px;margin-top:2px}
+.steps b{font-size:17.5px}.steps span{color:#d4ccbf;font-size:16px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--ln);border-radius:14px;overflow:hidden;margin-bottom:10px;break-inside:avoid}
+th{font-size:13px;font-weight:500;color:var(--mut);text-align:right;padding:10px 12px;border-bottom:1px solid var(--ln)}
+td{padding:11px 12px;border-bottom:1px solid var(--ln);font-size:15.5px;color:#dcd4c7;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.nw{white-space:nowrap}
+table.c4 th,table.c4 td{padding:9px 8px;font-size:14px}
+table.c5 th,table.c5 td,table.c6 th,table.c6 td{padding:8px 6px;font-size:13px}
+table.c5 td:first-child,table.c6 td:first-child{width:32%}
+td:first-child{color:var(--tx);font-weight:700}
+.check{list-style:none;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:6px 16px}
+.check li{padding:9px 0 9px;border-bottom:1px solid var(--ln);display:flex;gap:12px;align-items:baseline}
+.check li:last-child{border-bottom:0}
+.check li::before{content:"";flex:none;width:15px;height:15px;border:1.5px solid var(--gold);border-radius:4px;transform:translateY(2px)}
+.rec{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px;break-inside:avoid}
+.rec header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.rec h3{font-size:20px;font-weight:900}.rec h3 i{font-style:normal;color:var(--gold);margin-left:8px;font-size:15px}
+.rec .m{display:flex;gap:6px;flex:none}
+.rec .m span{font-size:13px;font-weight:700;border-radius:20px;padding:3px 10px;background:#221e15;color:var(--gold2);white-space:nowrap}
+.rec ul{list-style:none;margin:0 0 8px}.rec ul li{color:#d8d0c3;font-size:15.5px;padding:2px 0}
+.rec ul li::before{content:"· ";color:var(--gold);font-weight:900}
+.rec p{font-size:15.5px;color:#beb6a8;border-top:1px solid var(--ln);padding-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.two div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;break-inside:avoid}
+.two b{display:block;color:var(--gold2);margin-bottom:4px}.two span{color:#d4ccbf;font-size:15.5px}
+.tip{border-right:3px solid var(--gold);background:#17140d;border-radius:10px;padding:12px 14px;color:#d9d1c4;font-size:15.5px;margin:12px 0;break-inside:avoid}
+.week{border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--card);break-inside:avoid}
+.week div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 14px;border-bottom:1px solid var(--ln)}
+.week div:last-child{border-bottom:0}.week b{color:var(--gold2);font-size:15px}.week span{color:#d8d0c3;font-size:15.5px}
+.end{position:relative;margin:40px 0 0;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 22px 28px;overflow:hidden;break-inside:avoid}
+.end .ph{position:absolute;inset:0;background:url(img/end.jpg) 50% 30%/cover}
+.end .sh{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,rgba(11,10,8,.2) 22%,rgba(11,10,8,.55) 48%,rgba(11,10,8,.96) 74%)}
+.end>*:not(.ph):not(.sh){position:relative}
+.end h2{border:0;color:var(--tx);font-size:30px;line-height:1.1;margin:0 0 10px;padding:0}
+.end p{color:#ddd6ca;margin-bottom:18px}
+.wa.call{background:linear-gradient(90deg,#c8963a,#f3d58c);color:#1b1407;margin-bottom:10px}
+.wa{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--green);color:#05301a;text-decoration:none;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;border:0;width:100%;font-family:inherit;cursor:pointer}
+.wa small{display:block;font-weight:500;font-size:13.5px}
+.wa i{font-style:normal;background:#05301a;color:#fff;border-radius:30px;padding:8px 16px;white-space:nowrap;font-size:15px}
+footer{text-align:center;color:#6f685d;font-size:12.5px;padding:22px 18px 34px}
+#gate{position:fixed;inset:0;z-index:9;background:rgba(11,10,8,.97);display:flex;align-items:center;justify-content:center;padding:22px}
+#gate[hidden]{display:none}
+#gate form{width:100%;max-width:400px}
+#gate h2{border:0;margin:0 0 6px;color:var(--tx);font-size:26px}
+#gate p{color:var(--mut);margin-bottom:18px;font-size:15.5px}
+#gate label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+#gate input{width:100%;font:inherit;font-size:18px;color:var(--tx);background:var(--card);border:1px solid #3a3427;border-radius:12px;padding:13px 14px}
+#gate input:focus{outline:2px solid var(--gold);border-color:transparent}
+#gate button{margin-top:18px;width:100%;font:inherit;font-weight:900;font-size:18px;background:var(--gold);color:#1b1407;border:0;border-radius:14px;padding:14px;cursor:pointer}
+#gm{color:#ff9b7d;font-size:14.5px;min-height:20px;margin-top:8px}
+#gate .fine{font-size:12.5px;color:#6f685d;margin-top:12px}
+html.pdf #gate{display:none}
+@page{size:180mm 320mm;margin:0}
+@media print{html,body{background:#0b0a08!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{max-width:none}.hero{min-height:320mm}h2{break-after:avoid}.end{min-height:150mm}}
+</style></head><body>
+<div id="gate" hidden><form id="gf" novalidate>
+  <h2>״קונים חכם בסופר״ מוכן</h2><p>רק שם ומספר, ואני פותח לך את המדריך. בלי ספאם.</p>
+  <label for="fN">שם</label><input id="fN" name="name" autocomplete="given-name" required>
+  <label for="fP">נייד</label><input id="fP" name="phone" inputmode="tel" autocomplete="tel" placeholder="0501234567" required dir="ltr">
+  <div id="gm" role="alert"></div><button>לפתוח את המדריך</button>
+  <p class="fine">הפרטים מגיעים רק אליי, אביאל.</p></form></div>
+<header class="hero"><div class="ph" style="background-image:url(img/super-h.jpg);background-position:50% 40%"></div><div class="sh"></div>
+<div class="top"><span>AVIEL · המדריך</span><span>2026</span></div>
+<h1>קונים חכם<br>בסופר.</h1><p class="lead">רשימת הקניות לשבוע של חיטוב, עם כמויות, ו-20 המוצרים שנותנים הכי הרבה חלבון על כל שקל.</p>
+<div class="stats"><div><b>כ-145 ג׳</b><span>חלבון ביום</span></div><div><b>כ-27 ₪</b><span>זה כל מה שזה עולה ביום</span></div></div>
+<div class="sign"><div><b>אביאל עמירה</b><small>@avielife1 · מאמן כושר · WNBF Pro</small></div><q>״אצלי חלבון זה לא מותרות. צריך רק לדעת מה לשים בעגלה.״</q></div></header>
+<main><h2>רשימת הקניות לשבוע של חיטוב</h2><p>מדפיסים, לוקחים לסופר ומסמנים. הכל כבר מחושב.</p><p class="tip">סל החלבון לבד נותן בערך 930 גרם חלבון בשבוע, כלומר בערך 133 גרם ביום, עוד לפני לחם ושיבולת שועל. כל הסל עולה בערך 180 ₪ לשבוע.</p><h2>סל החלבון</h2><p>מחירי שופרסל אונליין, 14.10.2026.</p><table class="c4"><thead><tr><th>מה קונים</th><th>כמה</th><th>חלבון</th><th>עלות</th></tr></thead><tbody><tr><td>חזה עוף טרי (הערכה)</td><td><span class="nw">1.5 ק״ג</span></td><td><span class="nw">345 ג׳</span></td><td><span class="nw">59.85 ₪</span></td></tr><tr><td>נתחי טונה במים</td><td><span class="nw">מארז 4</span></td><td><span class="nw">143 ג׳</span></td><td><span class="nw">25.90 ₪</span></td></tr><tr><td>ביצים L (הערכה)</td><td><span class="nw">18 יח׳</span></td><td><span class="nw">113 ג׳</span></td><td><span class="nw">21.36 ₪</span></td></tr><tr><td><span class="nw">קוטג׳ 5%</span></td><td><span class="nw">4 גביעים</span></td><td><span class="nw">110 ג׳</span></td><td><span class="nw">24.40 ₪</span></td></tr><tr><td>יוגורט GO 25 גרם חלבון</td><td><span class="nw">3 גביעים</span></td><td><span class="nw">75 ג׳</span></td><td><span class="nw">20.10 ₪</span></td></tr><tr><td>עדשים שחורות בלוגה (יבשות)</td><td>250 ג׳ מתוך שקית</td><td><span class="nw">64 ג׳</span></td><td><span class="nw">9.90 ₪</span></td></tr><tr><td><span class="nw">גבינה לבנה 5%</span></td><td><span class="nw">500 ג׳</span></td><td><span class="nw">45 ג׳</span></td><td><span class="nw">11.74 ₪</span></td></tr><tr><td><span class="nw">חלב 1%</span></td><td><span class="nw">1 ליטר</span></td><td><span class="nw">34 ג׳</span></td><td><span class="nw">6.92 ₪</span></td></tr><tr><td>סה״כ</td><td></td><td><span class="nw">929 ג׳</span></td><td><span class="nw">180.17 ₪</span></td></tr></tbody></table><h2>פחמימות</h2><ul class="check"><li>שיבולת שועל: 500 ג׳</li><li>בטטה / תפוחי אדמה: 1.5 ק״ג</li><li>אורז / פסטה: 500 ג׳</li><li>לחם מלא או לחם קל: כיכר אחת</li></ul><h2>ירקות (אוכלים בלי הגבלה)</h2><ul class="check"><li>מלפפונים + עגבניות: 1 ק״ג מכל אחד</li><li>פלפלים: 4 יח׳</li><li>עלים / חסה שטופה: 2 שקיות</li><li>ירקות קפואים לאידוי: 2 שקיות</li><li>בצל + שום: 3 בצלים, ראש שום</li></ul><h2>פירות</h2><ul class="check"><li>תפוחים / בננות / עונתי: 7-10 יח׳</li><li>פירות יער קפואים: 500 ג׳</li></ul><h2>שומנים ותוספות</h2><ul class="check"><li>טחינה גולמית: צנצנת (כף ביום)</li><li>שמן זית בתרסיס: 1</li><li>אבוקדו: 2 יח׳</li><li>חרדל, סויה, תבלינים, חמוצים: לפי טעם</li></ul><p class="tip">איך משתמשים ברשימה: הכמויות מתאימות לאדם אחד שמבשל בבית רוב השבוע. אם אתם גדולים או מתאמנים הרבה, מוסיפים פחמימות ולא מורידים חלבון. עדשים מחשבים לפני בישול.</p><h2>20 המוצרים המשתלמים ביותר</h2><p>איך קוראים את הרשימה: המספר בעמודה האחרונה אומר כמה גרם חלבון אתם מקבלים על כל שקל. ככל שהוא גבוה יותר, המוצר משתלם יותר. לדוגמה, 5.0 אומר שעל 10 ₪ מקבלים 50 גרם חלבון. מחירי שופרסל אונליין, 14.10.2026.</p><table class="c5"><thead><tr><th>מוצר</th><th>מחיר</th><th>חלבון ל-100 ג׳</th><th>קל׳ ל-100 ג׳</th><th>ג׳ חלבון לשקל</th></tr></thead><tbody><tr><td>1. עדשים ירוקות (יבשות), 1 ק״ג</td><td><span class="nw">17.90 ₪</span></td><td><span class="nw">23.6</span></td><td><span class="nw">349</span></td><td><span class="nw">13.2</span></td></tr><tr><td>2. עדשים שחורות בלוגה (יבשות), 500 ג׳</td><td><span class="nw">9.90 ₪</span></td><td><span class="nw">25.7</span></td><td><span class="nw">314</span></td><td><span class="nw">13.0</span></td></tr><tr><td>3. שעועית לבנה (יבשה), 500 ג׳</td><td><span class="nw">12.90 ₪</span></td><td><span class="nw">23.6</span></td><td><span class="nw">349</span></td><td><span class="nw">9.1</span></td></tr><tr><td>4. אבקת חלבון סויה 80%, 300 ג׳</td><td><span class="nw">29.90 ₪</span></td><td><span class="nw">85</span></td><td><span class="nw">360</span></td><td><span class="nw">8.5</span></td></tr><tr><td>5. חזה הודו טרי (הערכה), 1 ק״ג</td><td><span class="nw">39.90 ₪</span></td><td><span class="nw">24</span></td><td><span class="nw">110</span></td><td><span class="nw">6.0</span></td></tr><tr><td>6. חזה עוף טרי (הערכה), 1 ק״ג</td><td><span class="nw">39.90 ₪</span></td><td><span class="nw">23</span></td><td><span class="nw">120</span></td><td><span class="nw">5.8</span></td></tr><tr><td>7. נתחי טונה בשמן (4.63 ₪ ל-100 ג׳)</td><td><span class="nw">25.90 ₪</span></td><td><span class="nw">26</span></td><td><span class="nw">176</span></td><td><span class="nw">5.6</span></td></tr><tr><td>8. נתחי טונה במים (4.05 ₪ ל-100 ג׳)</td><td><span class="nw">25.90 ₪</span></td><td><span class="nw">22.3</span></td><td><span class="nw">97</span></td><td><span class="nw">5.5</span></td></tr><tr><td>9. ביצים L (הערכה), 18 יחידות</td><td><span class="nw">21.36 ₪</span></td><td><span class="nw">12.6</span></td><td><span class="nw">143</span></td><td><span class="nw">5.3</span></td></tr><tr><td>10. סרדינים בשמן, 120 ג׳</td><td><span class="nw">5.50 ₪</span></td><td><span class="nw">24</span></td><td><span class="nw">153</span></td><td><span class="nw">5.2</span></td></tr><tr><td>11. חלב 1%, קרטון 1 ליטר</td><td><span class="nw">6.92 ₪</span></td><td><span class="nw">3.35</span></td><td><span class="nw">43</span></td><td><span class="nw">4.8</span></td></tr><tr><td>12. קוטג׳ 5% תנובה, 250 ג׳</td><td><span class="nw">6.10 ₪</span></td><td><span class="nw">11</span></td><td><span class="nw">95</span></td><td><span class="nw">4.5</span></td></tr><tr><td>13. קוטג׳ 3% תנובה, 250 ג׳</td><td><span class="nw">6.10 ₪</span></td><td><span class="nw">11</span></td><td><span class="nw">77</span></td><td><span class="nw">4.5</span></td></tr><tr><td>14. טופו קשה, 300 ג׳</td><td><span class="nw">10.90 ₪</span></td><td><span class="nw">16</span></td><td><span class="nw">151</span></td><td><span class="nw">4.4</span></td></tr><tr><td>15. גבינה לבנה 5%, 500 ג׳</td><td><span class="nw">11.74 ₪</span></td><td><span class="nw">9</span></td><td><span class="nw">98</span></td><td><span class="nw">3.8</span></td></tr><tr><td>16. בקר טחון קפוא, 500 ג׳</td><td><span class="nw">22.90 ₪</span></td><td><span class="nw">17.2</span></td><td><span class="nw">139</span></td><td><span class="nw">3.8</span></td></tr><tr><td>17. יוגורט GO 25 גרם חלבון (לגביע)</td><td><span class="nw">6.70 ₪</span></td><td><span class="nw">12.5</span></td><td><span class="nw">86</span></td><td><span class="nw">3.7</span></td></tr><tr><td>18. דנונה PRO 25 גרם חלבון (לגביע)</td><td><span class="nw">7.30 ₪</span></td><td><span class="nw">11.6</span></td><td><span class="nw">88</span></td><td><span class="nw">3.4</span></td></tr><tr><td>19. גבינה צהובה 9%, 400 ג׳</td><td><span class="nw">36.90 ₪</span></td><td><span class="nw">30</span></td><td><span class="nw">201</span></td><td><span class="nw">3.3</span></td></tr><tr><td>20. משקה PRO יטבתה, 350 מ״ל</td><td><span class="nw">7.70 ₪</span></td><td><span class="nw">7.2</span></td><td><span class="nw">63</span></td><td><span class="nw">3.3</span></td></tr></tbody></table><h2>מה זה אומר בעגלה</h2><table class="c3"><thead><tr><th>דוגמה ליום אחד</th><th>חלבון</th><th>עלות</th></tr></thead><tbody><tr><td><span class="nw">250 ג׳ חזה עוף</span></td><td><span class="nw">57.5 ג׳</span></td><td><span class="nw">10.00 ₪</span></td></tr><tr><td>קוטג׳ 5% (גביע שלם)</td><td><span class="nw">27.5 ג׳</span></td><td><span class="nw">6.10 ₪</span></td></tr><tr><td>100 ג׳ טונה במים</td><td><span class="nw">22 ג׳</span></td><td><span class="nw">4.05 ₪</span></td></tr><tr><td><span class="nw">3 ביצים L</span></td><td><span class="nw">19 ג׳</span></td><td><span class="nw">3.60 ₪</span></td></tr><tr><td>חצי ליטר חלב 1%</td><td><span class="nw">17 ג׳</span></td><td><span class="nw">3.50 ₪</span></td></tr><tr><td>סה״כ</td><td><span class="nw">143 ג׳</span></td><td><span class="nw">27.25 ₪</span></td></tr></tbody></table><div class="two"><div><b>השורה התחתונה</b><span>כמעט 145 גרם חלבון ביום ב-27 ₪. זה פחות ממחיר של ארוחה אחת בחוץ.</span></div><div><b>המלכודת</b><span>מעדן חלבון נותן רק 2.2 גרם חלבון לשקל. על אותה כמות חלבון שיש בקוטג׳ משלמים כמעט פי 2.</span></div></div><h2>5 כללים לעגלה חכמה</h2><ol class="steps"><li><b>קטניות יבשות הן המלכות</b><span>עדשים ושעועית יבשות נותנות פי 2 ויותר חלבון לשקל מעוף, ביצים או טונה. שימו לב: יש בהן גם הרבה פחמימות, אז הן משלימות חלבון ולא מחליפות אותו.</span></li><li><b>קונים במשקל, לא באריזה</b><span>ק״ג חזה עוף טרי זול יותר מאריזות שניצל מוכנות. לוקחים 10 דקות לפרוס בבית וחוסכים.</span></li><li><b>בודקים &quot;מחיר ל-100 ג׳&quot;</b><span>המדף כבר עושה את החישוב בשבילכם. אריזות קטנות ומנות אישיות כמעט תמיד יקרות יותר לכל 100 ג׳.</span></li><li><b>מוצרי PRO זה נוחות, לא חיסכון</b><span>הם טובים לתיק או לנשנוש אחרי אימון, אבל לשקל הם מהיקרים ברשימה.</span></li><li><b>טונה וסרדינים במבצע? עושים מלאי</b><span>יש להם חיי מדף ארוכים, ובמבצע הם כבר עוקפים את חזה העוף. שווה לקנות כמה בבת אחת.</span></li></ol><p class="tip">הקומבו הזול: קערת עדשים בלוגה (100 ג׳ יבשות), 2 ביצים וחצי קוטג׳. בערך 50 גרם חלבון ב-7.5 ₪.</p><p class="tip">המחירים והערכים התזונתיים לקוחים מאתר שופרסל אונליין (14.10.2026), ויכולים להשתנות בין סניפים ובמבצעים. מוצרים טריים שאין להם תווית (עוף, הודו, ביצים) מסומנים &quot;הערכה&quot;, לפי ערכים תזונתיים סטנדרטיים למוצר גולמי. ערכי הקטניות היבשות הם לפני בישול.</p><h2>הרשימה כללית. אתם לא.</h2><p>עם הרשימה הזו אתם כבר קונים יותר חכם מרוב האנשים בסופר. אבל עגלה טובה זה רק חצי. מה שבאמת מזיז את המשקל:</p><ol class="steps"><li><b>כמויות שמותאמות לכם</b><span>לגובה, למשקל, לאימונים ולמה שאתם באמת אוהבים לאכול.</span></li><li><b>תפריט שבנוי מהעגלה הזו</b><span>כדי שלא תעמדו מול המקרר ותחשבו מה לאכול.</span></li><li><b>מישהו שמתאמן איתכם</b><span>אצלי זה לא אימון מהצד. אני מתאמן יחד איתכם, אחד על אחד, ובודק איתכם כל שבוע.</span></li></ol><p>רוצים שנבנה לכם את זה? שלחו לי הודעה ונדבר על הליווי.</p></main>
+<section class="end"><div class="ph"></div><div class="sh"></div>
+<h2>רוצים שזה יקרה מהר יותר?</h2>
+<p>אני לא מאמן מהצד. באימון אחד על אחד אני מתאמן איתך, סט מול סט, ובונה איתך תפריט ותוכנית לפי המטרה שלך.</p>
+<a class="wa call" id="call2" href="https://aviel112.github.io/sicha/?s=guide"><span>שיחת התאמה של רבע שעה<small>4 שאלות קצרות, ואני חוזר אליך בטלפון</small></span><i>לקביעה</i></a>
+<a class="wa" id="wa2" href="https://wa.me/972537718200?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%90%D7%9C%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%22%D7%A7%D7%95%D7%A0%D7%99%D7%9D%20%D7%97%D7%9B%D7%9D%20%D7%91%D7%A1%D7%95%D7%A4%D7%A8%22%20%D7%95%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94"><span>שאלה? כתבו לי בוואטסאפ<small>אני עונה בעצמי</small></span><i>לוואטסאפ</i></a>
+</section>
+<footer>אביאל עמירה · @avielife1 · המידע כללי ואינו מחליף ייעוץ רפואי</footer>
+<script>
+(function(){
+  var LOG='https://script.google.com/macros/s/AKfycbxSkxJJ1ODs067IOfDkuosXzKX-pVi2W7uTcWKAS-7YFuh8PW9mrjSS8bNC4SaiRTkP/exec',WA='972537718200',N="קונים חכם בסופר",K="זול";
+  var q={};location.hash.slice(1).split('&').forEach(function(p){var i=p.indexOf('=');if(i>0)q[p.slice(0,i)]=decodeURIComponent(p.slice(i+1))});
+  var vid=Math.random().toString(36).slice(2)+Date.now().toString(36),t0=Date.now();
+  function send(ev,x){var b=JSON.stringify({api:'visit',ev:ev,vid:vid,k:K,r:q.r||'',g:N,src:q.s||'ig',sec:Math.round((Date.now()-t0)/1000),ref:document.referrer.slice(0,80),ua:/iPhone|Android/.test(navigator.userAgent)?'phone':'other',x:x||''});
+    try{navigator.sendBeacon(LOG,new Blob([b],{type:'text/plain'}))}catch(e){}}
+  var T='https://aviel-ig-dm.aviel-ig-dm.workers.dev/t',act=0,dep=0,lastS=-1;
+  function tr(ev,x){var o={ev:ev,vid:vid,u:q.u||'',a:q.a||'',g:N,sec:act,depth:dep};if(x)for(var k in x)o[k]=x[k];
+    try{navigator.sendBeacon(T,new Blob([JSON.stringify(o)],{type:'text/plain'}))}catch(e){}}
+  function dp(){var h=document.documentElement,d=Math.round((scrollY+innerHeight)/Math.max(h.scrollHeight,1)*100);if(d>dep)dep=Math.min(100,d)}
+  var known='';try{known=localStorage.getItem('go_lead')||''}catch(e){}
+  var gate=document.getElementById('gate');
+  if(!known&&q.s!=='app'){gate.hidden=false;document.body.style.overflow='hidden'}
+  var gf=document.getElementById('gf'),gm=document.getElementById('gm'),fN=gf.elements['name'],fP=gf.elements['phone'];
+  gf.onsubmit=function(ev){ev.preventDefault();
+    var nm=fN.value.trim(),ph=fP.value.replace(/[^\d+]/g,'');
+    if(ph.indexOf('+972')===0)ph='0'+ph.slice(4);else if(ph.indexOf('972')===0)ph='0'+ph.slice(3);
+    if(nm.length<2){gm.textContent='צריך שם';fN.focus();return}
+    if(!/^05\d{8}$/.test(ph)){gm.textContent='צריך מספר נייד, למשל 0501234567';fP.focus();return}
+    var lead=JSON.stringify({api:'lead',funnel:'מדריך '+N,name:nm,phone:ph,instagram:'',notes:'מדריך: '+N+' · מילה: '+K+(q.r?' · ריל: '+q.r:'')});
+    try{fetch(LOG,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},keepalive:true,body:lead})}catch(e){}
+    try{localStorage.setItem('go_lead',ph);localStorage.setItem('go_name',nm)}catch(e){}
+    tr('lead',{phone:ph,name:nm});send('lead');gate.hidden=true;document.body.style.overflow='';window.scrollTo(0,0)};
+  send('open');tr('open');
+  addEventListener('scroll',function(){if(gate.hidden)dp()},{passive:true});
+  setInterval(function(){if(document.visibilityState==='visible'&&gate.hidden)act++},1000);
+  setInterval(function(){if(act!==lastS){lastS=act;dp();tr('beat')}},15000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&gate.hidden){dp();tr('beat')}});
+  addEventListener('pagehide',function(){if(gate.hidden){dp();tr('beat')}});
+  addEventListener('pagehide',function(){send('time')});setTimeout(function(){send('time')},30000);
+  document.getElementById('wa2').addEventListener('click',function(){send('wa','bottom')});
+  document.getElementById('call2').addEventListener('click',function(){var p='',n='';try{p=localStorage.getItem('go_lead')||'';n=localStorage.getItem('go_name')||''}catch(e){}
+    this.href='https://aviel112.github.io/sicha/?s=guide#u='+encodeURIComponent(q.u||'')+'&a='+encodeURIComponent(q.a||'')+'&g='+encodeURIComponent(N)+'&p='+encodeURIComponent(p)+'&n='+encodeURIComponent(n);
+    dp();tr('beat');send('call','bottom')});
+})();
+</script></body></html>

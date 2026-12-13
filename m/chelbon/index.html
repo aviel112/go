@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מצעד 20 מקורות החלבון · אביאל עמירה</title><meta name="robots" content="noindex">
+<meta property="og:title" content="מצעד 20 מקורות החלבון"><meta property="og:image" content="https://aviel112.github.io/go/m/c/chelbon-open.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a08;--card:#15130f;--ln:#2a261d;--tx:#f2ede4;--mut:#a69e90;--gold:#e2b04a;--gold2:#f3d58c;--green:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font-family:Heebo,system-ui,sans-serif;color:var(--tx);line-height:1.55;font-size:17px;max-width:680px;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+em{font-style:normal;color:var(--gold)}
+.hero{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px 30px;overflow:hidden}
+.hero .ph{position:absolute;inset:0;background-size:cover}
+.hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,.5) 0,rgba(11,10,8,0) 18%,rgba(11,10,8,0) 42%,rgba(11,10,8,.92) 66%,var(--bg) 84%)}
+.hero>*:not(.ph):not(.sh){position:relative}
+.top{position:absolute!important;top:22px;right:22px;left:22px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold2)}
+h1{font-size:clamp(46px,13vw,76px);line-height:.98;font-weight:900;letter-spacing:-.01em}
+.lead{margin:16px 0 20px;font-size:18px;color:#e4ddd1;max-width:34em}
+.stats{display:flex;gap:10px;margin-bottom:22px}
+.stats div{border:1px solid rgba(226,176,74,.55);border-radius:14px;padding:10px 16px;background:rgba(0,0,0,.35)}
+.stats b{display:block;font-size:28px;font-weight:900;color:var(--gold);line-height:1.05}
+.stats span{font-size:13px;color:#d6cfc3}
+.sign{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1px solid rgba(226,176,74,.35);padding-top:14px}
+.sign b{display:block;font-size:18px}.sign small{color:var(--mut);font-size:13px}
+.sign q{font-size:14px;color:#ece6dc;max-width:58%;text-align:left;quotes:none}
+main{padding:8px 18px 10px}
+h2{font-size:24px;font-weight:900;color:var(--gold);margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--ln)}
+main>p{color:#ddd6ca;margin:0 0 12px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 16px 14px 16px;margin-bottom:10px;display:grid;grid-template-columns:34px 1fr;gap:2px 10px;break-inside:avoid}
+.steps li::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1b1407;font-weight:900;display:grid;place-items:center;font-size:15px;margin-top:2px}
+.steps b{font-size:17.5px}.steps span{color:#d4ccbf;font-size:16px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--ln);border-radius:14px;overflow:hidden;margin-bottom:10px;break-inside:avoid}
+th{font-size:13px;font-weight:500;color:var(--mut);text-align:right;padding:10px 12px;border-bottom:1px solid var(--ln)}
+td{padding:11px 12px;border-bottom:1px solid var(--ln);font-size:15.5px;color:#dcd4c7;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.nw{white-space:nowrap}
+table.c4 th,table.c4 td{padding:9px 8px;font-size:14px}
+table.c5 th,table.c5 td,table.c6 th,table.c6 td{padding:8px 6px;font-size:13px}
+table.c5 td:first-child,table.c6 td:first-child{width:32%}
+td:first-child{color:var(--tx);font-weight:700}
+.check{list-style:none;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:6px 16px}
+.check li{padding:9px 0 9px;border-bottom:1px solid var(--ln);display:flex;gap:12px;align-items:baseline}
+.check li:last-child{border-bottom:0}
+.check li::before{content:"";flex:none;width:15px;height:15px;border:1.5px solid var(--gold);border-radius:4px;transform:translateY(2px)}
+.rec{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px;break-inside:avoid}
+.rec header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.rec h3{font-size:20px;font-weight:900}.rec h3 i{font-style:normal;color:var(--gold);margin-left:8px;font-size:15px}
+.rec .m{display:flex;gap:6px;flex:none}
+.rec .m span{font-size:13px;font-weight:700;border-radius:20px;padding:3px 10px;background:#221e15;color:var(--gold2);white-space:nowrap}
+.rec ul{list-style:none;margin:0 0 8px}.rec ul li{color:#d8d0c3;font-size:15.5px;padding:2px 0}
+.rec ul li::before{content:"· ";color:var(--gold);font-weight:900}
+.rec p{font-size:15.5px;color:#beb6a8;border-top:1px solid var(--ln);padding-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.two div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;break-inside:avoid}
+.two b{display:block;color:var(--gold2);margin-bottom:4px}.two span{color:#d4ccbf;font-size:15.5px}
+.tip{border-right:3px solid var(--gold);background:#17140d;border-radius:10px;padding:12px 14px;color:#d9d1c4;font-size:15.5px;margin:12px 0;break-inside:avoid}
+.week{border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--card);break-inside:avoid}
+.week div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 14px;border-bottom:1px solid var(--ln)}
+.week div:last-child{border-bottom:0}.week b{color:var(--gold2);font-size:15px}.week span{color:#d8d0c3;font-size:15.5px}
+.end{position:relative;margin:40px 0 0;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 22px 28px;overflow:hidden;break-inside:avoid}
+.end .ph{position:absolute;inset:0;background:url(img/end.jpg) 50% 30%/cover}
+.end .sh{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,rgba(11,10,8,.2) 22%,rgba(11,10,8,.55) 48%,rgba(11,10,8,.96) 74%)}
+.end>*:not(.ph):not(.sh){position:relative}
+.end h2{border:0;color:var(--tx);font-size:30px;line-height:1.1;margin:0 0 10px;padding:0}
+.end p{color:#ddd6ca;margin-bottom:18px}
+.wa.call{background:linear-gradient(90deg,#c8963a,#f3d58c);color:#1b1407;margin-bottom:10px}
+.wa{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--green);color:#05301a;text-decoration:none;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;border:0;width:100%;font-family:inherit;cursor:pointer}
+.wa small{display:block;font-weight:500;font-size:13.5px}
+.wa i{font-style:normal;background:#05301a;color:#fff;border-radius:30px;padding:8px 16px;white-space:nowrap;font-size:15px}
+footer{text-align:center;color:#6f685d;font-size:12.5px;padding:22px 18px 34px}
+#gate{position:fixed;inset:0;z-index:9;background:rgba(11,10,8,.97);display:flex;align-items:center;justify-content:center;padding:22px}
+#gate[hidden]{display:none}
+#gate form{width:100%;max-width:400px}
+#gate h2{border:0;margin:0 0 6px;color:var(--tx);font-size:26px}
+#gate p{color:var(--mut);margin-bottom:18px;font-size:15.5px}
+#gate label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+#gate input{width:100%;font:inherit;font-size:18px;color:var(--tx);background:var(--card);border:1px solid #3a3427;border-radius:12px;padding:13px 14px}
+#gate input:focus{outline:2px solid var(--gold);border-color:transparent}
+#gate button{margin-top:18px;width:100%;font:inherit;font-weight:900;font-size:18px;background:var(--gold);color:#1b1407;border:0;border-radius:14px;padding:14px;cursor:pointer}
+#gm{color:#ff9b7d;font-size:14.5px;min-height:20px;margin-top:8px}
+#gate .fine{font-size:12.5px;color:#6f685d;margin-top:12px}
+html.pdf #gate{display:none}
+@page{size:180mm 320mm;margin:0}
+@media print{html,body{background:#0b0a08!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{max-width:none}.hero{min-height:320mm}h2{break-after:avoid}.end{min-height:150mm}}
+</style></head><body>
+<div id="gate" hidden><form id="gf" novalidate>
+  <h2>״מצעד 20 מקורות החלבון״ מוכן</h2><p>רק שם ומספר, ואני פותח לך את המדריך. בלי ספאם.</p>
+  <label for="fN">שם</label><input id="fN" name="name" autocomplete="given-name" required>
+  <label for="fP">נייד</label><input id="fP" name="phone" inputmode="tel" autocomplete="tel" placeholder="0501234567" required dir="ltr">
+  <div id="gm" role="alert"></div><button>לפתוח את המדריך</button>
+  <p class="fine">הפרטים מגיעים רק אליי, אביאל.</p></form></div>
+<header class="hero"><div class="ph" style="background-image:url(img/chelbon-h.jpg);background-position:50% 35%"></div><div class="sh"></div>
+<div class="top"><span>AVIEL · המדריך</span><span>2026</span></div>
+<h1>מצעד<br>החלבון.</h1><p class="lead">דירוג מדעי פשוט למתחילים לפי תקן DIAAS: מה באמת בונה שריר, ואיך להשיג את זה הכי בקלות בסופר. מאכלים מוכרים, בלי תסבוכות.</p>
+<div class="stats"><div><b>20</b><span>מקורות חלבון מהסופר</span></div><div><b>1.6-2.2</b><span>גרם לק״ג גוף רזה ביום</span></div></div>
+<div class="sign"><div><b>אביאל עמירה</b><small>@avielife1 · מאמן כושר · WNBF Pro</small></div><q>״לא כל גרם חלבון שכתוב על האריזה מגיע לשריר. אני בוחר לפי מה שנספג.״</q></div></header>
+<main><h2>למה המספר על האריזה מבלבל</h2><p>אם כתוב על מוצר 30 גרם חלבון, זה לא אומר שהשריר שלכם קיבל 30 גרם. מדד ה-DIAAS בודק כמה חלבון נספג נטו.</p><ol class="steps"><li><b>ספיגה ישירה לשריר</b><span>המדד בודק בדיוק מה הגוף מסוגל לקלוט, במקום מה שנפלט החוצה במערכת העיכול. מקסימום תוצאות מכל ביס.</span></li><li><b>חלבון מלא ושלם</b><span>מבטיח שכל אבני הבניין הנחוצות להתאוששות שריר קיימות בכמות מספקת. התאוששות מהירה מאימונים.</span></li><li><b>ציון מעל 100%</b><span>המזונות המובילים מגיעים ל-115% עד 135%, ניצולת גבוהה במיוחד בגוף. יתרון אדיר למתאמן מתחיל.</span></li></ol><p>ועכשיו המצעד: 20 המאכלים הזמינים בישראל, מקומות 1 עד 20, ולכל אחד 2 מוצרי מדף מומלצים.</p><h2>צמרת הספיגה העולמית</h2><p>מקומות 1 עד 5: אבקות WHEY, משקאות PRO וחלב. ציון ספיגה 1.18 עד 1.35.</p><table class="c3"><thead><tr><th>מאכל</th><th>ציון</th><th>מוצרי מדף מומלצים</th></tr></thead><tbody><tr><td>1. אבקת WHEY איזולט</td><td><span class="nw">1.35</span></td><td>אבקת WHEY Isolate בטעמים, או אבקת WHEY Clear (משקה צלול וקל)</td></tr><tr><td>2. אבקת WHEY קלאסית</td><td><span class="nw">1.25</span></td><td>חלבון מי גבינה מרוכז (Whey Concentrate), או תערובת חלבון WHEY Blend סטנדרטית</td></tr><tr><td>3. מעדני ומשקאות PRO</td><td><span class="nw">1.22</span></td><td>גביע דנונה PRO / מולר אקטיב (20 ג׳ חלבון), או בקבוק משקה חלבון GO / PRO (25 עד 32 ג׳ חלבון)</td></tr><tr><td>4. חלב פרה מועשר</td><td><span class="nw">1.20</span></td><td>קרטון חלב תנובה GO מועשר בחלבון, או חלב פרה קלאסי 1% / 3% שומן</td></tr><tr><td>5. אבקת קזאין (חלבון לילה)</td><td><span class="nw">1.18</span></td><td>אבקת מיסלר קזאין (Micellar Casein), או תערובת חלבון לילה מושהה לשחרור איטי</td></tr></tbody></table><p class="tip">יתרון למתחילים: שייק או מעדן PRO סוגרים 25 עד 30 גרם חלבון סופר-איכותי ב-30 שניות.</p><h2>עמודי התווך של כל מתאמן</h2><p>מקומות 6 עד 10: קוטג׳, ביצים, בקר, יוגורט יווני ועוף. ציון ספיגה 1.08 עד 1.15.</p><table class="c3"><thead><tr><th>מאכל</th><th>ציון</th><th>מוצרי מדף מומלצים</th></tr></thead><tbody><tr><td>6. קוטג׳ וגבינות רזות</td><td><span class="nw">1.15</span></td><td>גביע גבינת קוטג׳ 3% / 5%, או גביע גבינה לבנה 5% / ריקוטה רזה</td></tr><tr><td>7. ביצים מבושלות שלמות</td><td><span class="nw">1.13</span></td><td>תבנית ביצים רגילות (L / XL), או מארז ביצים מועשרות באומגה 3</td></tr><tr><td><span class="nw">8. בשר בקר רזה</span></td><td><span class="nw">1.12</span></td><td>בשר בקר טחון 5% שומן מהקצבייה, או נתח שייטל / סינטה / כתף בקר (מס׳ 4)</td></tr><tr><td>9. יוגורט יווני ומשקאות ביו</td><td><span class="nw">1.12</span></td><td>גביע יוגורט יווני אותנטי 0% עד 5% שומן, או בקבוק משקה יוגורט ביו מועשר בחלבון</td></tr><tr><td><span class="nw">10. חזה עוף</span></td><td><span class="nw">1.08</span></td><td>פילה חזה עוף טרי ונקי, או חזה עוף דק פרוס (שניצל נקי)</td></tr></tbody></table><p class="tip">טיפ חשוב: בישול מלא של ביצים מכפיל את אחוז ספיגת החלבון בגוף לעומת ביצה לא מבושלת.</p><h2>דגים, הודו וגבינות קשות</h2><p>מקומות 11 עד 15: סלמון, טונה, הודו, חלבון ביצה וצהובה 9%. ציון ספיגה 1.05 עד 1.08.</p><table class="c3"><thead><tr><th>מאכל</th><th>ציון</th><th>מוצרי מדף מומלצים</th></tr></thead><tbody><tr><td><span class="nw">11. פילה סלמון</span></td><td><span class="nw">1.08</span></td><td>נתח פילה סלמון טרי / קפוא בוואקום, או מארז סלמון מעושן נורווגי פרוס</td></tr><tr><td><span class="nw">12. קופסת טונה</span></td><td><span class="nw">1.07</span></td><td>שימורי טונה בהירה במים (26 עד 28 ג׳ חלבון), או סטייק פילה טונה אדומה טרי / קפוא</td></tr><tr><td>13. חזה הודו / פסטרמה דלה</td><td><span class="nw">1.06</span></td><td>נתח חזה הודו נקבה טרי, או פסטרמה הודו דלת שומן 1% עד 2%</td></tr><tr><td>14. חלבון ביצה (ללא חלמון)</td><td><span class="nw">1.05</span></td><td>קרטון חלבון ביצה נוזלי מפוסטר, או חלבוני ביצה מופרדים מביצים רגילות</td></tr><tr><td>15. גבינה צהובה 9% / פרמז׳ן</td><td><span class="nw">1.05</span></td><td>פרוסות גבינה צהובה 9% (עמק לייט / נעם), או גבינת פרמז׳ן איטלקית מגוררת</td></tr></tbody></table><p class="tip">סלמון וטונה מספקים גם אומגה 3, שמונעת כאבי שרירים דחויים (DOMS) אחרי אימונים קשים.</p><h2>דג לבן ומקורות צמחיים</h2><p>מקומות 16 עד 20, מקורות נגישים: אמנון, טופו, אדממה וסויה. ציון ספיגה 0.80 עד 1.02.</p><table class="c3"><thead><tr><th>מאכל</th><th>ציון</th><th>מוצרי מדף מומלצים</th></tr></thead><tbody><tr><td>16. דג אמנון / מושט / דניס</td><td><span class="nw">1.02</span></td><td>פילה דג אמנון (מושט) טרי / קפוא, או פילה דניס / לברק טרי מנוקה</td></tr><tr><td>17. שבבי סויה / אבקת סויה</td><td><span class="nw">0.90</span></td><td>שקית שבבי סויה יבשים (טקסטורט), או אבקת חלבון סויה מבודד טבעונית (Soy Isolate)</td></tr><tr><td>18. מג׳דרה / אפונה ואורז</td><td><span class="nw">0.85</span></td><td>שילוב עדשים ירוקות / חומות עם אורז מלא, או תערובת אבקת חלבון צמחי (אפונה + אורז)</td></tr><tr><td>19. אבקת אפונה / ביונד</td><td><span class="nw">0.82</span></td><td>אבקת חלבון אפונה מבודדת (Pea Protein), או מארז קציצות המבורגר ביונד / רידיפיין</td></tr><tr><td>20. טופו קשה ושקית אדממה</td><td><span class="nw">0.80</span></td><td>חבילת טופו במרקם קשה, או שקית פולי אדממה קפואה</td></tr></tbody></table><p class="tip">לצמחונים ולטבעונים: שילוב של דגן (אורז) עם קטנייה (עדשים או אפונה) משלים חלבון מלא עם ספיגה טובה.</p><h2>כמה חלבון באמת צריך כל יום</h2><p>לא כולם צריכים 200 גרם. היעד המדעי המדויק הוא 1.6 עד 2.2 גרם לכל ק״ג משקל גוף רזה, כלומר משקל הגוף פחות אחוז השומן. ככה הכמות מותאמת לשריר בלבד.</p><table class="c3"><thead><tr><th>משקל רזה</th><th>חלבון ביום</th><th>בקצרה</th></tr></thead><tbody><tr><td><span class="nw">60 ק״ג</span></td><td><span class="nw">100-130 גרם</span></td><td>סגירה קלילה ומהירה ביום רגיל</td></tr><tr><td><span class="nw">75 ק״ג</span></td><td><span class="nw">125-165 גרם</span></td><td>אידיאלי לבניית מסת שריר נקייה</td></tr><tr><td><span class="nw">90 ק״ג</span></td><td><span class="nw">150-200 גרם</span></td><td>למתאמנים מתקדמים וכבדים</td></tr></tbody></table><h2>דוגמאות לפי משקל רזה</h2><div class="week"><div><b>60 ק״ג</b><span>3 ביצים קשות (21 ג׳), 150 ג׳ חזה עוף בנינג׳ה (45 ג׳), גביע מעדן PRO מהסופר (20 ג׳) וגביע קוטג׳ לארוחת ערב (28 ג׳).</span></div><div><b>75 ק״ג</b><span>3 ביצים וכוס חלב GO מועשר (35 ג׳), 200 ג׳ שייטל / טחון 5% / חזה עוף (60 ג׳), קופסת טונה במים (26 ג׳) וגביע קוטג׳ או גבינה לבנה 5% (25 עד 28 ג׳).</span></div><div><b>90 ק״ג</b><span>שייק חלבון WHEY עם חלב GO (40 ג׳), 250 ג׳ שייטל / כתף בקר רזה (75 ג׳), טונה במים ו-3 פרוסות צהובה 9% (50 ג׳) וגביע קוטג׳ מלא לפני השינה (28 ג׳).</span></div></div><p class="tip">כלל הברזל: כשבוחרים מאכלים מראש הטבלה (מעל 100% ספיגה), משיגים יותר תוצאות עם פחות עומס על הקיבה.</p></main>
+<section class="end"><div class="ph"></div><div class="sh"></div>
+<h2>רוצים שזה יקרה מהר יותר?</h2>
+<p>אני לא מאמן מהצד. באימון אחד על אחד אני מתאמן איתך, סט מול סט, ובונה איתך תפריט ותוכנית לפי המטרה שלך.</p>
+<a class="wa call" id="call2" href="https://aviel112.github.io/sicha/?s=guide"><span>שיחת התאמה של רבע שעה<small>4 שאלות קצרות, ואני חוזר אליך בטלפון</small></span><i>לקביעה</i></a>
+<a class="wa" id="wa2" href="https://wa.me/972537718200?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%90%D7%9C%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%22%D7%9E%D7%A6%D7%A2%D7%93%2020%20%D7%9E%D7%A7%D7%95%D7%A8%D7%95%D7%AA%20%D7%94%D7%97%D7%9C%D7%91%D7%95%D7%9F%22%20%D7%95%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94"><span>שאלה? כתבו לי בוואטסאפ<small>אני עונה בעצמי</small></span><i>לוואטסאפ</i></a>
+</section>
+<footer>אביאל עמירה · @avielife1 · המידע כללי ואינו מחליף ייעוץ רפואי</footer>
+<script>
+(function(){
+  var LOG='https://script.google.com/macros/s/AKfycbxSkxJJ1ODs067IOfDkuosXzKX-pVi2W7uTcWKAS-7YFuh8PW9mrjSS8bNC4SaiRTkP/exec',WA='972537718200',N="מצעד 20 מקורות החלבון",K="חלבון";
+  var q={};location.hash.slice(1).split('&').forEach(function(p){var i=p.indexOf('=');if(i>0)q[p.slice(0,i)]=decodeURIComponent(p.slice(i+1))});
+  var vid=Math.random().toString(36).slice(2)+Date.now().toString(36),t0=Date.now();
+  function send(ev,x){var b=JSON.stringify({api:'visit',ev:ev,vid:vid,k:K,r:q.r||'',g:N,src:q.s||'ig',sec:Math.round((Date.now()-t0)/1000),ref:document.referrer.slice(0,80),ua:/iPhone|Android/.test(navigator.userAgent)?'phone':'other',x:x||''});
+    try{navigator.sendBeacon(LOG,new Blob([b],{type:'text/plain'}))}catch(e){}}
+  var T='https://aviel-ig-dm.aviel-ig-dm.workers.dev/t',act=0,dep=0,lastS=-1;
+  function tr(ev,x){var o={ev:ev,vid:vid,u:q.u||'',a:q.a||'',g:N,sec:act,depth:dep};if(x)for(var k in x)o[k]=x[k];
+    try{navigator.sendBeacon(T,new Blob([JSON.stringify(o)],{type:'text/plain'}))}catch(e){}}
+  function dp(){var h=document.documentElement,d=Math.round((scrollY+innerHeight)/Math.max(h.scrollHeight,1)*100);if(d>dep)dep=Math.min(100,d)}
+  var known='';try{known=localStorage.getItem('go_lead')||''}catch(e){}
+  var gate=document.getElementById('gate');
+  if(!known&&q.s!=='app'){gate.hidden=false;document.body.style.overflow='hidden'}
+  var gf=document.getElementById('gf'),gm=document.getElementById('gm'),fN=gf.elements['name'],fP=gf.elements['phone'];
+  gf.onsubmit=function(ev){ev.preventDefault();
+    var nm=fN.value.trim(),ph=fP.value.replace(/[^\d+]/g,'');
+    if(ph.indexOf('+972')===0)ph='0'+ph.slice(4);else if(ph.indexOf('972')===0)ph='0'+ph.slice(3);
+    if(nm.length<2){gm.textContent='צריך שם';fN.focus();return}
+    if(!/^05\d{8}$/.test(ph)){gm.textContent='צריך מספר נייד, למשל 0501234567';fP.focus();return}
+    var lead=JSON.stringify({api:'lead',funnel:'מדריך '+N,name:nm,phone:ph,instagram:'',notes:'מדריך: '+N+' · מילה: '+K+(q.r?' · ריל: '+q.r:'')});
+    try{fetch(LOG,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},keepalive:true,body:lead})}catch(e){}
+    try{localStorage.setItem('go_lead',ph);localStorage.setItem('go_name',nm)}catch(e){}
+    tr('lead',{phone:ph,name:nm});send('lead');gate.hidden=true;document.body.style.overflow='';window.scrollTo(0,0)};
+  send('open');tr('open');
+  addEventListener('scroll',function(){if(gate.hidden)dp()},{passive:true});
+  setInterval(function(){if(document.visibilityState==='visible'&&gate.hidden)act++},1000);
+  setInterval(function(){if(act!==lastS){lastS=act;dp();tr('beat')}},15000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&gate.hidden){dp();tr('beat')}});
+  addEventListener('pagehide',function(){if(gate.hidden){dp();tr('beat')}});
+  addEventListener('pagehide',function(){send('time')});setTimeout(function(){send('time')},30000);
+  document.getElementById('wa2').addEventListener('click',function(){send('wa','bottom')});
+  document.getElementById('call2').addEventListener('click',function(){var p='',n='';try{p=localStorage.getItem('go_lead')||'';n=localStorage.getItem('go_name')||''}catch(e){}
+    this.href='https://aviel112.github.io/sicha/?s=guide#u='+encodeURIComponent(q.u||'')+'&a='+encodeURIComponent(q.a||'')+'&g='+encodeURIComponent(N)+'&p='+encodeURIComponent(p)+'&n='+encodeURIComponent(n);
+    dp();tr('beat');send('call','bottom')});
+})();
+</script></body></html>
