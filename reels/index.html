@@ -444,6 +444,10 @@ footer{color:var(--dim);font-size:13px;border-top:1px solid var(--line);padding-
 .vtop .why{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut);margin-top:4px}
 .vtop .why b{color:var(--fg);font-weight:600}
 .vtop .v{text-align:left;font-size:20px;font-weight:650}.vtop .v small{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.stT{display:grid;gap:8px;margin-top:12px}.stR{display:grid;grid-template-columns:14px minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stR.h{background:none;border:0;padding:0 14px;color:var(--dim);font-size:12px}.stR i{width:12px;height:12px;border-radius:50%;display:block}.stR i.good{background:#2a9a63}.stR i.ok{background:#d0b47c}.stR i.bad{background:#c4554d}.stR i.early{background:#55555c}
+.stR b{display:block;font-size:15px}.stR small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.stR .n{font-size:17px;font-weight:700;text-align:center}.stR .n span{display:block;font-size:11px;color:var(--dim);font-weight:400}
+@media(max-width:600px){.stR{grid-template-columns:12px minmax(0,1.5fr) repeat(3,minmax(0,.8fr));gap:6px;padding:10px}.stR .n{font-size:14px}.stR b{font-size:14px}}
 .hrTop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
 .hrTop div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.hrTop div:first-child{border-color:var(--gold);background:var(--goldbg)}
 .hrTop b{display:block;font-size:13px;color:var(--mut);font-weight:600}.hrTop strong{display:block;font-size:20px;margin:4px 0 2px}.hrTop span{font-size:13px;color:var(--mut)}
@@ -733,6 +737,12 @@ header.top{padding:calc(26px + env(safe-area-inset-top)) 0 18px;display:flex;fle
     <dl class="strip" id="strip"></dl>
     <p class="howto">"ריל טיפוסי" = כמה צפיות מקבל ריל רגיל אצלך. ריל אחד שהתפוצץ לא מקלקל את המספר.</p>
     <div class="ins" id="ins"></div>
+    <section id="stSec" style="display:none">
+      <h2>איזו סדרה עובדת</h2>
+      <p class="sub" id="stSub"></p>
+      <div class="stT" id="stT" role="table" aria-label="סדרות לפי כמה הן עובדות"></div>
+      <p class="howto hrNote">צפיות = כמה צפיות מקבל בדרך כלל פרק של הסדרה (פוסט רגיל, בלי טריילים). ירוק = יותר מריל רגיל שלך, צהוב = בערך כמוהו, אדום = פחות. "עוד מוקדם" = פחות משני פרקים.</p>
+    </section>
     <section id="hrSec" style="display:none">
       <h2>מתי להעלות</h2>
       <p class="sub" id="hrSub"></p>
@@ -1485,6 +1495,10 @@ if(localStorage.getItem(K)!==OK&&sessionStorage.getItem(K)!==OK&&location.protoc
 function hoursDraw(){const D=window.DATA||{},H=D.hours,$=q=>document.querySelector(q);if(!H||!H.cells)return;
   const e=t=>String(t==null?'':t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),k=n=>n==null?'–':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,'')+'K':String(n);
   $('#hrSec').style.display='';$('#wkcSec').style.display='';
+  const S=D.stable;if(S&&S.rows&&S.rows.length){$('#stSec').style.display='';
+    $('#stSub').textContent=`ריל רגיל שלך מקבל בדרך כלל ${k(S.base)} צפיות. ככה כל סדרה עומדת מולו.`;
+    const dm=s=>s?s.slice(8,10)+'.'+s.slice(5,7):'';
+    $('#stT').innerHTML='<div class="stR h" role="row"><span></span><span>סדרה</span><span class="n">אינסטגרם</span><span class="n">יוטיוב</span><span class="n">שיתופים ושמירות</span></div>'+S.rows.map(r=>`<div class="stR" role="row"><i class="${r.verdict}" aria-hidden="true"></i><div><b>${e(r.name)}</b><small>${e(r.why)}${r.next?' · הבא '+dm(r.next):''}</small></div><div class="n">${r.ig==null?'–':k(r.ig)}<span>${r.ep} פרקים</span></div><div class="n">${r.yt==null?'–':k(r.yt)}<span>${r.ytn} פרקים</span></div><div class="n">${r.eng==null?'–':r.eng}<span>לפרק</span></div></div>`).join('');}
   $('#hrSub').textContent=`פוסט רגיל טיפוסי אצלך מקבל ${k(H.base)} צפיות. ככה זה מתחלק לפי יום ושעה (${H.n} פוסטים, מעודכן ${H.at}).`;
   $('#hrTop').innerHTML=(H.top||[]).map((t,i)=>`<div><b>${i?'מקום '+(i+1):'הכי טוב'}</b><strong>${e(t.day)} ${e(t.block)}</strong><span>${k(t.med)} צפיות בדרך כלל · ${t.n} פוסטים${H.base?' · פי '+(t.med/H.base).toFixed(1):''}</span></div>`).join('');
   const ok=H.cells.flat().filter(c=>c.n>=3).map(c=>c.med),lo=Math.min(...ok),hi=Math.max(...ok),top=new Set((H.top||[]).map(t=>t.d+'-'+t.b));
