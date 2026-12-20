@@ -1501,13 +1501,13 @@ function shorts(){
   const t=new Date().toISOString().slice(0,10),dd=d=>(+d.slice(8,10))+'.'+(+d.slice(5,7)),wdn=d=>new Date(d+'T12:00').toLocaleDateString('he-IL',{weekday:'short'});
   const up=L.filter(x=>x.st==='done').length,next=L.find(x=>x.st!=='done');
   $('#shSub').textContent=L.length?`${L.length} סרטונים שקטים בסגנון אדווה, טרייל אחד כל יום ב-13:00 דרך Muse עם שיר. עלו ${up}, נשארו ${L.length-up}. נגמר ב-${dd(L[L.length-1].date)}. טרייל שעובר 1,000 צפיות משתפים לפרופיל.`:'אין כרגע ריילס קצרים בתוכנית.';
-  const ST=x=>x.st==='done'?(x.views>=1000?['win',`${nf.format(x.views)} · לשתף לפרופיל`]:['done',x.views!=null?nf.format(x.views)+' צפיות':'עלה']):x.st==='held'?['held','לא עלה']:x.st==='drive'?['drive','בדרייב, מחכה ל"כן"']:['','בתור'];
+  const ST=x=>x.st==='done'?(x.views>=1000?['win',`${nf.format(x.views)} · לשתף לפרופיל`]:['done',x.views!=null?nf.format(x.views)+' צפיות':'עלה']):x.st==='held'?['held','לא עלה']:x.st==='muse'?['done','מתוזמן אצל Muse']:x.st==='drive'?['drive','בדרייב, מחכה ל"כן"']:['','בתור'];
   let wk='',h='';
   for(const x of L){
     const w=Math.floor((new Date(x.date)-new Date(L[0].date))/6048e5);
     if(w+''!==wk){wk=w+'';h+=`<div class="shW">שבוע ${w+1}</div>`}
     const [c,lbl]=ST(x);
-    h+=`<div class="shR${x.date===t?' today':''}"><span class="n">${x.n}</span><span class="ph" ${bg(x.cover)}></span><span><b>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}</b><small>${x.kw?'כתבו "'+esc(x.kw)+'"':''}${x.why?' · '+esc(x.why):''}</small></span><span class="w">${x.date===t?'<b>היום</b>':wdn(x.date)+' '+dd(x.date)}<br><small>${x.time}</small></span><span class="p ${c}">${lbl}</span></div>`;
+    h+=`<div class="shR${x.date===t?' today':''}"><span class="n">${x.n}</span><span class="ph" ${bg(x.cover)}></span><span><b>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}</b><small>${x.kw?'כתבו "'+esc(x.kw)+'"':''}${x.why?' · '+esc(x.why):''}${x.ms&&x.st!=='done'?' · '+esc(x.ms):''}</small></span><span class="w">${x.date===t?'<b>היום</b>':wdn(x.date)+' '+dd(x.date)}<br><small>${x.time}</small></span><span class="p ${c}">${lbl}</span></div>`;
   }
   el.innerHTML=h;if(window.lazy)lazy();
 }
