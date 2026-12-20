@@ -679,6 +679,18 @@ header.top{padding:calc(26px + env(safe-area-inset-top)) 0 18px;display:flex;fle
 .cx-big{font-size:30px;font-weight:700;margin:8px 0 2px;font-variant-numeric:tabular-nums}.cx-mg small{color:var(--mut);font-size:13px}
 .cx-mg ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}.cx-mg li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--mut)}.cx-mg li span:last-child{font-variant-numeric:tabular-nums;color:var(--fg)}
 @media(max-width:900px){.cx-mu{grid-template-columns:1fr}.cx-row{grid-template-columns:1fr}.cx-pl{grid-template-columns:repeat(2,minmax(0,1fr))}.cx-act{min-width:0}}
+.shL{display:flex;flex-direction:column;gap:2px}
+.shW{font-size:13px;color:var(--mut);margin:18px 0 6px;font-weight:600}
+.shR{display:grid;grid-template-columns:34px 44px 1fr auto auto;gap:12px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line)}
+.shR .n{color:var(--dim);font-variant-numeric:tabular-nums;font-size:14px;text-align:center}
+.shR .ph{width:44px;height:70px;border-radius:8px;background:var(--line) center/cover}
+.shR b{display:block;font-size:15px;font-weight:600}
+.shR small{color:var(--mut);font-size:13px}
+.shR .w{font-size:13px;color:var(--mut);text-align:end;white-space:nowrap}
+.shR .p{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;background:var(--line);color:var(--mut)}
+.shR .p.drive{background:#2b3a52;color:#9cc2ff}.shR .p.done{background:#1f3b2e;color:#7fd8a8}.shR .p.held{background:#4a2420;color:#ff9b8f}.shR .p.win{background:#4a3b12;color:#ffd166}
+.shR.today{background:var(--panel);border-radius:10px}
+@media (max-width:640px){.shR{grid-template-columns:26px 40px 1fr auto}.shR .w{grid-column:3}.shR .p{grid-row:1/3;grid-column:4}}
 </style>
 </head>
 <body>
@@ -709,6 +721,7 @@ header.top{padding:calc(26px + env(safe-area-inset-top)) 0 18px;display:flex;fle
       <button role="tab" data-t="home" aria-selected="true">היום</button>
       <button role="tab" data-t="over" aria-selected="false">סקירה</button>
       <button role="tab" data-t="next" aria-selected="false">מה עולה</button>
+      <button role="tab" data-t="shorts" aria-selected="false">ריילס קצרים</button>
       <button role="tab" data-t="ctrl" aria-selected="false">שליטה</button>
       <button role="tab" data-t="why" aria-selected="false">למה זה עבד</button>
       <button role="tab" data-t="plat" aria-selected="false">פלטפורמות</button>
@@ -875,6 +888,10 @@ header.top{padding:calc(26px + env(safe-area-inset-top)) 0 18px;display:flex;fle
     <section id="ctrlSec"><p class="cx-note">טוען…</p></section>
   </div>
 
+  <div class="panel" data-p="shorts" role="tabpanel" hidden>
+    <section id="shSec"><h2>ריילס קצרים</h2><p class="sub" id="shSub"></p><div class="shL" id="shL"></div></section>
+  </div>
+
   <div class="panel" data-p="ads" role="tabpanel" hidden>
     <section id="adsSec"></section>
   </div>
@@ -891,6 +908,7 @@ header.top{padding:calc(26px + env(safe-area-inset-top)) 0 18px;display:flex;fle
 <dialog id="moreD" class="bs"><div class="bsw"><i class="grab"></i>
   <button data-t="why">למה זה עבד<small>מה משותף לרילס החזקים</small></button>
   <button data-t="plat">פלטפורמות<small>אינסטגרם, יוטיוב וטיקטוק זה מול זה</small></button>
+  <button data-t="shorts">ריילס קצרים<small>הסדר של סרטוני אדווה, טרייל ביום</small></button>
   <button data-t="ads">ממומן<small>קידומים וכמה הם עלו</small></button>
   <button data-t="ctrl">שליטה<small>מה עולה לבד ומה עצור</small></button>
   <button data-find="1">חיפוש ריל<small>לפי מילה, סדרה או תאריך</small></button>
@@ -1478,6 +1496,22 @@ try{scoreAll()}catch(e){console.error('score',e)}
 if(![...$('#plat').querySelectorAll('button')].some(b=>b.dataset.p===plat))plat='ig';
 $('#per').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.d===per));$('#plat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===plat));
 try{home()}catch(e){console.error('home',e)}try{finder()}catch(e){console.error('find',e)}
+function shorts(){
+  const L=(window.DATA||{}).shorts||[],el=$('#shL');if(!el)return;
+  const t=new Date().toISOString().slice(0,10),dd=d=>(+d.slice(8,10))+'.'+(+d.slice(5,7)),wdn=d=>new Date(d+'T12:00').toLocaleDateString('he-IL',{weekday:'short'});
+  const up=L.filter(x=>x.st==='done').length,next=L.find(x=>x.st!=='done');
+  $('#shSub').textContent=L.length?`${L.length} סרטונים שקטים בסגנון אדווה, טרייל אחד כל יום ב-13:00 דרך Muse עם שיר. עלו ${up}, נשארו ${L.length-up}. נגמר ב-${dd(L[L.length-1].date)}. טרייל שעובר 1,000 צפיות משתפים לפרופיל.`:'אין כרגע ריילס קצרים בתוכנית.';
+  const ST=x=>x.st==='done'?(x.views>=1000?['win',`${nf.format(x.views)} · לשתף לפרופיל`]:['done',x.views!=null?nf.format(x.views)+' צפיות':'עלה']):x.st==='held'?['held','לא עלה']:x.st==='drive'?['drive','בדרייב, מחכה ל"כן"']:['','בתור'];
+  let wk='',h='';
+  for(const x of L){
+    const w=Math.floor((new Date(x.date)-new Date(L[0].date))/6048e5);
+    if(w+''!==wk){wk=w+'';h+=`<div class="shW">שבוע ${w+1}</div>`}
+    const [c,lbl]=ST(x);
+    h+=`<div class="shR${x.date===t?' today':''}"><span class="n">${x.n}</span><span class="ph" ${bg(x.cover)}></span><span><b>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}</b><small>${x.kw?'כתבו "'+esc(x.kw)+'"':''}${x.why?' · '+esc(x.why):''}</small></span><span class="w">${x.date===t?'<b>היום</b>':wdn(x.date)+' '+dd(x.date)}<br><small>${x.time}</small></span><span class="p ${c}">${lbl}</span></div>`;
+  }
+  el.innerHTML=h;if(window.lazy)lazy();
+}
+try{shorts()}catch(e){console.error('shorts',e)}
 chips();try{grow()}catch(e){console.error('grow',e)}plats();schedule();try{cross()}catch(e){console.error(e)}render();yt();tt();railNav();try{hoursDraw()}catch(e){console.error('hours',e)}try{weekly()}catch(e){console.error(e)}
 try{extra(D)}catch(e){console.error(e)}
 }
@@ -1537,7 +1571,7 @@ window.lazy=function(){document.querySelectorAll('[data-bg]:not([data-lz])').for
 let raf=0;new MutationObserver(()=>{if(!raf)raf=setTimeout(()=>{raf=0;lazy()},40)}).observe(document.body,{childList:true,subtree:true});
 
 // tabs
-const TABS=['home','over','next','ctrl','why','plat','all','ads'],CTL={over:1,why:1,plat:1,all:1},MORE={why:1,plat:1,ads:1,ctrl:1},TN={home:'מה עלה',next:'מה עולה',over:'סקירה',all:'כל הרילס',why:'למה זה עבד',plat:'פלטפורמות',ads:'ממומן',ctrl:'שליטה'};
+const TABS=['home','over','next','shorts','ctrl','why','plat','all','ads'],CTL={over:1,why:1,plat:1,all:1},MORE={why:1,plat:1,ads:1,ctrl:1,shorts:1},TN={shorts:'ריילס קצרים',home:'מה עלה',next:'מה עולה',over:'סקירה',all:'כל הרילס',why:'למה זה עבד',plat:'פלטפורמות',ads:'ממומן',ctrl:'שליטה'};
 function tab(t,push){
   if(!TABS.includes(t))t='home';
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
