@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>19 תרגילים, דגש אחד לכל אחד · אביאל עמירה</title><meta name="robots" content="noindex">
+<meta property="og:title" content="19 תרגילים, דגש אחד לכל אחד"><meta property="og:image" content="https://aviel112.github.io/go/m/c/targilim-open.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a08;--card:#15130f;--ln:#2a261d;--tx:#f2ede4;--mut:#a69e90;--gold:#e2b04a;--gold2:#f3d58c;--green:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font-family:Heebo,system-ui,sans-serif;color:var(--tx);line-height:1.55;font-size:17px;max-width:680px;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+em{font-style:normal;color:var(--gold)}
+.hero{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px 30px;overflow:hidden}
+.hero .ph{position:absolute;inset:0;background-size:cover}
+.hero .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,8,.5) 0,rgba(11,10,8,0) 18%,rgba(11,10,8,0) 42%,rgba(11,10,8,.92) 66%,var(--bg) 84%)}
+.hero>*:not(.ph):not(.sh){position:relative}
+.top{position:absolute!important;top:22px;right:22px;left:22px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold2)}
+h1{font-size:clamp(46px,13vw,76px);line-height:.98;font-weight:900;letter-spacing:-.01em}
+.lead{margin:16px 0 20px;font-size:18px;color:#e4ddd1;max-width:34em}
+.stats{display:flex;gap:10px;margin-bottom:22px}
+.stats div{border:1px solid rgba(226,176,74,.55);border-radius:14px;padding:10px 16px;background:rgba(0,0,0,.35)}
+.stats b{display:block;font-size:28px;font-weight:900;color:var(--gold);line-height:1.05}
+.stats span{font-size:13px;color:#d6cfc3}
+.sign{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1px solid rgba(226,176,74,.35);padding-top:14px}
+.sign b{display:block;font-size:18px}.sign small{color:var(--mut);font-size:13px}
+.sign q{font-size:14px;color:#ece6dc;max-width:58%;text-align:left;quotes:none}
+main{padding:8px 18px 10px}
+h2{font-size:24px;font-weight:900;color:var(--gold);margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--ln)}
+main>p{color:#ddd6ca;margin:0 0 12px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 16px 14px 16px;margin-bottom:10px;display:grid;grid-template-columns:34px 1fr;gap:2px 10px;break-inside:avoid}
+.steps li::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1b1407;font-weight:900;display:grid;place-items:center;font-size:15px;margin-top:2px}
+.steps b{font-size:17.5px}.steps span{color:#d4ccbf;font-size:16px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--ln);border-radius:14px;overflow:hidden;margin-bottom:10px;break-inside:avoid}
+th{font-size:13px;font-weight:500;color:var(--mut);text-align:right;padding:10px 12px;border-bottom:1px solid var(--ln)}
+td{padding:11px 12px;border-bottom:1px solid var(--ln);font-size:15.5px;color:#dcd4c7;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.nw{white-space:nowrap}
+table.c4 th,table.c4 td{padding:9px 8px;font-size:14px}
+table.c5 th,table.c5 td,table.c6 th,table.c6 td{padding:8px 6px;font-size:13px}
+table.c5 td:first-child,table.c6 td:first-child{width:32%}
+td:first-child{color:var(--tx);font-weight:700}
+.check{list-style:none;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:6px 16px}
+.check li{padding:9px 0 9px;border-bottom:1px solid var(--ln);display:flex;gap:12px;align-items:baseline}
+.check li:last-child{border-bottom:0}
+.check li::before{content:"";flex:none;width:15px;height:15px;border:1.5px solid var(--gold);border-radius:4px;transform:translateY(2px)}
+.rec{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px;break-inside:avoid}
+.rec header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.rec h3{font-size:20px;font-weight:900}.rec h3 i{font-style:normal;color:var(--gold);margin-left:8px;font-size:15px}
+.rec .m{display:flex;gap:6px;flex:none}
+.rec .m span{font-size:13px;font-weight:700;border-radius:20px;padding:3px 10px;background:#221e15;color:var(--gold2);white-space:nowrap}
+.rec ul{list-style:none;margin:0 0 8px}.rec ul li{color:#d8d0c3;font-size:15.5px;padding:2px 0}
+.rec ul li::before{content:"· ";color:var(--gold);font-weight:900}
+.rec p{font-size:15.5px;color:#beb6a8;border-top:1px solid var(--ln);padding-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.two div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;break-inside:avoid}
+.two b{display:block;color:var(--gold2);margin-bottom:4px}.two span{color:#d4ccbf;font-size:15.5px}
+.links{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:13px 15px;color:var(--tx);text-decoration:none}.links a span{color:var(--gold);font-size:14.5px;white-space:nowrap}
+.tip{border-right:3px solid var(--gold);background:#17140d;border-radius:10px;padding:12px 14px;color:#d9d1c4;font-size:15.5px;margin:12px 0;break-inside:avoid}
+.week{border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--card);break-inside:avoid}
+.week div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 14px;border-bottom:1px solid var(--ln)}
+.week div:last-child{border-bottom:0}.week b{color:var(--gold2);font-size:15px}.week span{color:#d8d0c3;font-size:15.5px}
+.end{position:relative;margin:40px 0 0;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 22px 28px;overflow:hidden;break-inside:avoid}
+.end .ph{position:absolute;inset:0;background:url(img/end.jpg) 50% 30%/cover}
+.end .sh{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,rgba(11,10,8,.2) 22%,rgba(11,10,8,.55) 48%,rgba(11,10,8,.96) 74%)}
+.end>*:not(.ph):not(.sh){position:relative}
+.end h2{border:0;color:var(--tx);font-size:30px;line-height:1.1;margin:0 0 10px;padding:0}
+.end p{color:#ddd6ca;margin-bottom:18px}
+.wa.call{background:linear-gradient(90deg,#c8963a,#f3d58c);color:#1b1407;margin-bottom:10px}
+.wa{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--green);color:#05301a;text-decoration:none;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;border:0;width:100%;font-family:inherit;cursor:pointer}
+.wa small{display:block;font-weight:500;font-size:13.5px}
+.wa i{font-style:normal;background:#05301a;color:#fff;border-radius:30px;padding:8px 16px;white-space:nowrap;font-size:15px}
+footer{text-align:center;color:#6f685d;font-size:12.5px;padding:22px 18px 34px}
+#gate{position:fixed;inset:0;z-index:9;background:rgba(11,10,8,.97);display:flex;align-items:center;justify-content:center;padding:22px}
+#gate[hidden]{display:none}
+#gate form{width:100%;max-width:400px}
+#gate h2{border:0;margin:0 0 6px;color:var(--tx);font-size:26px}
+#gate p{color:var(--mut);margin-bottom:18px;font-size:15.5px}
+#gate label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+#gate input{width:100%;font:inherit;font-size:18px;color:var(--tx);background:var(--card);border:1px solid #3a3427;border-radius:12px;padding:13px 14px}
+#gate input:focus{outline:2px solid var(--gold);border-color:transparent}
+#gate button{margin-top:18px;width:100%;font:inherit;font-weight:900;font-size:18px;background:var(--gold);color:#1b1407;border:0;border-radius:14px;padding:14px;cursor:pointer}
+#gm{color:#ff9b7d;font-size:14.5px;min-height:20px;margin-top:8px}
+#gate .fine{font-size:12.5px;color:#6f685d;margin-top:12px}
+html.pdf #gate{display:none}
+@page{size:180mm 320mm;margin:0}
+@media print{html,body{background:#0b0a08!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{max-width:none}.hero{min-height:320mm}h2{break-after:avoid}.end{min-height:150mm}}
+
+.mnav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.mnav a{color:var(--gold2);text-decoration:none;border:1px solid rgba(226,176,74,.45);border-radius:30px;padding:9px 16px;font-size:15px;font-weight:700}
+h2[id]{scroll-margin-top:12px}
+.ex{display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:16px;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:12px;margin-bottom:12px;align-items:center}
+.ex .v{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:12px;overflow:hidden;background:#000;padding:0;cursor:pointer}
+.ex video{width:100%;height:100%;object-fit:cover;display:block}
+.ex .v i{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(11,10,8,.62);display:grid;place-items:center}.ex .v i::after{content:"";border:solid transparent;border-width:10px 0 10px 16px;border-left-color:var(--gold2);margin-left:4px}
+.ex .v.on i{display:none}.ex .v:focus-visible{outline:2px solid var(--gold)}
+.ex h3{font-size:20px;font-weight:900;line-height:1.15}.ex small{display:block;color:var(--gold2);font-weight:700;font-size:14.5px;margin:4px 0 8px;direction:ltr;text-align:right;unicode-bidi:plaintext}
+.ex ul{list-style:none}.ex li{color:#d8d0c3;font-size:15.5px;line-height:1.4;padding:5px 0;border-top:1px solid var(--ln)}
+@media(max-width:360px){.ex{grid-template-columns:120px 1fr;gap:12px}}
+</style></head><body>
+<div id="gate" hidden><form id="gf" novalidate>
+  <h2>״19 תרגילים, דגש אחד לכל אחד״ מוכן</h2><p>רק שם ומספר, ואני פותח לך את המדריך. בלי ספאם.</p>
+  <label for="fN">שם</label><input id="fN" name="name" autocomplete="given-name" required>
+  <label for="fP">נייד</label><input id="fP" name="phone" inputmode="tel" autocomplete="tel" placeholder="0501234567" required dir="ltr">
+  <div id="gm" role="alert"></div><button>לפתוח את המדריך</button>
+  <p class="fine">הפרטים מגיעים רק אליי, אביאל.</p></form></div>
+<header class="hero"><div class="ph" style="background-image:url(img/targilim-h.jpg);background-position:50% 0"></div><div class="sh"></div>
+<div class="top"><span>AVIEL · המדריך</span><span>2026</span></div>
+<h1>19 תרגילים.<br>בלי לנחש.</h1><p class="lead">לכל תרגיל סרטון של פחות מ-10 שניות, עם העצירות בדיוק במקום שבו רוב האנשים טועים. פותחים את זה במכון, רגע לפני הסט.</p>
+<div class="stats"><div><b>19</b><span>תרגילים בסרטון</span></div><div><b>10</b><span>שניות לכל תרגיל</span></div></div>
+<div class="sign"><div><b>אביאל עמירה</b><small>@avielife1 · מאמן כושר · WNBF Pro</small></div><q>״תרגיל אחד נכון שווה יותר מחמישה על הדרך.״</q></div></header>
+<main><h2>איך משתמשים בזה</h2><ol class="steps"><li><b>בוחרים שריר</b><span>לחיצה על השם למעלה קופצת ישר לתרגילים שלו.</span></li><li><b>צופים פעם אחת לפני הסט</b><span>הסרטון עוצר על הדגש. זה כל מה שצריך לזכור.</span></li><li><b>מצטלמים בסט השני</b><span>ומשווים לסרטון. ככה רואים טעויות שלא מרגישים.</span></li></ol><nav class="mnav" aria-label="שרירים"><a href="#" onclick="document.getElementById('m0').scrollIntoView();return false">חזה</a><a href="#" onclick="document.getElementById('m1').scrollIntoView();return false">גב</a><a href="#" onclick="document.getElementById('m2').scrollIntoView();return false">כתפיים</a><a href="#" onclick="document.getElementById('m3').scrollIntoView();return false">יד קדמית</a><a href="#" onclick="document.getElementById('m4').scrollIntoView();return false">יד אחורית</a><a href="#" onclick="document.getElementById('m5').scrollIntoView();return false">רגליים וישבן</a><a href="#" onclick="document.getElementById('m6').scrollIntoView();return false">בטן</a></nav><h2 id="m0">חזה</h2><article class="ex"><button class="v" type="button" aria-label="לנגן: פרפר במכונה"><video src="v/pecdeck.mp4" poster="v/pecdeck.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>פרפר במכונה</h3><small>3 × 12-15</small><ul><li>סוגרים בקשת רחבה, כמו חיבוק</li><li>לוחצים את החזה שנייה אחת</li><li>לא נותנים למרפקים לברוח מאחורי הכתפיים</li></ul></div></article><article class="ex"><button class="v" type="button" aria-label="לנגן: מקבילים"><video src="v/dips.mp4" poster="v/dips.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>מקבילים</h3><small>3 × 8-10</small><ul><li>נשענים קצת קדימה</li><li>יורדים עד 90 מעלות במרפק, לא יותר</li><li>הכתפיים רחוק מהאוזניים</li></ul></div></article><article class="ex"><button class="v" type="button" aria-label="לנגן: קרוס אובר בכבלים"><video src="v/crossover.mp4" poster="v/crossover.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>קרוס אובר בכבלים</h3><small>4 × 10-12</small><ul><li>המרפק קצת כפוף ולא משתנה</li><li>פותחים עד מתיחה בחזה</li><li>הידיים נפגשות מול האגן, לחיצה של שנייה</li></ul></div></article><h2 id="m1">גב</h2><article class="ex"><button class="v" type="button" aria-label="לנגן: חתירה בכבל בישיבה"><video src="v/row.mp4" poster="v/row.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>חתירה בכבל בישיבה</h3><small>4 × 10-12</small><ul><li>המרפקים צמודים לגוף</li><li>מושכים לכיוון הבטן</li><li>בסוף סוגרים את השכמות</li></ul></div></article><article class="ex"><button class="v" type="button" aria-label="לנגן: פולי עליון"><video src="v/latpull2.mp4" poster="v/latpull2.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>פולי עליון</h3><small>4 × 8-12</small><ul><li>חזה פתוח וכתפיים למטה</li><li>מובילים עם המרפקים, לא עם הידיים</li><li>למטה לוחצים שנייה, חוזרים לאט</li></ul></div></article><article class="ex"><button class="v" type="button" aria-label="לנגן: חתירה במוט בהטיה"><video src="v/bbrow.mp4" poster="v/bbrow.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>חתירה במוט בהטיה</h3><small>4 × 8-10</small><ul><li>גב ישר מהראש עד האגן</li><li>ברכיים כפופות</li><li>מושכים לבטן, לא לחזה</li></ul></div></article><h2 id="m2">כתפיים</h2><article class="ex"><button class="v" type="button" aria-label="לנגן: הרחקה לצדדים"><video src="v/lateral.mp4" poster="v/lateral.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>הרחקה לצדדים</h3><small>3 × 12-15</small><ul><li>הכתפיים למטה</li><li>מרימים בלי תנופה מהגוף</li><li>עוצרים בגובה הכתף</li></ul></div></article><article class="ex"><button class="v" type="button" aria-label="לנגן: לחיצת כתפיים במשקולות"><video src="v/ohp-db.mp4" poster="v/ohp-db.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>לחיצת כתפיים במשקולות</h3><small>4 × 8-10</small><ul><li>הגב צמוד למשענת</li><li>דוחפים ישר למעלה</li><li>מיישרים עד הסוף בלי לנעול בכוח</li></ul></div></article><h2 id="m3">יד קדמית</h2><article class="ex"><button class="v" type="button" aria-label="לנגן: כפיפת מרפקים במוט"><video src="v/bbcurl.mp4" poster="v/bbcurl.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>כפיפת מרפקים במוט</h3><small>3 × 10-12</small><ul><li>המרפק לא זז, רק האמה עולה</li><li>סוחטים למעלה שנייה</li><li>גב ישר, בלי להתנדנד</li></ul></div></article><article class="ex"><button class="v" type="button" aria-label="לנגן: כפיפת מרפקים במשקולות"><video src="v/dbcurl.mp4" poster="v/dbcurl.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>כפיפת מרפקים במשקולות</h3><small>3 × 10-12</small><ul><li>המרפק צמוד לגוף</li><li>סוחטים למעלה ועוצרים שנייה</li><li>יורדים לאט עד הסוף</li></ul></div></article><article class="ex"><button class="v" type="button" aria-label="לנגן: כפיפת מרפקים בשיפוע"><video src="v/incline-curl.mp4" poster="v/incline-curl.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>כפיפת מרפקים בשיפוע</h3><small>3 × 10-12</small><ul><li>המרפק נשאר למטה</li><li>הכתפיים נשארות על הספסל</li><li>סוחטים למעלה, יורדים לאט</li></ul></div></article><h2 id="m4">יד אחורית</h2><article class="ex"><button class="v" type="button" aria-label="לנגן: פשיטת מרפקים בחבל"><video src="v/triceps.mp4" poster="v/triceps.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>פשיטת מרפקים בחבל</h3><small>3 × 12</small><ul><li>המרפק צמוד לגוף</li><li>נועלים למטה שנייה</li><li>פותחים את החבל לצדדים</li></ul></div></article><article class="ex"><button class="v" type="button" aria-label="לנגן: פשיטת מרפקים במוט"><video src="v/pushdown-bar.mp4" poster="v/pushdown-bar.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>פשיטת מרפקים במוט</h3><small>3 × 12</small><ul><li>רק האמה זזה</li><li>פשיטה מלאה עד הסוף</li><li>עולים לאט בשליטה</li></ul></div></article><h2 id="m5">רגליים וישבן</h2><article class="ex"><button class="v" type="button" aria-label="לנגן: האק סקוואט"><video src="v/hack.mp4" poster="v/hack.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>האק סקוואט</h3><small>4 × 8-10</small><ul><li>כל כף הרגל על המשטח</li><li>יורדים עמוק ולאט</li><li>למעלה לא נועלים ברכיים</li></ul></div></article><article class="ex"><button class="v" type="button" aria-label="לנגן: סקוואט בסמית&#x27;"><video src="v/smith-squat.mp4" poster="v/smith-squat.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>סקוואט בסמית&#x27;</h3><small>3 × 8-10</small><ul><li>הברכיים בכיוון האצבעות</li><li>לא קורסות פנימה</li><li>דוחפים דרך העקבים</li></ul></div></article><article class="ex"><button class="v" type="button" aria-label="לנגן: סקוואט גביע"><video src="v/goblet.mp4" poster="v/goblet.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>סקוואט גביע</h3><small>3 × 10-12</small><ul><li>המשקולת צמודה לחזה</li><li>חזה זקוף, מבט קדימה</li><li>דוחפים דרך העקבים</li></ul></div></article><article class="ex"><button class="v" type="button" aria-label="לנגן: מכרעים עם משקולות"><video src="v/lunges.mp4" poster="v/lunges.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>מכרעים עם משקולות</h3><small>3 × 8-10 לרגל</small><ul><li>הברך מעל כף הרגל</li><li>חזה פתוח, גב ישר</li><li>דוחפים דרך העקב</li></ul></div></article><article class="ex"><button class="v" type="button" aria-label="לנגן: פשיטת ברכיים"><video src="v/legcurl.mp4" poster="v/legcurl.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>פשיטת ברכיים</h3><small>3 × 12-15</small><ul><li>האגן נשאר על הכיסא</li><li>מיישרים כמעט עד נעילה</li><li>יורדים לאט, שלוש שניות</li></ul></div></article><h2 id="m6">בטן</h2><article class="ex"><button class="v" type="button" aria-label="לנגן: הרמת ברכיים בתלייה"><video src="v/knee-raise.mp4" poster="v/knee-raise.jpg" preload="none" muted loop playsinline></video><i></i></button><div><h3>הרמת ברכיים בתלייה</h3><small>3 × 10-12</small><ul><li>ברכיים אל החזה</li><li>מקפלים את האגן למעלה</li><li>בלי לנדנד את הגוף</li></ul></div></article><p class="tip">כואב במפרק, לא בשריר? עוצרים, מורידים משקל, ואם זה חוזר מחליפים תרגיל.</p></main>
+<section class="end"><div class="ph"></div><div class="sh"></div>
+<h2>רוצים שאני אעמוד לידכם בסט?</h2>
+<p>אני לא מאמן מהצד. באימון אחד על אחד אני מתאמן איתך, סט מול סט, ובונה איתך תפריט ותוכנית לפי המטרה שלך.</p>
+<a class="wa call" id="call2" href="https://aviel112.github.io/sicha/?s=guide"><span>שיחת התאמה של רבע שעה<small>4 שאלות קצרות, ואני חוזר אליך בטלפון</small></span><i>לקביעה</i></a>
+<a class="wa" id="wa2" href="https://wa.me/972537718200?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%90%D7%9C%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%2219%20%D7%AA%D7%A8%D7%92%D7%99%D7%9C%D7%99%D7%9D%2C%20%D7%93%D7%92%D7%A9%20%D7%90%D7%97%D7%93%20%D7%9C%D7%9B%D7%9C%20%D7%90%D7%97%D7%93%22%20%D7%95%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94"><span>שאלה? כתבו לי בוואטסאפ<small>אני עונה בעצמי</small></span><i>לוואטסאפ</i></a>
+</section>
+<footer>אביאל עמירה · @avielife1 · המידע כללי ואינו מחליף ייעוץ רפואי</footer>
+<script>
+(function(){
+  var LOG='https://script.google.com/macros/s/AKfycbxSkxJJ1ODs067IOfDkuosXzKX-pVi2W7uTcWKAS-7YFuh8PW9mrjSS8bNC4SaiRTkP/exec',WA='972537718200',N="19 תרגילים, דגש אחד לכל אחד",K="דגשים";
+  var q={};location.hash.slice(1).split('&').forEach(function(p){var i=p.indexOf('=');if(i>0)q[p.slice(0,i)]=decodeURIComponent(p.slice(i+1))});
+  var vid=Math.random().toString(36).slice(2)+Date.now().toString(36),t0=Date.now();
+  function send(ev,x){var b=JSON.stringify({api:'visit',ev:ev,vid:vid,k:K,r:q.r||'',g:N,src:q.s||'ig',sec:Math.round((Date.now()-t0)/1000),ref:document.referrer.slice(0,80),ua:/iPhone|Android/.test(navigator.userAgent)?'phone':'other',x:x||''});
+    try{navigator.sendBeacon(LOG,new Blob([b],{type:'text/plain'}))}catch(e){}}
+  var T='https://aviel-ig-dm.aviel-ig-dm.workers.dev/t',act=0,dep=0,lastS=-1;
+  function tr(ev,x){var o={ev:ev,vid:vid,u:q.u||'',a:q.a||'',g:N,sec:act,depth:dep};if(x)for(var k in x)o[k]=x[k];
+    try{navigator.sendBeacon(T,new Blob([JSON.stringify(o)],{type:'text/plain'}))}catch(e){}}
+  function dp(){var h=document.documentElement,d=Math.round((scrollY+innerHeight)/Math.max(h.scrollHeight,1)*100);if(d>dep)dep=Math.min(100,d)}
+  var known='';try{known=localStorage.getItem('go_lead')||''}catch(e){}
+  var gate=document.getElementById('gate');
+  if(!known&&q.s!=='app'){gate.hidden=false;document.body.style.overflow='hidden'}
+  var gf=document.getElementById('gf'),gm=document.getElementById('gm'),fN=gf.elements['name'],fP=gf.elements['phone'];
+  gf.onsubmit=function(ev){ev.preventDefault();
+    var nm=fN.value.trim(),ph=fP.value.replace(/[^\d+]/g,'');
+    if(ph.indexOf('+972')===0)ph='0'+ph.slice(4);else if(ph.indexOf('972')===0)ph='0'+ph.slice(3);
+    if(nm.length<2){gm.textContent='צריך שם';fN.focus();return}
+    if(!/^05\d{8}$/.test(ph)){gm.textContent='צריך מספר נייד, למשל 0501234567';fP.focus();return}
+    var lead=JSON.stringify({api:'lead',funnel:'מדריך '+N,name:nm,phone:ph,instagram:'',notes:'מדריך: '+N+' · מילה: '+K+(q.r?' · ריל: '+q.r:'')});
+    try{fetch(LOG,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},keepalive:true,body:lead})}catch(e){}
+    try{localStorage.setItem('go_lead',ph);localStorage.setItem('go_name',nm)}catch(e){}
+    tr('lead',{phone:ph,name:nm});send('lead');gate.hidden=true;document.body.style.overflow='';window.scrollTo(0,0)};
+  send('open');tr('open');
+  addEventListener('scroll',function(){if(gate.hidden)dp()},{passive:true});
+  setInterval(function(){if(document.visibilityState==='visible'&&gate.hidden)act++},1000);
+  setInterval(function(){if(act!==lastS){lastS=act;dp();tr('beat')}},15000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&gate.hidden){dp();tr('beat')}});
+  addEventListener('pagehide',function(){if(gate.hidden){dp();tr('beat')}});
+  addEventListener('pagehide',function(){send('time')});setTimeout(function(){send('time')},30000);
+  document.getElementById('wa2').addEventListener('click',function(){send('wa','bottom')});
+  document.getElementById('call2').addEventListener('click',function(){var p='',n='';try{p=localStorage.getItem('go_lead')||'';n=localStorage.getItem('go_name')||''}catch(e){}
+    this.href='https://aviel112.github.io/sicha/?s=guide#u='+encodeURIComponent(q.u||'')+'&a='+encodeURIComponent(q.a||'')+'&g='+encodeURIComponent(N)+'&p='+encodeURIComponent(p)+'&n='+encodeURIComponent(n);
+    dp();tr('beat');send('call','bottom')});
+})();
+</script><script>(function(){var B=[].slice.call(document.querySelectorAll('.ex .v'));B.forEach(function(b){var v=b.querySelector('video');
+b.addEventListener('click',function(){if(!v.paused){v.pause();return}B.forEach(function(o){if(o!==b)o.querySelector('video').pause()});v.play()});
+v.addEventListener('play',function(){b.classList.add('on')});v.addEventListener('pause',function(){b.classList.remove('on')})})})()</script></body></html>
